@@ -39,15 +39,8 @@
 
     <!-- Sort Toggle Bar -->
     <div class="flex items-center justify-between mb-3 px-1">
-      <span id="view-label" class="text-xs font-medium text-stone-500">Showing: Album Tracklist</span>
-      <div class="inline-flex rounded-lg bg-stone-200/80 p-1 text-xs font-semibold">
-        <button id="btn-tracklist" onclick="setSort('tracklist')" class="px-3 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition">
-          Tracklist
-        </button>
-        <button id="btn-daily" onclick="setSort('daily')" class="px-3 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition">
-          Daily Rank
-        </button>
-      </div>
+      <span id="view-label" class="text-xs font-medium text-stone-500">Showing: All-Time Streams Ranking</span>
+      <div id="sort-buttons" class="inline-flex rounded-lg bg-stone-200/80 p-1 text-xs font-semibold"></div>
     </div>
 
     <!-- Tables Container -->
@@ -59,7 +52,7 @@
     const fmtSigned = (n) => (Number(n || 0) >= 0 ? "+" : "") + Number(n || 0).toLocaleString();
     let store = null;
     let activeEra = "All";
-    let sortMode = "tracklist";
+    let sortMode = "total";
 
     const TABLE_TITLES = {
       "Taylor Swift": "Taylor Swift",
@@ -81,6 +74,9 @@
     const sortByDailyRank = (list) =>
       [...list].sort((a, b) => (b.daily || 0) - (a.daily || 0) || (b.total || 0) - (a.total || 0));
 
+    const sortByTotalRank = (list) =>
+      [...list].sort((a, b) => (b.total || 0) - (a.total || 0) || (b.daily || 0) - (a.daily || 0));
+
     function calcPctBadge(todayVal, prevVal, tiny = false) {
       if (prevVal === undefined || prevVal === null || prevVal === 0 || todayVal === undefined || todayVal === null) {
         return "";
@@ -95,22 +91,46 @@
 
     function setEra(era) {
       activeEra = era;
+      if (era === "All" && sortMode === "tracklist") {
+        sortMode = "total";
+      } else if (era !== "All" && sortMode === "total") {
+        sortMode = "tracklist";
+      }
       renderView();
     }
 
     function setSort(mode) {
       sortMode = mode;
-      const btnTracklist = document.getElementById("btn-tracklist");
-      const btnDaily = document.getElementById("btn-daily");
+      renderView();
+    }
+
+    function renderSortBar() {
+      const isAll = activeEra === "All";
+      const modes = isAll
+        ? [
+            { id: "total", label: "Total Rank" },
+            { id: "daily", label: "Daily Rank" }
+          ]
+        : [
+            { id: "tracklist", label: "Tracklist" },
+            { id: "daily", label: "Daily Rank" },
+            { id: "total", label: "Total Rank" }
+          ];
+
+      const labels = {
+        tracklist: "Showing: Album Tracklist",
+        daily: "Showing: Daily Streams Ranking",
+        total: "Showing: All-Time Streams Ranking"
+      };
+
+      document.getElementById("view-label").textContent = labels[sortMode] || "";
+
       const activeClass = "px-3 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition";
       const inactiveClass = "px-3 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition";
 
-      btnTracklist.className = mode === "tracklist" ? activeClass : inactiveClass;
-      btnDaily.className = mode === "daily" ? activeClass : inactiveClass;
-      document.getElementById("view-label").textContent =
-        mode === "tracklist" ? "Showing: Album Tracklist" : "Showing: Daily Streams Ranking";
-
-      renderView();
+      document.getElementById("sort-buttons").innerHTML = modes.map((m) =>
+        `<button onclick="setSort('${m.id}')" class="${sortMode === m.id ? activeClass : inactiveClass}">${m.label}</button>`
+      ).join("");
     }
 
     function buildTableHTML(sectionTitle, currentList, prevList, dailySum, options = {}) {
@@ -122,7 +142,9 @@
       } = options;
 
       const effectiveSort = allowSort ? sortMode : "tracklist";
-      const rankedTracks = sortByDailyRank(currentList);
+      const isRanked = effectiveSort === "daily" || effectiveSort === "total";
+      const sorter = effectiveSort === "total" ? sortByTotalRank : sortByDailyRank;
+
       const prevRankMap = {};
       const prevTrackMap = {};
 
@@ -130,30 +152,32 @@
         prevTrackMap[trackKey(t)] = t;
       });
 
-      if (effectiveSort === "daily" && prevList.length) {
+      if (isRanked && prevList.length) {
         let prevAlbumRank = 0;
-      sortByDailyRank(prevList).forEach((t) => {
-       if (activeEra === "All" || t.num !== "—") {
-         prevAlbumRank += 1;
-         prevRankMap[trackKey(t)] = prevAlbumRank;
-       }
-     });
+        sorter(prevList).forEach((t) => {
+          if (activeEra === "All" || t.num !== "—") {
+            prevAlbumRank += 1;
+            prevRankMap[trackKey(t)] = prevAlbumRank;
+          }
+        });
       }
 
-      const displayTracks = effectiveSort === "daily" ? rankedTracks : currentList;
+      const displayTracks = isRanked ? sorter(currentList) : currentList;
       let albumRankCounter = 0;
 
       const rowsHTML = displayTracks.map((t, i) => {
-      const isStandalone = activeEra !== "All" && t.num === "—";
-      if (!isStandalone) albumRankCounter += 1;
+        const isStandalone = activeEra !== "All" && t.num === "—";
+        if (!isStandalone) albumRankCounter += 1;
 
-      const displayNum = isStandalone
-       ? "—"
-       : ((activeEra === "All" || effectiveSort === "daily") ? albumRankCounter : (t.num || i + 1));
-
+        const displayNum = isStandalone
+          ? "—"
+          : ((activeEra === "All" || isRanked) ? albumRankCounter : (t.num || i + 1));
 
         let moveBadge = "";
-        if (effectiveSort === "daily" && !isStandalone && prevRankMap[trackKey(t)] !== undefined && dailySum > 0) {
+        const canShowMove = isRanked && !isStandalone && prevRankMap[trackKey(t)] !== undefined &&
+          (effectiveSort === "total" || dailySum > 0);
+
+        if (canShowMove) {
           const diff = prevRankMap[trackKey(t)] - albumRankCounter;
           if (diff > 0) {
             moveBadge = `<span class="ml-1.5 text-[11px] font-semibold text-emerald-600">▲${diff}</span>`;
@@ -282,6 +306,8 @@
           active ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
         }">${era}</button>`;
       }).join("");
+
+      renderSortBar();
 
       const filteredTracks = activeEra === "All"
         ? allTracks
