@@ -35,7 +35,7 @@ def load_data():
         return json.load(f)
 
 def scrape_spotify_totals(url):
-    counts = []
+    sp_dc = os.environ.get("SPOTIFY_SP_DC", "").strip()
     captured_payloads = []
 
     with sync_playwright() as p:
@@ -44,6 +44,16 @@ def scrape_spotify_totals(url):
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             viewport={"width": 1280, "height": 1400},
         )
+        if sp_dc:
+            context.add_cookies([{
+                "name": "sp_dc",
+                "value": sp_dc,
+                "domain": ".spotify.com",
+                "path": "/",
+                "httpOnly": True,
+                "secure": True,
+            }])
+
         page = context.new_page()
 
         def handle_response(response):
@@ -59,14 +69,11 @@ def scrape_spotify_totals(url):
         html = page.content()
         browser.close()
 
-    # Check captured API responses first, then page HTML
     for blob in captured_payloads + [html]:
         matches = re.findall(r'"playcount"\s*:\s*"?(\d+)"?', blob)
         if len(matches) >= 15:
-            counts = [int(m) for m in matches[:len(TRACK_TITLES)]]
-            break
-
-    return counts
+            return [int(m) for m in matches[:len(TRACK_TITLES)]]
+    return []
 
 def main():
     data = load_data()
@@ -88,12 +95,7 @@ def main():
         new_total = fetched[idx] if idx < len(fetched) else prev_map.get(title, 0)
         prev_total = prev_map.get(title, 0)
         daily = (new_total - prev_total) if (prev_total > 0 and new_total >= prev_total) else 0
-
-        tracks.append({
-            "title": title,
-            "total": new_total,
-            "daily": daily,
-        })
+        tracks.append({"title": title, "total": new_total, "daily": daily})
 
     if today not in data["dates"]:
         data["dates"].append(today)
