@@ -230,8 +230,8 @@ def scrape_counts(context, url, min_expected=1):
     payloads = []
     page = context.new_page()
     page.on("response", lambda r: payloads.append(r.text()) if ("pathfinder" in r.url or "spotify.com" in r.url) else None)
-    page.goto(url, wait_until="domcontentloaded", timeout=60000)
-    page.wait_for_timeout(8000)
+    page.goto(url, wait_until="networkidle", timeout=60000)
+    page.wait_for_timeout(3000)
     html, text = page.content(), page.inner_text("body")
     page.close()
 
@@ -241,6 +241,7 @@ def scrape_counts(context, url, min_expected=1):
             return [int(x) for x in m]
     vis = re.findall(r'\b\d{1,3}(?:,\d{3}){2,3}\b', text)
     return [int(x.replace(",", "")) for x in vis] if len(vis) >= min_expected else []
+
 
 def main():
     data = json.load(open(DATA_FILE, encoding="utf-8")) if os.path.exists(DATA_FILE) else {"dates": [], "history": {}}
@@ -261,7 +262,7 @@ def main():
         if sp_dc := os.environ.get("SPOTIFY_SP_DC", "").strip():
             ctx.add_cookies([{"name": "sp_dc", "value": sp_dc, "domain": ".spotify.com", "path": "/", "httpOnly": True, "secure": True}])
         for k, url in SOURCES.items():
-            scraped[k] = scrape_counts(ctx, url, 14 if "/album/" in url else 1)
+            scraped[k] = scrape_counts(ctx, url, 1)
             print(f"{k}: {len(scraped[k])}")
         browser.close()
 
