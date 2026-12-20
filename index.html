@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taylor Swift — Daily Spotify Streams</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://tailwindcss.com"></script>
 </head>
 <body class="bg-stone-100 text-stone-900 min-h-screen p-6">
   <main class="max-w-3xl mx-auto">
     <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 mb-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Spotify Stream Tracker</p>
-          <h1 id="heading" class="text-3xl font-bold mt-1">All Tracked Eras</h1>
+          <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Spotify Streams Update</p>
+          <h1 id="heading" class="text-3xl font-bold mt-1">All Tracks</h1>
           <p id="updated" class="text-sm text-stone-500 mt-1">Loading…</p>
         </div>
 
@@ -24,17 +24,6 @@
 
       <!-- Era Tabs -->
       <div id="tabs" class="flex flex-wrap gap-2 mt-5"></div>
-
-      <div class="grid grid-cols-2 gap-4 mt-5">
-        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
-          <div class="text-xs text-stone-500">Total Daily Streams</div>
-          <div id="daily-sum" class="text-2xl font-bold mt-1">+0</div>
-        </div>
-        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
-          <div class="text-xs text-stone-500">Top Song That Day</div>
-          <div id="top-song" class="text-lg font-semibold mt-1 truncate">—</div>
-        </div>
-      </div>
     </div>
 
     <!-- Sort Toggle Bar -->
@@ -314,15 +303,9 @@
         : allTracks.filter((t) => (t.era || "evermore") === activeEra);
 
       document.getElementById("heading").textContent =
-        activeEra === "All" ? "All Tracked Eras" : activeEra;
+        activeEra === "All" ? "All Tracks" : activeEra;
 
-      const rankedAll = sortByDailyRank(filteredTracks);
       const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
-      document.getElementById("daily-sum").textContent = fmtSigned(dailySum);
-
-      const top = rankedAll[0];
-      document.getElementById("top-song").textContent =
-        top && top.daily ? `${top.title} (${fmtSigned(top.daily)})` : "First day baseline";
 
       const dateIdx = store.dates.indexOf(dateKey);
       const prevDateKey = dateIdx >= 0 && dateIdx + 1 < store.dates.length ? store.dates[dateIdx + 1] : null;
