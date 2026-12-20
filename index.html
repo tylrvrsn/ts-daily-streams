@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taylor Swift — Daily Spotify Streams</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://tailwindcss.com"></script>
 </head>
 <body class="bg-stone-100 text-stone-900 min-h-screen p-6">
   <main class="max-w-3xl mx-auto">
@@ -50,19 +50,8 @@
       </div>
     </div>
 
-    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200">
-      <table class="w-full text-left border-collapse">
-        <thead class="bg-stone-50 text-xs uppercase text-stone-500 border-b border-stone-200">
-          <tr>
-            <th class="py-3 px-4 w-20">#</th>
-            <th class="py-3 px-4">Track</th>
-            <th class="py-3 px-4 text-right">Daily</th>
-            <th class="py-3 px-4 text-right">Total</th>
-          </tr>
-        </thead>
-        <tbody id="rows" class="divide-y divide-stone-100 text-sm"></tbody>
-      </table>
-    </div>
+    <!-- Tables Container -->
+    <div id="tables-container" class="space-y-6"></div>
   </main>
 
   <script>
@@ -96,61 +85,24 @@
       renderView();
     }
 
-    function renderView() {
-      const dateKey = document.getElementById("date-select").value;
-      const entry = store.history[dateKey];
-      if (!entry) return;
-
-      document.getElementById("updated").textContent = `Logged: ${entry.updated_at}`;
-      const allTracks = entry.tracks || [];
-      const eras = ["All", ...new Set(allTracks.map((t) => t.era || "evermore"))];
-
-      document.getElementById("tabs").innerHTML = eras.map((era) => {
-        const active = era === activeEra;
-        return `<button onclick="setEra('${era}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
-          active ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-        }">${era}</button>`;
-      }).join("");
-
-      const filteredTracks = activeEra === "All"
-        ? allTracks
-        : allTracks.filter((t) => (t.era || "evermore") === activeEra);
-
-      document.getElementById("heading").textContent =
-        activeEra === "All" ? "All Tracked Eras" : activeEra;
-
-      const rankedTracks = sortByDailyRank(filteredTracks);
-      const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
-      document.getElementById("daily-sum").textContent = "+" + fmt(dailySum);
-
-      const top = rankedTracks[0];
-      document.getElementById("top-song").textContent =
-        top && top.daily ? `${top.title} (+${fmt(top.daily)})` : "First day baseline";
-
-      // Assign rank numbers only to numbered album tracks (tracks with "—" stay unnumbered)
+    function buildTableHTML(sectionTitle, currentList, prevList, dailySum) {
+      const rankedTracks = sortByDailyRank(currentList);
       const prevRankMap = {};
-      if (sortMode === "daily") {
-        const dateIdx = store.dates.indexOf(dateKey);
-        const prevDateKey = dateIdx >= 0 && dateIdx + 1 < store.dates.length ? store.dates[dateIdx + 1] : null;
-        if (prevDateKey && store.history[prevDateKey]) {
-          const prevAll = store.history[prevDateKey].tracks || [];
-          const prevFiltered = activeEra === "All"
-            ? prevAll
-            : prevAll.filter((t) => (t.era || "evermore") === activeEra);
-          let prevAlbumRank = 0;
-          sortByDailyRank(prevFiltered).forEach((t) => {
-            if (t.num !== "—") {
-              prevAlbumRank += 1;
-              prevRankMap[trackKey(t)] = prevAlbumRank;
-            }
-          });
-        }
+
+      if (sortMode === "daily" && prevList.length) {
+        let prevAlbumRank = 0;
+        sortByDailyRank(prevList).forEach((t) => {
+          if (t.num !== "—") {
+            prevAlbumRank += 1;
+            prevRankMap[trackKey(t)] = prevAlbumRank;
+          }
+        });
       }
 
-      const displayTracks = sortMode === "daily" ? rankedTracks : filteredTracks;
+      const displayTracks = sortMode === "daily" ? rankedTracks : currentList;
       let albumRankCounter = 0;
 
-      document.getElementById("rows").innerHTML = displayTracks.map((t, i) => {
+      const rowsHTML = displayTracks.map((t, i) => {
         const isStandalone = t.num === "—";
         if (!isStandalone) albumRankCounter += 1;
 
@@ -206,6 +158,84 @@
           </tr>
         `;
       }).join("");
+
+      const labelHeader = sectionTitle
+        ? `<div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2 px-1">${sectionTitle}</div>`
+        : "";
+
+      return `
+        <div>
+          ${labelHeader}
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-stone-50 text-xs uppercase text-stone-500 border-b border-stone-200">
+                <tr>
+                  <th class="py-3 px-4 w-20">#</th>
+                  <th class="py-3 px-4">Track</th>
+                  <th class="py-3 px-4 text-right">Daily</th>
+                  <th class="py-3 px-4 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100 text-sm">${rowsHTML}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderView() {
+      const dateKey = document.getElementById("date-select").value;
+      const entry = store.history[dateKey];
+      if (!entry) return;
+
+      document.getElementById("updated").textContent = `Logged: ${entry.updated_at}`;
+      const allTracks = entry.tracks || [];
+      const eras = ["All", ...new Set(allTracks.map((t) => t.era || "evermore"))];
+
+      document.getElementById("tabs").innerHTML = eras.map((era) => {
+        const active = era === activeEra;
+        return `<button onclick="setEra('${era}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+          active ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+        }">${era}</button>`;
+      }).join("");
+
+      const filteredTracks = activeEra === "All"
+        ? allTracks
+        : allTracks.filter((t) => (t.era || "evermore") === activeEra);
+
+      document.getElementById("heading").textContent =
+        activeEra === "All" ? "All Tracked Eras" : activeEra;
+
+      const rankedAll = sortByDailyRank(filteredTracks);
+      const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
+      document.getElementById("daily-sum").textContent = "+" + fmt(dailySum);
+
+      const top = rankedAll[0];
+      document.getElementById("top-song").textContent =
+        top && top.daily ? `${top.title} (+${fmt(top.daily)})` : "First day baseline";
+
+      const dateIdx = store.dates.indexOf(dateKey);
+      const prevDateKey = dateIdx >= 0 && dateIdx + 1 < store.dates.length ? store.dates[dateIdx + 1] : null;
+      const prevAll = (prevDateKey && store.history[prevDateKey]) ? (store.history[prevDateKey].tracks || []) : [];
+      const prevFiltered = activeEra === "All"
+        ? prevAll
+        : prevAll.filter((t) => (t.era || "evermore") === activeEra);
+
+      const container = document.getElementById("tables-container");
+
+      // Split "Other" into 2 separate tables: Standalone Singles ("—") and Holiday EP ("1"-"6")
+      if (activeEra === "Other") {
+        const singlesNow = filteredTracks.filter((t) => t.num === "—");
+        const holidayNow = filteredTracks.filter((t) => t.num !== "—");
+        const singlesPrev = prevFiltered.filter((t) => t.num === "—");
+        const holidayPrev = prevFiltered.filter((t) => t.num !== "—");
+
+        container.innerHTML =
+          buildTableHTML("Standalone Singles", singlesNow, singlesPrev, dailySum) +
+          buildTableHTML("The Taylor Swift Holiday Collection", holidayNow, holidayPrev, dailySum);
+      } else {
+        container.innerHTML = buildTableHTML("", filteredTracks, prevFiltered, dailySum);
+      }
     }
 
     fetch("./data.json?t=" + Date.now())
