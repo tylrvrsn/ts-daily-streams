@@ -12,11 +12,19 @@ SOURCES = {
     "twaf_og": f"{BASE}/track/4pFvEWbjBpPUdYRQly0THs",
     "speak_now_dlx": f"{BASE}/album/6S6JQWzUrJVcJLK4fi74Fw",
     "itwam_tv": f"{BASE}/track/0kAZ3H6G9Zac4PMpmobMkj",
+    "lover": f"{BASE}/album/1NAmidJlEaVgA3MpcPFYGq",
+    "aotgylb": f"{BASE}/track/4P9Q0GojKVXpRTJCaL3kyy",
+    "lover_remix": f"{BASE}/track/3i9UVldZOE0aD0JnyfAZZ0",
+    "folklore": f"{BASE}/album/1pzvBxYgT6OVwJLtHkrdQK",
     "evermore": f"{BASE}/album/6AORtDjduMM3bupSWzbTSG",
+    "midnights": f"{BASE}/album/1fnJ7k0bllNfL1kVdNVW1A",
+    "ylm": f"{BASE}/track/3CWq0pAKKTWb0K4yiglDc4",
+    "ttpd": f"{BASE}/album/5H7ixXZfsNMGbIE5OBSpcb",
     "showgirl": f"{BASE}/album/4hF2gTGuPYlykYuphDxi8J",
 }
 
 CATALOG = [
+    # 1. Fearless (27 tracks: OG + TV combined)
     ("Fearless", "1", "Fearless", ("fearless_og", 6), ("fearless_tv", 0)),
     ("Fearless", "2", "Fifteen", ("fearless_og", 7), ("fearless_tv", 1)),
     ("Fearless", "3", "Love Story", ("fearless_og", 8), ("fearless_tv", 2)),
@@ -44,6 +52,49 @@ CATALOG = [
     ("Fearless", "25", "Don’t You (From The Vault)", None, ("fearless_tv", 24)),
     ("Fearless", "26", "Bye Bye Baby (From The Vault)", None, ("fearless_tv", 25)),
     ("Fearless", "—", "If This Was A Movie", ("speak_now_dlx", 15), ("itwam_tv", 0)),
+
+    # 2. Lover (20 tracks)
+    ("Lover", "1", "I Forgot That You Existed", ("lover", 0), None),
+    ("Lover", "2", "Cruel Summer", ("lover", 1), None),
+    ("Lover", "3", "Lover", ("lover", 2), None),
+    ("Lover", "4", "The Man", ("lover", 3), None),
+    ("Lover", "5", "The Archer", ("lover", 4), None),
+    ("Lover", "6", "I Think He Knows", ("lover", 5), None),
+    ("Lover", "7", "Miss Americana & The Heartbreak Prince", ("lover", 6), None),
+    ("Lover", "8", "Paper Rings", ("lover", 7), None),
+    ("Lover", "9", "Cornelia Street", ("lover", 8), None),
+    ("Lover", "10", "Death By A Thousand Cuts", ("lover", 9), None),
+    ("Lover", "11", "London Boy", ("lover", 10), None),
+    ("Lover", "12", "Soon You’ll Get Better (feat. The Chicks)", ("lover", 11), None),
+    ("Lover", "13", "False God", ("lover", 12), None),
+    ("Lover", "14", "You Need To Calm Down", ("lover", 13), None),
+    ("Lover", "15", "Afterglow", ("lover", 14), None),
+    ("Lover", "16", "ME! (feat. Brendon Urie of Panic! At The Disco)", ("lover", 15), None),
+    ("Lover", "17", "It’s Nice To Have A Friend", ("lover", 16), None),
+    ("Lover", "18", "Daylight", ("lover", 17), None),
+    ("Lover", "—", "All Of The Girls You Loved Before", ("aotgylb", 0), None),
+    ("Lover", "—", "Lover (Remix) [feat. Shawn Mendes]", ("lover_remix", 0), None),
+
+    # 3. folklore (deluxe version - 17 studio tracks)
+    ("folklore", "1", "the 1", ("folklore", 0), None),
+    ("folklore", "2", "cardigan", ("folklore", 1), None),
+    ("folklore", "3", "the last great american dynasty", ("folklore", 2), None),
+    ("folklore", "4", "exile (feat. Bon Iver)", ("folklore", 3), None),
+    ("folklore", "5", "my tears ricochet", ("folklore", 4), None),
+    ("folklore", "6", "mirrorball", ("folklore", 5), None),
+    ("folklore", "7", "seven", ("folklore", 6), None),
+    ("folklore", "8", "august", ("folklore", 7), None),
+    ("folklore", "9", "this is me trying", ("folklore", 8), None),
+    ("folklore", "10", "illicit affairs", ("folklore", 9), None),
+    ("folklore", "11", "invisible string", ("folklore", 10), None),
+    ("folklore", "12", "mad woman", ("folklore", 11), None),
+    ("folklore", "13", "epiphany", ("folklore", 12), None),
+    ("folklore", "14", "betty", ("folklore", 13), None),
+    ("folklore", "15", "peace", ("folklore", 14), None),
+    ("folklore", "16", "hoax", ("folklore", 15), None),
+    ("folklore", "17", "the lakes - bonus track", ("folklore", 16), None),
+
+    # 4. evermore (deluxe version - 17 tracks)
     ("evermore", "1", "willow", ("evermore", 0), None),
     ("evermore", "2", "champagne problems", ("evermore", 1), None),
     ("evermore", "3", "gold rush", ("evermore", 2), None),
@@ -61,6 +112,67 @@ CATALOG = [
     ("evermore", "15", "evermore (feat. Bon Iver)", ("evermore", 14), None),
     ("evermore", "16", "right where you left me", ("evermore", 15), None),
     ("evermore", "17", "it’s time to go", ("evermore", 16), None),
+
+    # 5. Midnights (The Til Dawn Edition - 23 tracks + You're Losing Me)
+    ("Midnights", "1", "Lavender Haze", ("midnights", 0), None),
+    ("Midnights", "2", "Maroon", ("midnights", 1), None),
+    ("Midnights", "3", "Anti-Hero", ("midnights", 2), None),
+    ("Midnights", "4", "Snow On The Beach (feat. Lana Del Rey)", ("midnights", 3), None),
+    ("Midnights", "5", "You’re On Your Own, Kid", ("midnights", 4), None),
+    ("Midnights", "6", "Midnight Rain", ("midnights", 5), None),
+    ("Midnights", "7", "Question...?", ("midnights", 6), None),
+    ("Midnights", "8", "Vigilante Shit", ("midnights", 7), None),
+    ("Midnights", "9", "Bejeweled", ("midnights", 8), None),
+    ("Midnights", "10", "Labyrinth", ("midnights", 9), None),
+    ("Midnights", "11", "Karma", ("midnights", 10), None),
+    ("Midnights", "12", "Sweet Nothing", ("midnights", 11), None),
+    ("Midnights", "13", "Mastermind", ("midnights", 12), None),
+    ("Midnights", "14", "The Great War", ("midnights", 13), None),
+    ("Midnights", "15", "Bigger Than The Whole Sky", ("midnights", 14), None),
+    ("Midnights", "16", "Paris", ("midnights", 15), None),
+    ("Midnights", "17", "High Infidelity", ("midnights", 16), None),
+    ("Midnights", "18", "Glitch", ("midnights", 17), None),
+    ("Midnights", "19", "Would’ve, Could’ve, Should’ve", ("midnights", 18), None),
+    ("Midnights", "20", "Dear Reader", ("midnights", 19), None),
+    ("Midnights", "21", "Hits Different", ("midnights", 20), None),
+    ("Midnights", "22", "Snow On The Beach (feat. More Lana Del Rey)", ("midnights", 21), None),
+    ("Midnights", "23", "Karma (feat. Ice Spice)", ("midnights", 22), None),
+    ("Midnights", "—", "You’re Losing Me (From The Vault)", ("ylm", 0), None),
+
+    # 6. TTPD: The Anthology (31 tracks)
+    ("TTPD", "1", "Fortnight (feat. Post Malone)", ("ttpd", 0), None),
+    ("TTPD", "2", "The Tortured Poets Department", ("ttpd", 1), None),
+    ("TTPD", "3", "My Boy Only Breaks His Favorite Toys", ("ttpd", 2), None),
+    ("TTPD", "4", "Down Bad", ("ttpd", 3), None),
+    ("TTPD", "5", "So Long, London", ("ttpd", 4), None),
+    ("TTPD", "6", "But Daddy I Love Him", ("ttpd", 5), None),
+    ("TTPD", "7", "Fresh Out The Slammer", ("ttpd", 6), None),
+    ("TTPD", "8", "Florida!!! (feat. Florence + The Machine)", ("ttpd", 7), None),
+    ("TTPD", "9", "Guilty as Sin?", ("ttpd", 8), None),
+    ("TTPD", "10", "Who’s Afraid of Little Old Me?", ("ttpd", 9), None),
+    ("TTPD", "11", "I Can Fix Him (No Really I Can)", ("ttpd", 10), None),
+    ("TTPD", "12", "loml", ("ttpd", 11), None),
+    ("TTPD", "13", "I Can Do It With a Broken Heart", ("ttpd", 12), None),
+    ("TTPD", "14", "The Smallest Man Who Ever Lived", ("ttpd", 13), None),
+    ("TTPD", "15", "The Alchemy", ("ttpd", 14), None),
+    ("TTPD", "16", "Clara Bow", ("ttpd", 15), None),
+    ("TTPD", "17", "The Black Dog", ("ttpd", 16), None),
+    ("TTPD", "18", "imgonnagetyouback", ("ttpd", 17), None),
+    ("TTPD", "19", "The Albatross", ("ttpd", 18), None),
+    ("TTPD", "20", "Chloe or Sam or Sophia or Marcus", ("ttpd", 19), None),
+    ("TTPD", "21", "How Did It End?", ("ttpd", 20), None),
+    ("TTPD", "22", "So High School", ("ttpd", 21), None),
+    ("TTPD", "23", "I Hate It Here", ("ttpd", 22), None),
+    ("TTPD", "24", "thanK you aIMee", ("ttpd", 23), None),
+    ("TTPD", "25", "I Look in People’s Windows", ("ttpd", 24), None),
+    ("TTPD", "26", "The Prophecy", ("ttpd", 25), None),
+    ("TTPD", "27", "Cassandra", ("ttpd", 26), None),
+    ("TTPD", "28", "Peter", ("ttpd", 27), None),
+    ("TTPD", "29", "The Bolter", ("ttpd", 28), None),
+    ("TTPD", "30", "Robin", ("ttpd", 29), None),
+    ("TTPD", "31", "The Manuscript", ("ttpd", 30), None),
+
+    # 7. Showgirl (16 tracks)
     ("Showgirl", "1", "The Fate of Ophelia", ("showgirl", 0), None),
     ("Showgirl", "2", "Elizabeth Taylor", ("showgirl", 1), None),
     ("Showgirl", "3", "Opalite", ("showgirl", 2), None),
@@ -109,12 +221,13 @@ def main():
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            viewport={"width": 1280, "height": 2600},
+            viewport={"width": 1280, "height": 3200},
         )
         if sp_dc := os.environ.get("SPOTIFY_SP_DC", "").strip():
             ctx.add_cookies([{"name": "sp_dc", "value": sp_dc, "domain": ".spotify.com", "path": "/", "httpOnly": True, "secure": True}])
         for k, url in SOURCES.items():
             scraped[k] = scrape_counts(ctx, url, 15 if "/album/" in url else 1)
+            print(f"{k}: {len(scraped[k])}")
         browser.close()
 
     tracks = []
