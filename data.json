@@ -4,7 +4,7 @@
   ],
   "history": {
     "2026-12-20": {
-      "updated_at": "2026-12-20 18:33 WIB",
+      "updated_at": "2026-12-20 19:07 WIB",
       "tracks": [
         {
           "era": "Taylor Swift",
@@ -459,11 +459,11 @@
           "era": "Speak Now",
           "num": "7",
           "title": "The Story Of Us",
-          "total": 699109461,
+          "total": 330574075,
           "daily": 0,
           "tv_total": 158594892,
           "tv_daily": 0,
-          "og_total": 540514569,
+          "og_total": 171979183,
           "og_daily": 0
         },
         {
@@ -2163,6 +2163,188 @@
           "num": "16",
           "title": "Babylon",
           "total": 73643509,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Crazier",
+          "total": 155440730,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Two Is Better Than One (feat. Taylor Swift)",
+          "total": 186268086,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Both of Us (feat. Taylor Swift)",
+          "total": 91249453,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Highway Don't Care",
+          "total": 302609668,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Sweeter Than Fiction",
+          "total": 0,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "I Don\u2019t Wanna Live Forever",
+          "total": 2257425528,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "September - Recorded at The Tracking Room Nashville",
+          "total": 84204709,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Babe",
+          "total": 128382437,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Beautiful Ghosts",
+          "total": 21255204,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Christmas Tree Farm",
+          "total": 319703024,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Macavity",
+          "total": 4592788,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Only The Young",
+          "total": 393179683,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Gasoline (feat. Taylor Swift)",
+          "total": 93666370,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Renegade (feat. Taylor Swift)",
+          "total": 214570403,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Birch (feat. Taylor Swift)",
+          "total": 0,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "The Joker And The Queen (feat. Taylor Swift)",
+          "total": 0,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Carolina",
+          "total": 99509270,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "The Alcott (feat. Taylor Swift)",
+          "total": 111134551,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "us. (feat. Taylor Swift)",
+          "total": 320495118,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "I Knew It, I Knew You",
+          "total": 257583887,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "1",
+          "title": "Last Christmas",
+          "total": 0,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "2",
+          "title": "Christmases When You Were Mine",
+          "total": 0,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "3",
+          "title": "Santa Baby",
+          "total": 0,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "4",
+          "title": "Silent Night",
+          "total": 0,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "5",
+          "title": "Christmas Must Be Something More",
+          "total": 0,
+          "daily": 0
+        },
+        {
+          "era": "Other",
+          "num": "6",
+          "title": "White Christmas",
+          "total": 0,
           "daily": 0
         }
       ]
