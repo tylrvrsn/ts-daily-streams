@@ -64,7 +64,8 @@
       const era = t.era || "evermore";
       let label = "";
 
-      if (era === "Fearless" && n >= 14 && n <= 20) label = "Platinum";
+      if (era === "Fearless" && n >= 14 && n <= 19) label = "Platinum";
+      else if (era === "Fearless" && n === 20) label = "Bonus";
       else if (era === "Midnights" && n >= 14 && n <= 20) label = "3am";
       else if (era === "Midnights" && n >= 21 && n <= 23) label = "Til Dawn";
       else if (era === "TTPD" && n >= 17 && n <= 31) label = "Anthology";
