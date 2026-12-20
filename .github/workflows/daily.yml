@@ -1,0 +1,37 @@
+name: Daily evermore Streams
+
+on:
+  schedule:
+    - cron: "30 14 * * *" # 21:30 WIB every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-streams:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Run stream tracker
+        run: python fetch_streams.py
+
+      - name: Save history to data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add data.json
+          git diff --staged --quiet || git commit -m "Log daily evermore streams"
+          git push
