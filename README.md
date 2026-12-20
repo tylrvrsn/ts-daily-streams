@@ -1,1 +1,1 @@
-# evermore-tracker
+# ts-daily-streams
