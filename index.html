@@ -58,6 +58,32 @@
       "Showgirl": "The Life of a Showgirl: The Encore"
     };
 
+    function getEditionBadge(t) {
+      const n = parseInt(t.num, 10);
+      if (isNaN(n)) return "";
+      const era = t.era || "evermore";
+      let label = "";
+
+      if (era === "Fearless" && n >= 14 && n <= 20) label = "Platinum";
+      else if (era === "Midnights" && n >= 14 && n <= 20) label = "3am";
+      else if (era === "Midnights" && n >= 21 && n <= 23) label = "Til Dawn";
+      else if (era === "TTPD" && n >= 17 && n <= 31) label = "Anthology";
+      else if (era === "Showgirl" && n >= 13 && n <= 16) label = "Encore";
+      else if (
+        (era === "Taylor Swift" && n >= 12 && n <= 14) ||
+        (era === "Speak Now" && n >= 15 && n <= 16) ||
+        (era === "Red" && n >= 17 && n <= 20) ||
+        (era === "1989" && ((n >= 14 && n <= 16) || n === 22)) ||
+        (era === "folklore" && n === 17) ||
+        (era === "evermore" && n >= 16 && n <= 17)
+      ) {
+        label = "Deluxe";
+      }
+
+      if (!label) return "";
+      return `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium">${label}</span>`;
+    }
+
     const trackKey = (t) => `${t.era || "evermore"}|${t.title}`;
 
     const sortByDailyRank = (list) =>
@@ -181,6 +207,8 @@
           ? `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 font-normal">${t.era}</span>`
           : "";
 
+        const editionBadge = getEditionBadge(t);
+
         const prevT = prevTrackMap[trackKey(t)] || {};
         const mainPct = calcPctBadge(t.daily, prevT.daily, false);
         const ogPct = calcPctBadge(t.og_daily, prevT.og_daily, true);
@@ -208,7 +236,7 @@
             <td class="py-3 px-4 whitespace-nowrap">
               <span class="text-stone-400 font-medium">${displayNum}</span>${moveBadge}
             </td>
-            <td class="py-3 px-4 font-medium">${t.title}${eraTag}</td>
+            <td class="py-3 px-4 font-medium">${t.title}${editionBadge}${eraTag}</td>
             <td class="py-3 px-4 text-right font-semibold text-amber-800 whitespace-nowrap">
               ${fmtSigned(t.daily)}${mainPct}${dailySub}
             </td>
