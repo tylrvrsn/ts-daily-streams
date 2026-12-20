@@ -7,11 +7,13 @@ WIB = timezone(timedelta(hours=7))
 BASE = "https://" + "open." + "spotify.com"
 
 SOURCES = {
+    "debut": f"{BASE}/album/5eyZZoQEFQWRHkV2xgAeBw",
     "fearless_og": f"{BASE}/album/2gP2LMVcIFgVczSJqn340t",
     "fearless_tv": f"{BASE}/album/4hDok0OAJd57SGIT8xuWJH",
     "twaf_og": f"{BASE}/track/4pFvEWbjBpPUdYRQly0THs",
     "speak_now_dlx": f"{BASE}/album/6S6JQWzUrJVcJLK4fi74Fw",
     "itwam_tv": f"{BASE}/track/0kAZ3H6G9Zac4PMpmobMkj",
+    "reputation": f"{BASE}/album/6DEjYFkNZh77HPtR9V8e5g",
     "lover": f"{BASE}/album/1NAmidJlEaVgA3MpcPFYGq",
     "aotgylb": f"{BASE}/track/4P9Q0GojKVXpRTJCaL3kyy",
     "lover_remix": f"{BASE}/track/3i9UVldZOE0aD0JnyfAZZ0",
@@ -24,7 +26,23 @@ SOURCES = {
 }
 
 CATALOG = [
-    # 1. Fearless (27 tracks: OG + TV combined)
+    # 1. Taylor Swift (Debut - 14 tracks, excluding Pop Version)
+    ("Taylor Swift", "1", "Tim McGraw", ("debut", 0), None),
+    ("Taylor Swift", "2", "Picture To Burn", ("debut", 1), None),
+    ("Taylor Swift", "3", "Teardrops On My Guitar - Radio Single Remix", ("debut", 2), None),
+    ("Taylor Swift", "4", "A Place in this World", ("debut", 3), None),
+    ("Taylor Swift", "5", "Cold As You", ("debut", 4), None),
+    ("Taylor Swift", "6", "The Outside", ("debut", 5), None),
+    ("Taylor Swift", "7", "Tied Together with a Smile", ("debut", 6), None),
+    ("Taylor Swift", "8", "Stay Beautiful", ("debut", 7), None),
+    ("Taylor Swift", "9", "Should've Said No", ("debut", 8), None),
+    ("Taylor Swift", "10", "Mary's Song (Oh My My My)", ("debut", 9), None),
+    ("Taylor Swift", "11", "Our Song", ("debut", 10), None),
+    ("Taylor Swift", "12", "I'm Only Me When I'm With You", ("debut", 11), None),
+    ("Taylor Swift", "13", "Invisible", ("debut", 12), None),
+    ("Taylor Swift", "14", "A Perfectly Good Heart", ("debut", 13), None),
+
+    # 2. Fearless (27 tracks: OG + TV combined)
     ("Fearless", "1", "Fearless", ("fearless_og", 6), ("fearless_tv", 0)),
     ("Fearless", "2", "Fifteen", ("fearless_og", 7), ("fearless_tv", 1)),
     ("Fearless", "3", "Love Story", ("fearless_og", 8), ("fearless_tv", 2)),
@@ -53,7 +71,24 @@ CATALOG = [
     ("Fearless", "26", "Bye Bye Baby (From The Vault)", None, ("fearless_tv", 25)),
     ("Fearless", "—", "If This Was A Movie", ("speak_now_dlx", 15), ("itwam_tv", 0)),
 
-    # 2. Lover (20 tracks)
+    # 3. reputation (15 tracks)
+    ("reputation", "1", "...Ready For It?", ("reputation", 0), None),
+    ("reputation", "2", "End Game (feat. Ed Sheeran, Future)", ("reputation", 1), None),
+    ("reputation", "3", "I Did Something Bad", ("reputation", 2), None),
+    ("reputation", "4", "Don’t Blame Me", ("reputation", 3), None),
+    ("reputation", "5", "Delicate", ("reputation", 4), None),
+    ("reputation", "6", "Look What You Made Me Do", ("reputation", 5), None),
+    ("reputation", "7", "So It Goes...", ("reputation", 6), None),
+    ("reputation", "8", "Gorgeous", ("reputation", 7), None),
+    ("reputation", "9", "Getaway Car", ("reputation", 8), None),
+    ("reputation", "10", "King Of My Heart", ("reputation", 9), None),
+    ("reputation", "11", "Dancing With Our Hands Tied", ("reputation", 10), None),
+    ("reputation", "12", "Dress", ("reputation", 11), None),
+    ("reputation", "13", "This Is Why We Can’t Have Nice Things", ("reputation", 12), None),
+    ("reputation", "14", "Call It What You Want", ("reputation", 13), None),
+    ("reputation", "15", "New Year’s Day", ("reputation", 14), None),
+
+    # 4. Lover (20 tracks)
     ("Lover", "1", "I Forgot That You Existed", ("lover", 0), None),
     ("Lover", "2", "Cruel Summer", ("lover", 1), None),
     ("Lover", "3", "Lover", ("lover", 2), None),
@@ -75,7 +110,7 @@ CATALOG = [
     ("Lover", "—", "All Of The Girls You Loved Before", ("aotgylb", 0), None),
     ("Lover", "—", "Lover (Remix) [feat. Shawn Mendes]", ("lover_remix", 0), None),
 
-    # 3. folklore (deluxe version - 17 studio tracks)
+    # 5. folklore (deluxe version - 17 studio tracks)
     ("folklore", "1", "the 1", ("folklore", 0), None),
     ("folklore", "2", "cardigan", ("folklore", 1), None),
     ("folklore", "3", "the last great american dynasty", ("folklore", 2), None),
@@ -94,7 +129,7 @@ CATALOG = [
     ("folklore", "16", "hoax", ("folklore", 15), None),
     ("folklore", "17", "the lakes - bonus track", ("folklore", 16), None),
 
-    # 4. evermore (deluxe version - 17 tracks)
+    # 6. evermore (deluxe version - 17 tracks)
     ("evermore", "1", "willow", ("evermore", 0), None),
     ("evermore", "2", "champagne problems", ("evermore", 1), None),
     ("evermore", "3", "gold rush", ("evermore", 2), None),
@@ -113,7 +148,7 @@ CATALOG = [
     ("evermore", "16", "right where you left me", ("evermore", 15), None),
     ("evermore", "17", "it’s time to go", ("evermore", 16), None),
 
-    # 5. Midnights (The Til Dawn Edition - 23 tracks + You're Losing Me)
+    # 7. Midnights (The Til Dawn Edition - 23 tracks + You're Losing Me)
     ("Midnights", "1", "Lavender Haze", ("midnights", 0), None),
     ("Midnights", "2", "Maroon", ("midnights", 1), None),
     ("Midnights", "3", "Anti-Hero", ("midnights", 2), None),
@@ -139,7 +174,7 @@ CATALOG = [
     ("Midnights", "23", "Karma (feat. Ice Spice)", ("midnights", 22), None),
     ("Midnights", "—", "You’re Losing Me (From The Vault)", ("ylm", 0), None),
 
-    # 6. TTPD: The Anthology (31 tracks)
+    # 8. TTPD: The Anthology (31 tracks)
     ("TTPD", "1", "Fortnight (feat. Post Malone)", ("ttpd", 0), None),
     ("TTPD", "2", "The Tortured Poets Department", ("ttpd", 1), None),
     ("TTPD", "3", "My Boy Only Breaks His Favorite Toys", ("ttpd", 2), None),
@@ -172,7 +207,7 @@ CATALOG = [
     ("TTPD", "30", "Robin", ("ttpd", 29), None),
     ("TTPD", "31", "The Manuscript", ("ttpd", 30), None),
 
-    # 7. Showgirl (16 tracks)
+    # 9. Showgirl (16 tracks)
     ("Showgirl", "1", "The Fate of Ophelia", ("showgirl", 0), None),
     ("Showgirl", "2", "Elizabeth Taylor", ("showgirl", 1), None),
     ("Showgirl", "3", "Opalite", ("showgirl", 2), None),
@@ -226,7 +261,7 @@ def main():
         if sp_dc := os.environ.get("SPOTIFY_SP_DC", "").strip():
             ctx.add_cookies([{"name": "sp_dc", "value": sp_dc, "domain": ".spotify.com", "path": "/", "httpOnly": True, "secure": True}])
         for k, url in SOURCES.items():
-            scraped[k] = scrape_counts(ctx, url, 15 if "/album/" in url else 1)
+            scraped[k] = scrape_counts(ctx, url, 14 if "/album/" in url else 1)
             print(f"{k}: {len(scraped[k])}")
         browser.close()
 
