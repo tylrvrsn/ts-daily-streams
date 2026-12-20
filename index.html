@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>evermore (deluxe) — Daily Spotify Streams</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-stone-100 text-stone-900 min-h-screen p-6">
+  <main class="max-w-3xl mx-auto">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Era Tracker</p>
+          <h1 class="text-3xl font-bold mt-1">evermore (deluxe version)</h1>
+          <p id="updated" class="text-sm text-stone-500 mt-1">Loading…</p>
+        </div>
+
+        <div>
+          <label for="date-select" class="block text-xs text-stone-500 mb-1">Select Date</label>
+          <select id="date-select" class="border border-stone-300 rounded-lg px-3 py-2 text-sm bg-stone-50 font-medium"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mt-5">
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+          <div class="text-xs text-stone-500">Total Daily Streams</div>
+          <div id="daily-sum" class="text-2xl font-bold mt-1">+0</div>
+        </div>
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+          <div class="text-xs text-stone-500">Top Song That Day</div>
+          <div id="top-song" class="text-lg font-semibold mt-1 truncate">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-stone-50 text-xs uppercase text-stone-500 border-b border-stone-200">
+          <tr>
+            <th class="py-3 px-4">#</th>
+            <th class="py-3 px-4">Track</th>
+            <th class="py-3 px-4 text-right">Daily</th>
+            <th class="py-3 px-4 text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody id="rows" class="divide-y divide-stone-100 text-sm"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const fmt = (n) => Number(n || 0).toLocaleString();
+    let store = null;
+
+    function renderDate(dateKey) {
+      const entry = store.history[dateKey];
+      if (!entry) return;
+
+      document.getElementById("updated").textContent = `Logged: ${entry.updated_at}`;
+      const tracks = entry.tracks || [];
+      const dailySum = tracks.reduce((acc, t) => acc + (t.daily || 0), 0);
+      document.getElementById("daily-sum").textContent = "+" + fmt(dailySum);
+
+      const top = [...tracks].sort((a, b) => (b.daily || 0) - (a.daily || 0))[0];
+      document.getElementById("top-song").textContent =
+        top && top.daily ? `${top.title} (+${fmt(top.daily)})` : "First day baseline";
+
+      document.getElementById("rows").innerHTML = tracks.map((t, i) => `
+        <tr>
+          <td class="py-3 px-4 text-stone-400">${i + 1}</td>
+          <td class="py-3 px-4 font-medium">${t.title}</td>
+          <td class="py-3 px-4 text-right font-semibold text-amber-800">+${fmt(t.daily)}</td>
+          <td class="py-3 px-4 text-right text-stone-600">${fmt(t.total)}</td>
+        </tr>
+      `).join("");
+    }
+
+    fetch("./data.json?t=" + Date.now())
+      .then((r) => r.json())
+      .then((data) => {
+        store = data;
+        const select = document.getElementById("date-select");
+        select.innerHTML = (data.dates || []).map(d => `<option value="${d}">${d}</option>`).join("");
+        select.addEventListener("change", (e) => renderDate(e.target.value));
+        if (data.dates && data.dates.length) renderDate(data.dates[0]);
+      })
+      .catch(() => {
+        document.getElementById("updated").textContent = "Run the GitHub Action once to log today's baseline.";
+      });
+  </script>
+</body>
+</html>
