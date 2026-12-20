@@ -1,0 +1,416 @@
+{
+  "dates": [
+    "2026-12-20"
+  ],
+  "history": {
+    "2026-12-20": {
+      "updated_at": "2026-12-20 15:28 WIB",
+      "tracks": [
+        {
+          "era": "Fearless",
+          "num": "1",
+          "title": "Fearless",
+          "total": 654591193,
+          "daily": 0,
+          "tv_total": 494944816,
+          "tv_daily": 0,
+          "og_total": 159646377,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "2",
+          "title": "Fifteen",
+          "total": 275967178,
+          "daily": 0,
+          "tv_total": 139879973,
+          "tv_daily": 0,
+          "og_total": 136087205,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "3",
+          "title": "Love Story",
+          "total": 2539121843,
+          "daily": 0,
+          "tv_total": 1304975526,
+          "tv_daily": 0,
+          "og_total": 1234146317,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "4",
+          "title": "Hey Stephen",
+          "total": 183960866,
+          "daily": 0,
+          "tv_total": 125951095,
+          "tv_daily": 0,
+          "og_total": 58009771,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "5",
+          "title": "White Horse",
+          "total": 300395169,
+          "daily": 0,
+          "tv_total": 169339552,
+          "tv_daily": 0,
+          "og_total": 131055617,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "6",
+          "title": "You Belong With Me",
+          "total": 2125932698,
+          "daily": 0,
+          "tv_total": 1194294322,
+          "tv_daily": 0,
+          "og_total": 931638376,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "7",
+          "title": "Breathe (feat. Colbie Caillat)",
+          "total": 170407689,
+          "daily": 0,
+          "tv_total": 92850207,
+          "tv_daily": 0,
+          "og_total": 77557482,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "8",
+          "title": "Tell Me Why",
+          "total": 115541096,
+          "daily": 0,
+          "tv_total": 78592542,
+          "tv_daily": 0,
+          "og_total": 36948554,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "9",
+          "title": "You\u2019re Not Sorry",
+          "total": 156636868,
+          "daily": 0,
+          "tv_total": 104165326,
+          "tv_daily": 0,
+          "og_total": 52471542,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "10",
+          "title": "The Way I Loved You",
+          "total": 720507599,
+          "daily": 0,
+          "tv_total": 632142328,
+          "tv_daily": 0,
+          "og_total": 88365271,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "11",
+          "title": "Forever & Always",
+          "total": 219235932,
+          "daily": 0,
+          "tv_total": 156163892,
+          "tv_daily": 0,
+          "og_total": 63072040,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "12",
+          "title": "The Best Day",
+          "total": 124413004,
+          "daily": 0,
+          "tv_total": 76588085,
+          "tv_daily": 0,
+          "og_total": 47824919,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "13",
+          "title": "Change",
+          "total": 93840422,
+          "daily": 0,
+          "tv_total": 61907243,
+          "tv_daily": 0,
+          "og_total": 31933179,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "14",
+          "title": "Jump Then Fall",
+          "total": 111648999,
+          "daily": 0,
+          "tv_total": 81898552,
+          "tv_daily": 0,
+          "og_total": 29750447,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "15",
+          "title": "Untouchable",
+          "total": 122218603,
+          "daily": 0,
+          "tv_total": 94700769,
+          "tv_daily": 0,
+          "og_total": 27517834,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "16",
+          "title": "Forever & Always (Piano Version)",
+          "total": 103941816,
+          "daily": 0,
+          "tv_total": 73137596,
+          "tv_daily": 0,
+          "og_total": 30804220,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "17",
+          "title": "Come In With The Rain",
+          "total": 76825816,
+          "daily": 0,
+          "tv_total": 56820775,
+          "tv_daily": 0,
+          "og_total": 20005041,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "18",
+          "title": "SuperStar",
+          "total": 67718154,
+          "daily": 0,
+          "tv_total": 51191467,
+          "tv_daily": 0,
+          "og_total": 16526687,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "19",
+          "title": "The Other Side Of The Door",
+          "total": 122759829,
+          "daily": 0,
+          "tv_total": 103627092,
+          "tv_daily": 0,
+          "og_total": 19132737,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "20",
+          "title": "Today Was A Fairytale",
+          "total": 114167436,
+          "daily": 0,
+          "tv_total": 77289948,
+          "tv_daily": 0,
+          "og_total": 36877488,
+          "og_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "21",
+          "title": "You All Over Me (feat. Maren Morris) (From The Vault)",
+          "total": 137558391,
+          "daily": 0,
+          "tv_total": 137558391,
+          "tv_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "22",
+          "title": "Mr. Perfectly Fine (From The Vault)",
+          "total": 500722755,
+          "daily": 0,
+          "tv_total": 500722755,
+          "tv_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "23",
+          "title": "We Were Happy (From The Vault)",
+          "total": 78803704,
+          "daily": 0,
+          "tv_total": 78803704,
+          "tv_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "24",
+          "title": "That\u2019s When (feat. Keith Urban) (From The Vault)",
+          "total": 105095507,
+          "daily": 0,
+          "tv_total": 105095507,
+          "tv_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "25",
+          "title": "Don\u2019t You (From The Vault)",
+          "total": 98491472,
+          "daily": 0,
+          "tv_total": 98491472,
+          "tv_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "26",
+          "title": "Bye Bye Baby (From The Vault)",
+          "total": 73870764,
+          "daily": 0,
+          "tv_total": 73870764,
+          "tv_daily": 0
+        },
+        {
+          "era": "Fearless",
+          "num": "\u2014",
+          "title": "If This Was A Movie",
+          "total": 155181944,
+          "daily": 0,
+          "tv_total": 104007907,
+          "tv_daily": 0,
+          "og_total": 51174037,
+          "og_daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "1",
+          "title": "willow",
+          "total": 1140421299,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "2",
+          "title": "champagne problems",
+          "total": 875054341,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "3",
+          "title": "gold rush",
+          "total": 376601760,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "4",
+          "title": "\u2018tis the damn season",
+          "total": 360101528,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "5",
+          "title": "tolerate it",
+          "total": 463935999,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "6",
+          "title": "no body, no crime (feat. HAIM)",
+          "total": 364425276,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "7",
+          "title": "happiness",
+          "total": 261198738,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "8",
+          "title": "dorothea",
+          "total": 250503314,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "9",
+          "title": "coney island (feat. The National)",
+          "total": 245190539,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "10",
+          "title": "ivy",
+          "total": 303097450,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "11",
+          "title": "cowboy like me",
+          "total": 277754877,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "12",
+          "title": "long story short",
+          "total": 274980159,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "13",
+          "title": "marjorie",
+          "total": 341044598,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "14",
+          "title": "closure",
+          "total": 165503401,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "15",
+          "title": "evermore (feat. Bon Iver)",
+          "total": 326004602,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "16",
+          "title": "right where you left me",
+          "total": 555679942,
+          "daily": 0
+        },
+        {
+          "era": "evermore",
+          "num": "17",
+          "title": "it\u2019s time to go",
+          "total": 160043684,
+          "daily": 0
+        }
+      ]
+    }
+  }
+}
