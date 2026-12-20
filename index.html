@@ -127,6 +127,7 @@
       document.getElementById("top-song").textContent =
         top && top.daily ? `${top.title} (+${fmt(top.daily)})` : "First day baseline";
 
+      // Assign rank numbers only to numbered album tracks (tracks with "—" stay unnumbered)
       const prevRankMap = {};
       if (sortMode === "daily") {
         const dateIdx = store.dates.indexOf(dateKey);
@@ -136,22 +137,30 @@
           const prevFiltered = activeEra === "All"
             ? prevAll
             : prevAll.filter((t) => (t.era || "evermore") === activeEra);
-          sortByDailyRank(prevFiltered).forEach((t, idx) => {
-            prevRankMap[trackKey(t)] = idx + 1;
+          let prevAlbumRank = 0;
+          sortByDailyRank(prevFiltered).forEach((t) => {
+            if (t.num !== "—") {
+              prevAlbumRank += 1;
+              prevRankMap[trackKey(t)] = prevAlbumRank;
+            }
           });
         }
       }
 
       const displayTracks = sortMode === "daily" ? rankedTracks : filteredTracks;
+      let albumRankCounter = 0;
 
       document.getElementById("rows").innerHTML = displayTracks.map((t, i) => {
-        const rankNum = i + 1;
-        // In Tracklist mode, preserve custom track numbers (like "—" for ITWAM); in Daily Rank mode, show 1..N
-        const displayNum = sortMode === "daily" ? rankNum : (t.num || rankNum);
-        let moveBadge = "";
+        const isStandalone = t.num === "—";
+        if (!isStandalone) albumRankCounter += 1;
 
-        if (sortMode === "daily" && prevRankMap[trackKey(t)] !== undefined && dailySum > 0) {
-          const diff = prevRankMap[trackKey(t)] - rankNum;
+        const displayNum = isStandalone
+          ? "—"
+          : (sortMode === "daily" ? albumRankCounter : (t.num || i + 1));
+
+        let moveBadge = "";
+        if (sortMode === "daily" && !isStandalone && prevRankMap[trackKey(t)] !== undefined && dailySum > 0) {
+          const diff = prevRankMap[trackKey(t)] - albumRankCounter;
           if (diff > 0) {
             moveBadge = `<span class="ml-1.5 text-[11px] font-semibold text-emerald-600">▲${diff}</span>`;
           } else if (diff < 0) {
@@ -165,7 +174,6 @@
           ? `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 font-normal">${t.era}</span>`
           : "";
 
-        // Sub-lines under Daily & Total for combined OG + TV tracks
         const hasTv = t.tv_total !== undefined;
         const hasOg = t.og_total !== undefined && t.og_total !== null;
 
