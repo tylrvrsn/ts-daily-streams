@@ -8,36 +8,14 @@ DATA_FILE = "data.json"
 WIB = timezone(timedelta(hours=7))
 
 SOURCES = {
-    "evermore": "https://" + "open." + "spotify.com" + "/album/6AORtDjduMM3bupSWzbTSG",
     "fearless_og": "https://" + "open." + "spotify.com" + "/album/2gP2LMVcIFgVczSJqn340t",
     "fearless_tv": "https://" + "open." + "spotify.com" + "/album/4hDok0OAJd57SGIT8xuWJH",
     "twaf_og": "https://" + "open." + "spotify.com" + "/track/4pFvEWbjBpPUdYRQly0THs",
     "speak_now_dlx": "https://" + "open." + "spotify.com" + "/album/6S6JQWzUrJVcJLK4fi74Fw",
     "itwam_tv": "https://" + "open." + "spotify.com" + "/track/0kAZ3H6G9Zac4PMpmobMkj",
+    "evermore": "https://" + "open." + "spotify.com" + "/album/6AORtDjduMM3bupSWzbTSG",
 }
 
-EVERMORE_TRACKS = [
-    "willow",
-    "champagne problems",
-    "gold rush",
-    "‘tis the damn season",
-    "tolerate it",
-    "no body, no crime (feat. HAIM)",
-    "happiness",
-    "dorothea",
-    "coney island (feat. The National)",
-    "ivy",
-    "cowboy like me",
-    "long story short",
-    "marjorie",
-    "closure",
-    "evermore (feat. Bon Iver)",
-    "right where you left me",
-    "it’s time to go",
-]
-
-# Each entry maps: (track_num, display_title, og_source_and_index, tv_source_and_index)
-# Note: Fearless Platinum OG puts the 6 bonus tracks at indices 0..5 and standard 1..13 at indices 6..18
 FEARLESS_MAP = [
     ("1", "Fearless", ("fearless_og", 6), ("fearless_tv", 0)),
     ("2", "Fifteen", ("fearless_og", 7), ("fearless_tv", 1)),
@@ -66,6 +44,26 @@ FEARLESS_MAP = [
     ("25", "Don’t You (From The Vault)", None, ("fearless_tv", 24)),
     ("26", "Bye Bye Baby (From The Vault)", None, ("fearless_tv", 25)),
     ("—", "If This Was A Movie", ("speak_now_dlx", 15), ("itwam_tv", 0)),
+]
+
+EVERMORE_TRACKS = [
+    "willow",
+    "champagne problems",
+    "gold rush",
+    "‘tis the damn season",
+    "tolerate it",
+    "no body, no crime (feat. HAIM)",
+    "happiness",
+    "dorothea",
+    "coney island (feat. The National)",
+    "ivy",
+    "cowboy like me",
+    "long story short",
+    "marjorie",
+    "closure",
+    "evermore (feat. Bon Iver)",
+    "right where you left me",
+    "it’s time to go",
 ]
 
 def load_data():
@@ -138,25 +136,10 @@ def main():
 
     all_tracks = []
 
-    # 1. Build evermore tracks
-    for idx, title in enumerate(EVERMORE_TRACKS):
-        prev = last_map.get(("evermore", title), {})
-        prev_total = prev.get("total", 0)
-        new_total = scraped["evermore"][idx] if idx < len(scraped["evermore"]) else prev_total
-        daily = (new_total - prev_total) if (prev_total > 0 and new_total >= prev_total) else 0
-        all_tracks.append({
-            "era": "evermore",
-            "num": str(idx + 1),
-            "title": title,
-            "total": new_total,
-            "daily": daily,
-        })
-
-    # 2. Build Fearless combined (OG + TV) tracks
+    # 1. Fearless combined (OG + TV) first -> appears on the left
     for num, title, og_ref, tv_ref in FEARLESS_MAP:
         prev = last_map.get(("Fearless", title), {})
 
-        # OG calculation
         prev_og = prev.get("og_total", 0)
         if og_ref:
             src_key, src_idx = og_ref
@@ -167,7 +150,6 @@ def main():
             og_total = None
             og_daily = None
 
-        # TV calculation
         prev_tv = prev.get("tv_total", 0)
         src_key, src_idx = tv_ref
         arr = scraped.get(src_key, [])
@@ -191,6 +173,20 @@ def main():
             entry["og_daily"] = og_daily
 
         all_tracks.append(entry)
+
+    # 2. evermore second -> appears on the right
+    for idx, title in enumerate(EVERMORE_TRACKS):
+        prev = last_map.get(("evermore", title), {})
+        prev_total = prev.get("total", 0)
+        new_total = scraped["evermore"][idx] if idx < len(scraped["evermore"]) else prev_total
+        daily = (new_total - prev_total) if (prev_total > 0 and new_total >= prev_total) else 0
+        all_tracks.append({
+            "era": "evermore",
+            "num": str(idx + 1),
+            "title": title,
+            "total": new_total,
+            "daily": daily,
+        })
 
     new_sum = sum(t["total"] for t in all_tracks)
     if new_sum == 0:
