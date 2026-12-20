@@ -61,9 +61,9 @@
     const cleanTitle = (title) => (title || "").replace(/\s*\(From The Vault\)/gi, "");
 
     function getEditionBadge(t) {
-      const isVault = /\(From The Vault\)/i.test(t.title || "");
-      const n = parseInt(t.num, 10);
       const era = t.era || "evermore";
+      const isVault = /\(From The Vault\)/i.test(t.title || "") && era !== "Midnights";
+      const n = parseInt(t.num, 10);
       let label = "";
 
       if (isVault) label = "Vault";
