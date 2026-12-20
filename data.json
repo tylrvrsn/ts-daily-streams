@@ -295,7 +295,7 @@
         {
           "era": "Fearless",
           "num": "18",
-          "title": "SuperStar",
+          "title": "Superstar",
           "total": 67718154,
           "daily": 0,
           "tv_total": 51191467,
@@ -2643,11 +2643,11 @@
           "num": "18",
           "title": "Superstar",
           "total": 67727786,
-          "daily": 0,
+          "daily": 9632,
           "tv_total": 51199234,
-          "tv_daily": 0,
+          "tv_daily": 7767,
           "og_total": 16528552,
-          "og_daily": 0
+          "og_daily": 1865
         },
         {
           "era": "Fearless",
