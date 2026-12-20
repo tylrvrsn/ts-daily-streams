@@ -1,4 +1,4 @@
-name: Daily evermore Streams
+name: Daily TS Streams
 
 on:
   schedule:
