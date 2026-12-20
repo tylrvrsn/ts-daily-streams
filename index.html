@@ -61,6 +61,23 @@
     let activeEra = "All";
     let sortMode = "tracklist";
 
+    const ERA_TITLES = {
+      "All": "All Tracked Eras",
+      "Taylor Swift": "Taylor Swift (Deluxe Edition)",
+      "Fearless": "Fearless (Taylor’s Version)",
+      "Speak Now": "Speak Now (Taylor’s Version)",
+      "Red": "Red (Taylor’s Version)",
+      "1989": "1989 (Taylor’s Version) [Deluxe]",
+      "reputation": "reputation",
+      "Lover": "Lover",
+      "folklore": "folklore (deluxe version)",
+      "evermore": "evermore (deluxe version)",
+      "Midnights": "Midnights (The Til Dawn Edition)",
+      "TTPD": "THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY",
+      "Showgirl": "The Life of a Showgirl: The Encore",
+      "Other": "Other"
+    };
+
     const trackKey = (t) => `${t.era || "evermore"}|${t.title}`;
 
     const sortByDailyRank = (list) =>
@@ -272,7 +289,7 @@
         : allTracks.filter((t) => (t.era || "evermore") === activeEra);
 
       document.getElementById("heading").textContent =
-        activeEra === "All" ? "All Tracked Eras" : activeEra;
+        ERA_TITLES[activeEra] || activeEra;
 
       const rankedAll = sortByDailyRank(filteredTracks);
       const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
