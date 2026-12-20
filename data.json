@@ -4,7 +4,7 @@
   ],
   "history": {
     "2026-12-20": {
-      "updated_at": "2026-12-20 15:28 WIB",
+      "updated_at": "2026-12-20 15:46 WIB",
       "tracks": [
         {
           "era": "Fearless",
@@ -408,6 +408,118 @@
           "num": "17",
           "title": "it\u2019s time to go",
           "total": 160043684,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "1",
+          "title": "The Fate of Ophelia",
+          "total": 1842785516,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "2",
+          "title": "Elizabeth Taylor",
+          "total": 428710946,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "3",
+          "title": "Opalite",
+          "total": 961018651,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "4",
+          "title": "Father Figure",
+          "total": 368383098,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "5",
+          "title": "Eldest Daughter",
+          "total": 247165739,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "6",
+          "title": "Ruin The Friendship",
+          "total": 287216799,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "7",
+          "title": "Actually Romantic",
+          "total": 282641384,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "8",
+          "title": "Wi$h Li$t",
+          "total": 335888346,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "9",
+          "title": "Wood",
+          "total": 282361057,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "10",
+          "title": "CANCELLED!",
+          "total": 270712070,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "11",
+          "title": "Honey",
+          "total": 233310862,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "12",
+          "title": "The Life of a Showgirl (feat. Sabrina Carpenter)",
+          "total": 326505386,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "13",
+          "title": "Patient Zero",
+          "total": 192634175,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "14",
+          "title": "Cleveland!",
+          "total": 62914304,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "15",
+          "title": "Pink Clouding",
+          "total": 69359629,
+          "daily": 0
+        },
+        {
+          "era": "Showgirl",
+          "num": "16",
+          "title": "Babylon",
+          "total": 73643509,
           "daily": 0
         }
       ]
