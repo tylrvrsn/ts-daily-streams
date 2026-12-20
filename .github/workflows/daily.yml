@@ -26,6 +26,8 @@ jobs:
           playwright install chromium
 
       - name: Run stream tracker
+        env:
+          SPOTIFY_SP_DC: ${{ secrets.SPOTIFY_SP_DC }}
         run: python fetch_streams.py
 
       - name: Save history to data.json
