@@ -60,7 +60,7 @@ CATALOG = [
     # 1. Taylor Swift (Debut - 14 tracks, excluding Pop Version)
     ("Taylor Swift", "1", "Tim McGraw", ("debut", 0), None),
     ("Taylor Swift", "2", "Picture To Burn", ("debut", 1), None),
-    ("Taylor Swift", "3", "Teardrops On My Guitar - Radio Single Remix", ("debut", 2), None),
+    ("Taylor Swift", "3", "Teardrops On My Guitar", ("debut", 2), None),
     ("Taylor Swift", "4", "A Place in this World", ("debut", 3), None),
     ("Taylor Swift", "5", "Cold As You", ("debut", 4), None),
     ("Taylor Swift", "6", "The Outside", ("debut", 5), None),
@@ -91,7 +91,7 @@ CATALOG = [
     ("Fearless", "15", "Untouchable", ("fearless_og", 1), ("fearless_tv", 14)),
     ("Fearless", "16", "Forever & Always (Piano Version)", ("fearless_og", 2), ("fearless_tv", 15)),
     ("Fearless", "17", "Come In With The Rain", ("fearless_og", 3), ("fearless_tv", 16)),
-    ("Fearless", "18", "SuperStar", ("fearless_og", 4), ("fearless_tv", 17)),
+    ("Fearless", "18", "Superstar", ("fearless_og", 4), ("fearless_tv", 17)),
     ("Fearless", "19", "The Other Side Of The Door", ("fearless_og", 5), ("fearless_tv", 18)),
     ("Fearless", "20", "Today Was A Fairytale", ("twaf_og", 0), ("fearless_tv", 19)),
     ("Fearless", "21", "You All Over Me (feat. Maren Morris) (From The Vault)", None, ("fearless_tv", 20)),
@@ -240,7 +240,7 @@ CATALOG = [
     ("folklore", "14", "betty", ("folklore", 13), None),
     ("folklore", "15", "peace", ("folklore", 14), None),
     ("folklore", "16", "hoax", ("folklore", 15), None),
-    ("folklore", "17", "the lakes - bonus track", ("folklore", 16), None),
+    ("folklore", "17", "the lakes", ("folklore", 16), None),
 
     # 6. evermore (deluxe version - 17 tracks)
     ("evermore", "1", "willow", ("evermore", 0), None),
