@@ -132,24 +132,25 @@
 
       if (effectiveSort === "daily" && prevList.length) {
         let prevAlbumRank = 0;
-        sortByDailyRank(prevList).forEach((t) => {
-          if (t.num !== "—") {
-            prevAlbumRank += 1;
-            prevRankMap[trackKey(t)] = prevAlbumRank;
-          }
-        });
+      sortByDailyRank(prevList).forEach((t) => {
+       if (activeEra === "All" || t.num !== "—") {
+         prevAlbumRank += 1;
+         prevRankMap[trackKey(t)] = prevAlbumRank;
+       }
+     });
       }
 
       const displayTracks = effectiveSort === "daily" ? rankedTracks : currentList;
       let albumRankCounter = 0;
 
       const rowsHTML = displayTracks.map((t, i) => {
-        const isStandalone = t.num === "—";
-        if (!isStandalone) albumRankCounter += 1;
+      const isStandalone = activeEra !== "All" && t.num === "—";
+      if (!isStandalone) albumRankCounter += 1;
 
-        const displayNum = isStandalone
-          ? "—"
-          : (effectiveSort === "daily" ? albumRankCounter : (t.num || i + 1));
+      const displayNum = isStandalone
+       ? "—"
+       : ((activeEra === "All" || effectiveSort === "daily") ? albumRankCounter : (t.num || i + 1));
+
 
         let moveBadge = "";
         if (effectiveSort === "daily" && !isStandalone && prevRankMap[trackKey(t)] !== undefined && dailySum > 0) {
