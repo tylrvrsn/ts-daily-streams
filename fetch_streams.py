@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timezone, timedelta
 from playwright.sync_api import sync_playwright
 
-ALBUM_URL = "https://" + "spotify.com" + "/album/6AORtDjduMM3bupSWzbTSG"
+ALBUM_URL = "https://" + "open." + "spotify.com" + "/album/6AORtDjduMM3bupSWzbTSG"
 DATA_FILE = "data.json"
 WIB = timezone(timedelta(hours=7))
 
@@ -36,13 +36,14 @@ def load_data():
 
 def scrape_spotify_totals(url):
     sp_dc = os.environ.get("SPOTIFY_SP_DC", "").strip()
+    print(f"Cookie loaded: {bool(sp_dc)} (length: {len(sp_dc)})")
     captured_payloads = []
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            viewport={"width": 1280, "height": 1400},
+            viewport={"width": 1280, "height": 1800},
         )
         if sp_dc:
             context.add_cookies([{
@@ -57,7 +58,7 @@ def scrape_spotify_totals(url):
         page = context.new_page()
 
         def handle_response(response):
-            if "pathfinder" in response.url or "spotify.com" in response.url:
+            if "pathfinder" in response.url or "api-partner" in response.url:
                 try:
                     captured_payloads.append(response.text())
                 except Exception:
@@ -66,13 +67,22 @@ def scrape_spotify_totals(url):
         page.on("response", handle_response)
         page.goto(url, wait_until="domcontentloaded", timeout=60000)
         page.wait_for_timeout(8000)
+        print("Final page URL:", page.url)
         html = page.content()
+        visible_text = page.inner_text("body")
         browser.close()
 
+    # 1. Check JSON payloads & HTML (case-insensitive for playcount / playCount)
     for blob in captured_payloads + [html]:
-        matches = re.findall(r'"playcount"\s*:\s*"?(\d+)"?', blob)
+        matches = re.findall(r'"playcount"\s*:\s*"?(\d+)"?', blob, flags=re.IGNORECASE)
         if len(matches) >= 15:
             return [int(m) for m in matches[:len(TRACK_TITLES)]]
+
+    # 2. Fallback: extract large comma-formatted playcounts visible in the tracklist
+    vis_matches = re.findall(r'\b\d{1,3}(?:,\d{3}){2,3}\b', visible_text)
+    if len(vis_matches) >= 15:
+        return [int(m.replace(",", "")) for m in vis_matches[:len(TRACK_TITLES)]]
+
     return []
 
 def main():
