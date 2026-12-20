@@ -38,5 +38,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@github.com"
           git add data.json
-          git diff --staged --quiet || git commit -m "Log daily evermore streams"
+          git diff --staged --quiet || git commit -m "Log daily TS streams"
           git push
