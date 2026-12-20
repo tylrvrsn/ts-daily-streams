@@ -13,6 +13,7 @@ SOURCES = {
     "speak_now_dlx": f"{BASE}/album/6S6JQWzUrJVcJLK4fi74Fw",
     "itwam_tv": f"{BASE}/track/0kAZ3H6G9Zac4PMpmobMkj",
     "evermore": f"{BASE}/album/6AORtDjduMM3bupSWzbTSG",
+    "showgirl": f"{BASE}/album/4hF2gTGuPYlykYuphDxi8J",
 }
 
 CATALOG = [
@@ -60,6 +61,22 @@ CATALOG = [
     ("evermore", "15", "evermore (feat. Bon Iver)", ("evermore", 14), None),
     ("evermore", "16", "right where you left me", ("evermore", 15), None),
     ("evermore", "17", "it’s time to go", ("evermore", 16), None),
+    ("Showgirl", "1", "The Fate of Ophelia", ("showgirl", 0), None),
+    ("Showgirl", "2", "Elizabeth Taylor", ("showgirl", 1), None),
+    ("Showgirl", "3", "Opalite", ("showgirl", 2), None),
+    ("Showgirl", "4", "Father Figure", ("showgirl", 3), None),
+    ("Showgirl", "5", "Eldest Daughter", ("showgirl", 4), None),
+    ("Showgirl", "6", "Ruin The Friendship", ("showgirl", 5), None),
+    ("Showgirl", "7", "Actually Romantic", ("showgirl", 6), None),
+    ("Showgirl", "8", "Wi$h Li$t", ("showgirl", 7), None),
+    ("Showgirl", "9", "Wood", ("showgirl", 8), None),
+    ("Showgirl", "10", "CANCELLED!", ("showgirl", 9), None),
+    ("Showgirl", "11", "Honey", ("showgirl", 10), None),
+    ("Showgirl", "12", "The Life of a Showgirl (feat. Sabrina Carpenter)", ("showgirl", 11), None),
+    ("Showgirl", "13", "Patient Zero", ("showgirl", 12), None),
+    ("Showgirl", "14", "Cleveland!", ("showgirl", 13), None),
+    ("Showgirl", "15", "Pink Clouding", ("showgirl", 14), None),
+    ("Showgirl", "16", "Babylon", ("showgirl", 15), None),
 ]
 
 def scrape_counts(context, url, min_expected=1):
@@ -82,7 +99,6 @@ def main():
     data = json.load(open(DATA_FILE, encoding="utf-8")) if os.path.exists(DATA_FILE) else {"dates": [], "history": {}}
     today = datetime.now(WIB).strftime("%Y-%m-%d")
 
-    # Compare against the previous day (if updating today) or the latest saved date
     prev_dates = [d for d in data["dates"] if d != today]
     base_date = sorted(prev_dates)[-1] if (today in data["history"] and prev_dates) else (sorted(data["dates"])[-1] if data["dates"] else None)
     base_tracks = data["history"][base_date]["tracks"] if base_date else []
