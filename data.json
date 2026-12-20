@@ -4,7 +4,7 @@
   ],
   "history": {
     "2026-12-20": {
-      "updated_at": "2026-12-20 17:37 WIB",
+      "updated_at": "2026-12-20 17:53 WIB",
       "tracks": [
         {
           "era": "Taylor Swift",
@@ -387,6 +387,570 @@
           "tv_total": 104007907,
           "tv_daily": 0,
           "og_total": 51174037,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "1",
+          "title": "Mine",
+          "total": 359084963,
+          "daily": 0,
+          "tv_total": 300816787,
+          "tv_daily": 0,
+          "og_total": 58268176,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "2",
+          "title": "Sparks Fly",
+          "total": 418949326,
+          "daily": 0,
+          "tv_total": 200199927,
+          "tv_daily": 0,
+          "og_total": 218749399,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "3",
+          "title": "Back To December",
+          "total": 865406070,
+          "daily": 0,
+          "tv_total": 324891501,
+          "tv_daily": 0,
+          "og_total": 540514569,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "4",
+          "title": "Speak Now",
+          "total": 322864444,
+          "daily": 0,
+          "tv_total": 155047178,
+          "tv_daily": 0,
+          "og_total": 167817266,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "5",
+          "title": "Dear John",
+          "total": 320509591,
+          "daily": 0,
+          "tv_total": 159330024,
+          "tv_daily": 0,
+          "og_total": 161179567,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "6",
+          "title": "Mean",
+          "total": 427579649,
+          "daily": 0,
+          "tv_total": 147468167,
+          "tv_daily": 0,
+          "og_total": 280111482,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "7",
+          "title": "The Story Of Us",
+          "total": 213952001,
+          "daily": 0,
+          "tv_total": 158594892,
+          "tv_daily": 0,
+          "og_total": 55357109,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "8",
+          "title": "Never Grow Up",
+          "total": 202446285,
+          "daily": 0,
+          "tv_total": 98285442,
+          "tv_daily": 0,
+          "og_total": 104160843,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "9",
+          "title": "Enchanted",
+          "total": 1668894491,
+          "daily": 0,
+          "tv_total": 576373868,
+          "tv_daily": 0,
+          "og_total": 1092520623,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "10",
+          "title": "Better Than Revenge",
+          "total": 463147441,
+          "daily": 0,
+          "tv_total": 191285729,
+          "tv_daily": 0,
+          "og_total": 271861712,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "11",
+          "title": "Innocent",
+          "total": 131321697,
+          "daily": 0,
+          "tv_total": 72352337,
+          "tv_daily": 0,
+          "og_total": 58969360,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "12",
+          "title": "Haunted",
+          "total": 260342617,
+          "daily": 0,
+          "tv_total": 136651476,
+          "tv_daily": 0,
+          "og_total": 123691141,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "13",
+          "title": "Last Kiss",
+          "total": 302953738,
+          "daily": 0,
+          "tv_total": 155335146,
+          "tv_daily": 0,
+          "og_total": 147618592,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "14",
+          "title": "Long Live",
+          "total": 365046378,
+          "daily": 0,
+          "tv_total": 242562633,
+          "tv_daily": 0,
+          "og_total": 122483745,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "15",
+          "title": "Ours",
+          "total": 168540485,
+          "daily": 0,
+          "tv_total": 87725507,
+          "tv_daily": 0,
+          "og_total": 80814978,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "16",
+          "title": "Superman",
+          "total": 91080660,
+          "daily": 0,
+          "tv_total": 61885223,
+          "tv_daily": 0,
+          "og_total": 29195437,
+          "og_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "17",
+          "title": "Electric Touch (feat. Fall Out Boy) (From The Vault)",
+          "total": 130298278,
+          "daily": 0,
+          "tv_total": 130298278,
+          "tv_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "18",
+          "title": "When Emma Falls in Love (From The Vault)",
+          "total": 116587625,
+          "daily": 0,
+          "tv_total": 116587625,
+          "tv_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "19",
+          "title": "I Can See You (From The Vault)",
+          "total": 360623950,
+          "daily": 0,
+          "tv_total": 360623950,
+          "tv_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "20",
+          "title": "Castles Crumbling (feat. Hayley Williams) (From The Vault)",
+          "total": 124354103,
+          "daily": 0,
+          "tv_total": 124354103,
+          "tv_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "21",
+          "title": "Foolish One (From The Vault)",
+          "total": 148015388,
+          "daily": 0,
+          "tv_total": 148015388,
+          "tv_daily": 0
+        },
+        {
+          "era": "Speak Now",
+          "num": "22",
+          "title": "Timeless (From The Vault)",
+          "total": 138916498,
+          "daily": 0,
+          "tv_total": 138916498,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "1",
+          "title": "State Of Grace",
+          "total": 172024430,
+          "daily": 0,
+          "tv_total": 172024430,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "2",
+          "title": "Red",
+          "total": 484198040,
+          "daily": 0,
+          "tv_total": 484198040,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "3",
+          "title": "Treacherous",
+          "total": 153746165,
+          "daily": 0,
+          "tv_total": 153746165,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "4",
+          "title": "I Knew You Were Trouble",
+          "total": 525930823,
+          "daily": 0,
+          "tv_total": 525930823,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "5",
+          "title": "All Too Well",
+          "total": 439198504,
+          "daily": 0,
+          "tv_total": 439198504,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "6",
+          "title": "22",
+          "total": 433421130,
+          "daily": 0,
+          "tv_total": 433421130,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "7",
+          "title": "I Almost Do",
+          "total": 135300775,
+          "daily": 0,
+          "tv_total": 135300775,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "8",
+          "title": "We Are Never Ever Getting Back Together",
+          "total": 509769996,
+          "daily": 0,
+          "tv_total": 509769996,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "9",
+          "title": "Stay Stay Stay",
+          "total": 119330306,
+          "daily": 0,
+          "tv_total": 119330306,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "10",
+          "title": "The Last Time (feat. Gary Lightbody)",
+          "total": 177368564,
+          "daily": 0,
+          "tv_total": 177368564,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "11",
+          "title": "Holy Ground",
+          "total": 125501505,
+          "daily": 0,
+          "tv_total": 125501505,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "12",
+          "title": "Sad Beautiful Tragic",
+          "total": 145724880,
+          "daily": 0,
+          "tv_total": 145724880,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "13",
+          "title": "The Lucky One",
+          "total": 106585771,
+          "daily": 0,
+          "tv_total": 106585771,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "14",
+          "title": "Everything Has Changed (feat. Ed Sheeran)",
+          "total": 257249111,
+          "daily": 0,
+          "tv_total": 257249111,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "15",
+          "title": "Starlight",
+          "total": 100246640,
+          "daily": 0,
+          "tv_total": 100246640,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "16",
+          "title": "Begin Again",
+          "total": 189540212,
+          "daily": 0,
+          "tv_total": 189540212,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "17",
+          "title": "The Moment I Knew",
+          "total": 101525053,
+          "daily": 0,
+          "tv_total": 101525053,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "18",
+          "title": "Come Back...Be Here",
+          "total": 172266547,
+          "daily": 0,
+          "tv_total": 172266547,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "19",
+          "title": "Girl At Home",
+          "total": 82598290,
+          "daily": 0,
+          "tv_total": 82598290,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "20",
+          "title": "State Of Grace (Acoustic Version)",
+          "total": 77817403,
+          "daily": 0,
+          "tv_total": 77817403,
+          "tv_daily": 0,
+          "og_total": 0,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "21",
+          "title": "Ronan",
+          "total": 69513594,
+          "daily": 0,
+          "tv_total": 61593172,
+          "tv_daily": 0,
+          "og_total": 7920422,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "22",
+          "title": "Better Man (From The Vault)",
+          "total": 230415158,
+          "daily": 0,
+          "tv_total": 230415158,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "23",
+          "title": "Nothing New (feat. Phoebe Bridgers) (From The Vault)",
+          "total": 319592171,
+          "daily": 0,
+          "tv_total": 319592171,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "24",
+          "title": "Babe (From The Vault)",
+          "total": 182128497,
+          "daily": 0,
+          "tv_total": 182128497,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "25",
+          "title": "Message In A Bottle (From The Vault)",
+          "total": 311567432,
+          "daily": 0,
+          "tv_total": 311567432,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "26",
+          "title": "I Bet You Think About Me (feat. Chris Stapleton) (From The Vault)",
+          "total": 306613220,
+          "daily": 0,
+          "tv_total": 306613220,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "27",
+          "title": "Forever Winter (From The Vault)",
+          "total": 129007970,
+          "daily": 0,
+          "tv_total": 129007970,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "28",
+          "title": "Run (feat. Ed Sheeran) (From The Vault)",
+          "total": 173552137,
+          "daily": 0,
+          "tv_total": 173552137,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "29",
+          "title": "The Very First Night (From The Vault)",
+          "total": 241671897,
+          "daily": 0,
+          "tv_total": 241671897,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "30",
+          "title": "All Too Well (10 Minute Version) (From The Vault)",
+          "total": 1330673989,
+          "daily": 0,
+          "tv_total": 1330673989,
+          "tv_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "\u2014",
+          "title": "Eyes Open",
+          "total": 106991349,
+          "daily": 0,
+          "tv_total": 53218117,
+          "tv_daily": 0,
+          "og_total": 53773232,
+          "og_daily": 0
+        },
+        {
+          "era": "Red",
+          "num": "\u2014",
+          "title": "Safe & Sound (feat. Joy Williams and John Paul White)",
+          "total": 353445494,
+          "daily": 0,
+          "tv_total": 88954037,
+          "tv_daily": 0,
+          "og_total": 264491457,
           "og_daily": 0
         },
         {
