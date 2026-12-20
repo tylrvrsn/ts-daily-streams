@@ -36,7 +36,7 @@ SOURCES = {
     "two_is_better": f"{BASE}/track/1MaqkdFNIKPdpQGDzme5ss",
     "both_of_us": f"{BASE}/track/3r9bgSJlJz2zlevcBRYXko",
     "highway_dont_care": f"{BASE}/track/4wFUdSCer8bdQsrp1M90sa",
-    "sweeter_than_fiction": f"{BASE}/track/0RFCHlNuTeU536KvQTfb9Y",
+    "sweeter_than_fiction": f"{BASE}/track/0RFCHlNuTeUHIB36VuVbOL",
     "idwlf": f"{BASE}/track/3NdDpSvN911VPGivFlV5d0",
     "september": f"{BASE}/track/5eGX87IiKsGuzS3iw4CfCX",
     "babe": f"{BASE}/track/7fRruZ12gXGwBs0zXQ6e5V",
@@ -46,13 +46,13 @@ SOURCES = {
     "only_the_young": f"{BASE}/track/2dgFqt3w9xIQRjhPtwNk3D",
     "gasoline": f"{BASE}/track/2bzUVEvpZ7At5cYz1kOLI9",
     "renegade": f"{BASE}/track/1aU1wpYBSpP0M6IiihY5Ue",
-    "birch": f"{BASE}/track/7wo2UNeQBowm28hfAJs201",
-    "joker_queen": f"{BASE}/track/6N1K5OV4QBFFGpw9762201",
+    "birch": f"{BASE}/track/7wo2UNeQBowm28hfAJsEMz",
+    "joker_queen": f"{BASE}/track/6N1K5OVVCopBjGViHs2IvP",
     "carolina": f"{BASE}/track/4axSuOg3BqsowKjRpj59RU",
     "the_alcott": f"{BASE}/track/6INztpNwOTlfSKTuPo0HOP",
     "us": f"{BASE}/album/56bdWeO40o3WfAD2Lja4dl",
     "i_knew_it": f"{BASE}/album/3ZLIShtR6Fjs4nTWFpBUB6",
-    "holiday_ep": f"{BASE}/album/7vzYp7FrxfTRjogINBYjy0",
+    "holiday_ep": f"{BASE}/album/7vzYp7FrKnTRoktBYsx9SF",
 
 }
 
