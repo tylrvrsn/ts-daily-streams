@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>evermore (deluxe) — Daily Spotify Streams</title>
-  <script src="https://tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-stone-100 text-stone-900 min-h-screen p-6">
   <main class="max-w-3xl mx-auto">
@@ -34,11 +34,24 @@
       </div>
     </div>
 
+    <!-- Sort Toggle Bar -->
+    <div class="flex items-center justify-between mb-3 px-1">
+      <span id="view-label" class="text-xs font-medium text-stone-500">Showing: Album Tracklist</span>
+      <div class="inline-flex rounded-lg bg-stone-200/80 p-1 text-xs font-semibold">
+        <button id="btn-tracklist" onclick="setSort('tracklist')" class="px-3 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition">
+          Tracklist
+        </button>
+        <button id="btn-daily" onclick="setSort('daily')" class="px-3 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition">
+          Daily Rank
+        </button>
+      </div>
+    </div>
+
     <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200">
       <table class="w-full text-left border-collapse">
         <thead class="bg-stone-50 text-xs uppercase text-stone-500 border-b border-stone-200">
           <tr>
-            <th class="py-3 px-4">#</th>
+            <th class="py-3 px-4 w-20">#</th>
             <th class="py-3 px-4">Track</th>
             <th class="py-3 px-4 text-right">Daily</th>
             <th class="py-3 px-4 text-right">Total</th>
@@ -52,28 +65,82 @@
   <script>
     const fmt = (n) => Number(n || 0).toLocaleString();
     let store = null;
+    let sortMode = "tracklist"; // Default: original album tracklist with no arrows
+
+    const sortByDailyRank = (list) =>
+      [...list].sort((a, b) => (b.daily || 0) - (a.daily || 0) || (b.total || 0) - (a.total || 0));
+
+    function setSort(mode) {
+      sortMode = mode;
+      const btnTracklist = document.getElementById("btn-tracklist");
+      const btnDaily = document.getElementById("btn-daily");
+      const activeClass = "px-3 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition";
+      const inactiveClass = "px-3 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition";
+
+      btnTracklist.className = mode === "tracklist" ? activeClass : inactiveClass;
+      btnDaily.className = mode === "daily" ? activeClass : inactiveClass;
+      document.getElementById("view-label").textContent =
+        mode === "tracklist" ? "Showing: Album Tracklist" : "Showing: Daily Streams Ranking";
+
+      const currentDate = document.getElementById("date-select").value;
+      if (currentDate) renderDate(currentDate);
+    }
 
     function renderDate(dateKey) {
       const entry = store.history[dateKey];
       if (!entry) return;
 
       document.getElementById("updated").textContent = `Logged: ${entry.updated_at}`;
-      const tracks = entry.tracks || [];
-      const dailySum = tracks.reduce((acc, t) => acc + (t.daily || 0), 0);
+      const originalTracks = entry.tracks || [];
+      const rankedTracks = sortByDailyRank(originalTracks);
+
+      const dailySum = originalTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
       document.getElementById("daily-sum").textContent = "+" + fmt(dailySum);
 
-      const top = [...tracks].sort((a, b) => (b.daily || 0) - (a.daily || 0))[0];
+      const top = rankedTracks[0];
       document.getElementById("top-song").textContent =
         top && top.daily ? `${top.title} (+${fmt(top.daily)})` : "First day baseline";
 
-      document.getElementById("rows").innerHTML = tracks.map((t, i) => `
-        <tr>
-          <td class="py-3 px-4 text-stone-400">${i + 1}</td>
-          <td class="py-3 px-4 font-medium">${t.title}</td>
-          <td class="py-3 px-4 text-right font-semibold text-amber-800">+${fmt(t.daily)}</td>
-          <td class="py-3 px-4 text-right text-stone-600">${fmt(t.total)}</td>
-        </tr>
-      `).join("");
+      // Only compute previous day rank movement when in "daily" mode
+      const prevRankMap = {};
+      if (sortMode === "daily") {
+        const dateIdx = store.dates.indexOf(dateKey);
+        const prevDateKey = dateIdx >= 0 && dateIdx + 1 < store.dates.length ? store.dates[dateIdx + 1] : null;
+        if (prevDateKey && store.history[prevDateKey]) {
+          sortByDailyRank(store.history[prevDateKey].tracks || []).forEach((t, idx) => {
+            prevRankMap[t.title] = idx + 1;
+          });
+        }
+      }
+
+      const displayTracks = sortMode === "daily" ? rankedTracks : originalTracks;
+
+      document.getElementById("rows").innerHTML = displayTracks.map((t, i) => {
+        const num = i + 1;
+        let moveBadge = "";
+
+        if (sortMode === "daily" && prevRankMap[t.title] !== undefined && dailySum > 0) {
+          const diff = prevRankMap[t.title] - num;
+          if (diff > 0) {
+            moveBadge = `<span class="ml-1.5 text-[11px] font-semibold text-emerald-600">▲${diff}</span>`;
+          } else if (diff < 0) {
+            moveBadge = `<span class="ml-1.5 text-[11px] font-semibold text-rose-500">▼${Math.abs(diff)}</span>`;
+          } else {
+            moveBadge = `<span class="ml-1.5 text-[11px] text-stone-300">—</span>`;
+          }
+        }
+
+        return `
+          <tr>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="text-stone-400 font-medium">${num}</span>${moveBadge}
+            </td>
+            <td class="py-3 px-4 font-medium">${t.title}</td>
+            <td class="py-3 px-4 text-right font-semibold text-amber-800">+${fmt(t.daily)}</td>
+            <td class="py-3 px-4 text-right text-stone-600">${fmt(t.total)}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     fetch("./data.json?t=" + Date.now())
