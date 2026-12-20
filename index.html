@@ -66,7 +66,6 @@
     const sortByDailyRank = (list) =>
       [...list].sort((a, b) => (b.daily || 0) - (a.daily || 0) || (b.total || 0) - (a.total || 0));
 
-    // Excel-style ABS percentage change: (today - yesterday) / Math.abs(yesterday) * 100
     function calcPctBadge(todayVal, prevVal, tiny = false) {
       if (prevVal === undefined || prevVal === null || prevVal === 0 || todayVal === undefined || todayVal === null) {
         return "";
@@ -99,7 +98,15 @@
       renderView();
     }
 
-    function buildTableHTML(sectionTitle, currentList, prevList, dailySum) {
+    function buildTableHTML(sectionTitle, currentList, prevList, dailySum, options = {}) {
+      const {
+        allowSort = true,
+        showTotal = true,
+        includeUnnumberedInTotal = false,
+        headerNote = ""
+      } = options;
+
+      const effectiveSort = allowSort ? sortMode : "tracklist";
       const rankedTracks = sortByDailyRank(currentList);
       const prevRankMap = {};
       const prevTrackMap = {};
@@ -108,7 +115,7 @@
         prevTrackMap[trackKey(t)] = t;
       });
 
-      if (sortMode === "daily" && prevList.length) {
+      if (effectiveSort === "daily" && prevList.length) {
         let prevAlbumRank = 0;
         sortByDailyRank(prevList).forEach((t) => {
           if (t.num !== "—") {
@@ -118,7 +125,7 @@
         });
       }
 
-      const displayTracks = sortMode === "daily" ? rankedTracks : currentList;
+      const displayTracks = effectiveSort === "daily" ? rankedTracks : currentList;
       let albumRankCounter = 0;
 
       const rowsHTML = displayTracks.map((t, i) => {
@@ -127,10 +134,10 @@
 
         const displayNum = isStandalone
           ? "—"
-          : (sortMode === "daily" ? albumRankCounter : (t.num || i + 1));
+          : (effectiveSort === "daily" ? albumRankCounter : (t.num || i + 1));
 
         let moveBadge = "";
-        if (sortMode === "daily" && !isStandalone && prevRankMap[trackKey(t)] !== undefined && dailySum > 0) {
+        if (effectiveSort === "daily" && !isStandalone && prevRankMap[trackKey(t)] !== undefined && dailySum > 0) {
           const diff = prevRankMap[trackKey(t)] - albumRankCounter;
           if (diff > 0) {
             moveBadge = `<span class="ml-1.5 text-[11px] font-semibold text-emerald-600">▲${diff}</span>`;
@@ -183,8 +190,44 @@
         `;
       }).join("");
 
+      let footerHTML = "";
+      if (showTotal) {
+        const countedNow = includeUnnumberedInTotal
+          ? currentList
+          : currentList.filter((t) => t.num !== "—");
+        const countedPrev = includeUnnumberedInTotal
+          ? prevList
+          : prevList.filter((t) => t.num !== "—");
+
+        const sumDailyNow = countedNow.reduce((acc, t) => acc + (t.daily || 0), 0);
+        const sumTotalNow = countedNow.reduce((acc, t) => acc + (t.total || 0), 0);
+        const sumDailyPrev = countedPrev.length
+          ? countedPrev.reduce((acc, t) => acc + (t.daily || 0), 0)
+          : null;
+
+        const totalPctBadge = calcPctBadge(sumDailyNow, sumDailyPrev, false);
+
+        footerHTML = `
+          <tfoot class="bg-stone-50 border-t-2 border-stone-200 text-sm font-bold">
+            <tr>
+              <td class="py-3.5 px-4 text-stone-400">—</td>
+              <td class="py-3.5 px-4 uppercase tracking-wider text-xs text-stone-700">Total</td>
+              <td class="py-3.5 px-4 text-right text-amber-900 whitespace-nowrap">
+                ${fmtSigned(sumDailyNow)}${totalPctBadge}
+              </td>
+              <td class="py-3.5 px-4 text-right text-stone-900 whitespace-nowrap">
+                ${fmt(sumTotalNow)}
+              </td>
+            </tr>
+          </tfoot>
+        `;
+      }
+
       const labelHeader = sectionTitle
-        ? `<div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2 px-1">${sectionTitle}</div>`
+        ? `<div class="flex items-center justify-between mb-2 px-1">
+             <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">${sectionTitle}</span>
+             ${headerNote ? `<span class="text-[11px] text-stone-400">${headerNote}</span>` : ""}
+           </div>`
         : "";
 
       return `
@@ -201,6 +244,7 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-stone-100 text-sm">${rowsHTML}</tbody>
+              ${footerHTML}
             </table>
           </div>
         </div>
@@ -254,10 +298,22 @@
         const holidayPrev = prevFiltered.filter((t) => t.num !== "—");
 
         container.innerHTML =
-          buildTableHTML("Standalone Singles & Features", singlesNow, singlesPrev, dailySum) +
-          buildTableHTML("The Taylor Swift Holiday Collection", holidayNow, holidayPrev, dailySum);
+          buildTableHTML("Standalone Singles & Features", singlesNow, singlesPrev, dailySum, {
+            allowSort: false,
+            showTotal: false,
+            headerNote: "Release Order"
+          }) +
+          buildTableHTML("The Taylor Swift Holiday Collection", holidayNow, holidayPrev, dailySum, {
+            allowSort: true,
+            showTotal: true,
+            includeUnnumberedInTotal: false
+          });
       } else {
-        container.innerHTML = buildTableHTML("", filteredTracks, prevFiltered, dailySum);
+        container.innerHTML = buildTableHTML("", filteredTracks, prevFiltered, dailySum, {
+          allowSort: true,
+          showTotal: activeEra !== "All",
+          includeUnnumberedInTotal: false
+        });
       }
     }
 
