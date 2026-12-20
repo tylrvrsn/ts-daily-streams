@@ -13,7 +13,7 @@ SOURCES = {
     "twaf_og": f"{BASE}/track/4pFvEWbjBpPUdYRQly0THs",
     "speak_now_dlx": f"{BASE}/album/6S6JQWzUrJVcJLK4fi74Fw",
     "itwam_tv": f"{BASE}/track/0kAZ3H6G9Zac4PMpmobMkj",
-    "reputation": f"{BASE}/album/6DEjYFkNZh77HPtR9V8e5g",
+    "reputation": f"{BASE}/album/6DEjYFkNZh67HP7R9PSZvv",
     "lover": f"{BASE}/album/1NAmidJlEaVgA3MpcPFYGq",
     "aotgylb": f"{BASE}/track/4P9Q0GojKVXpRTJCaL3kyy",
     "lover_remix": f"{BASE}/track/3i9UVldZOE0aD0JnyfAZZ0",
