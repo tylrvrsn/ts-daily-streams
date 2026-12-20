@@ -1,9 +1,10 @@
 import json
 import os
+import re
 from datetime import datetime, timezone, timedelta
 from playwright.sync_api import sync_playwright
 
-ALBUM_URL = "https://open.spotify.com/album/6AORtDjduMM3bupSWzbTSG"  # evermore (deluxe)
+ALBUM_URL = "https://" + "spotify.com" + "/album/6AORtDjduMM3bupSWzbTSG"
 DATA_FILE = "data.json"
 WIB = timezone(timedelta(hours=7))
 
@@ -35,19 +36,36 @@ def load_data():
 
 def scrape_spotify_totals(url):
     counts = []
+    captured_payloads = []
+
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        page = browser.new_page(viewport={"width": 1280, "height": 1200})
-        page.goto(url, wait_until="networkidle", timeout=60000)
-        page.wait_for_timeout(4000)
+        context = browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            viewport={"width": 1280, "height": 1400},
+        )
+        page = context.new_page()
 
-        text = page.inner_text("main")
+        def handle_response(response):
+            if "pathfinder" in response.url or "spotify.com" in response.url:
+                try:
+                    captured_payloads.append(response.text())
+                except Exception:
+                    pass
+
+        page.on("response", handle_response)
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(8000)
+        html = page.content()
         browser.close()
 
-    for line in text.splitlines():
-        cleaned = line.strip().replace(",", "").replace(".", "")
-        if cleaned.isdigit() and len(cleaned) >= 6:
-            counts.append(int(cleaned))
+    # Check captured API responses first, then page HTML
+    for blob in captured_payloads + [html]:
+        matches = re.findall(r'"playcount"\s*:\s*"?(\d+)"?', blob)
+        if len(matches) >= 15:
+            counts = [int(m) for m in matches[:len(TRACK_TITLES)]]
+            break
+
     return counts
 
 def main():
@@ -63,6 +81,7 @@ def main():
     )
 
     fetched = scrape_spotify_totals(ALBUM_URL)
+    print(f"Fetched {len(fetched)} playcounts: {fetched[:3]}")
     tracks = []
 
     for idx, title in enumerate(TRACK_TITLES):
