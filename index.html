@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>evermore (deluxe) — Daily Spotify Streams</title>
+  <title>Taylor Swift — Daily Spotify Streams</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-stone-100 text-stone-900 min-h-screen p-6">
@@ -11,8 +11,8 @@
     <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 mb-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Era Tracker</p>
-          <h1 class="text-3xl font-bold mt-1">evermore (deluxe version)</h1>
+          <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Spotify Stream Tracker</p>
+          <h1 id="heading" class="text-3xl font-bold mt-1">All Tracked Eras</h1>
           <p id="updated" class="text-sm text-stone-500 mt-1">Loading…</p>
         </div>
 
@@ -21,6 +21,9 @@
           <select id="date-select" class="border border-stone-300 rounded-lg px-3 py-2 text-sm bg-stone-50 font-medium"></select>
         </div>
       </div>
+
+      <!-- Era Tabs -->
+      <div id="tabs" class="flex flex-wrap gap-2 mt-5"></div>
 
       <div class="grid grid-cols-2 gap-4 mt-5">
         <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
@@ -65,10 +68,18 @@
   <script>
     const fmt = (n) => Number(n || 0).toLocaleString();
     let store = null;
-    let sortMode = "tracklist"; // Default: original album tracklist with no arrows
+    let activeEra = "All";
+    let sortMode = "tracklist";
+
+    const trackKey = (t) => `${t.era || "evermore"}|${t.title}`;
 
     const sortByDailyRank = (list) =>
       [...list].sort((a, b) => (b.daily || 0) - (a.daily || 0) || (b.total || 0) - (a.total || 0));
+
+    function setEra(era) {
+      activeEra = era;
+      renderView();
+    }
 
     function setSort(mode) {
       sortMode = mode;
@@ -82,45 +93,65 @@
       document.getElementById("view-label").textContent =
         mode === "tracklist" ? "Showing: Album Tracklist" : "Showing: Daily Streams Ranking";
 
-      const currentDate = document.getElementById("date-select").value;
-      if (currentDate) renderDate(currentDate);
+      renderView();
     }
 
-    function renderDate(dateKey) {
+    function renderView() {
+      const dateKey = document.getElementById("date-select").value;
       const entry = store.history[dateKey];
       if (!entry) return;
 
       document.getElementById("updated").textContent = `Logged: ${entry.updated_at}`;
-      const originalTracks = entry.tracks || [];
-      const rankedTracks = sortByDailyRank(originalTracks);
+      const allTracks = entry.tracks || [];
+      const eras = ["All", ...new Set(allTracks.map((t) => t.era || "evermore"))];
 
-      const dailySum = originalTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
+      document.getElementById("tabs").innerHTML = eras.map((era) => {
+        const active = era === activeEra;
+        return `<button onclick="setEra('${era}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+          active ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+        }">${era}</button>`;
+      }).join("");
+
+      const filteredTracks = activeEra === "All"
+        ? allTracks
+        : allTracks.filter((t) => (t.era || "evermore") === activeEra);
+
+      document.getElementById("heading").textContent =
+        activeEra === "All" ? "All Tracked Eras" : activeEra;
+
+      const rankedTracks = sortByDailyRank(filteredTracks);
+      const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
       document.getElementById("daily-sum").textContent = "+" + fmt(dailySum);
 
       const top = rankedTracks[0];
       document.getElementById("top-song").textContent =
         top && top.daily ? `${top.title} (+${fmt(top.daily)})` : "First day baseline";
 
-      // Only compute previous day rank movement when in "daily" mode
       const prevRankMap = {};
       if (sortMode === "daily") {
         const dateIdx = store.dates.indexOf(dateKey);
         const prevDateKey = dateIdx >= 0 && dateIdx + 1 < store.dates.length ? store.dates[dateIdx + 1] : null;
         if (prevDateKey && store.history[prevDateKey]) {
-          sortByDailyRank(store.history[prevDateKey].tracks || []).forEach((t, idx) => {
-            prevRankMap[t.title] = idx + 1;
+          const prevAll = store.history[prevDateKey].tracks || [];
+          const prevFiltered = activeEra === "All"
+            ? prevAll
+            : prevAll.filter((t) => (t.era || "evermore") === activeEra);
+          sortByDailyRank(prevFiltered).forEach((t, idx) => {
+            prevRankMap[trackKey(t)] = idx + 1;
           });
         }
       }
 
-      const displayTracks = sortMode === "daily" ? rankedTracks : originalTracks;
+      const displayTracks = sortMode === "daily" ? rankedTracks : filteredTracks;
 
       document.getElementById("rows").innerHTML = displayTracks.map((t, i) => {
-        const num = i + 1;
+        const rankNum = i + 1;
+        // In Tracklist mode, preserve custom track numbers (like "—" for ITWAM); in Daily Rank mode, show 1..N
+        const displayNum = sortMode === "daily" ? rankNum : (t.num || rankNum);
         let moveBadge = "";
 
-        if (sortMode === "daily" && prevRankMap[t.title] !== undefined && dailySum > 0) {
-          const diff = prevRankMap[t.title] - num;
+        if (sortMode === "daily" && prevRankMap[trackKey(t)] !== undefined && dailySum > 0) {
+          const diff = prevRankMap[trackKey(t)] - rankNum;
           if (diff > 0) {
             moveBadge = `<span class="ml-1.5 text-[11px] font-semibold text-emerald-600">▲${diff}</span>`;
           } else if (diff < 0) {
@@ -130,14 +161,40 @@
           }
         }
 
+        const eraTag = activeEra === "All" && t.era
+          ? `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 font-normal">${t.era}</span>`
+          : "";
+
+        // Sub-lines under Daily & Total for combined OG + TV tracks
+        const hasTv = t.tv_total !== undefined;
+        const hasOg = t.og_total !== undefined && t.og_total !== null;
+
+        const dailySub = hasTv
+          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-400 leading-tight">
+               ${hasOg ? `<div>OG +${fmt(t.og_daily)}</div>` : ""}
+               <div>TV +${fmt(t.tv_daily)}</div>
+             </div>`
+          : "";
+
+        const totalSub = hasTv
+          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-400 leading-tight">
+               ${hasOg ? `<div>OG ${fmt(t.og_total)}</div>` : ""}
+               <div>TV ${fmt(t.tv_total)}</div>
+             </div>`
+          : "";
+
         return `
-          <tr>
+          <tr class="align-top">
             <td class="py-3 px-4 whitespace-nowrap">
-              <span class="text-stone-400 font-medium">${num}</span>${moveBadge}
+              <span class="text-stone-400 font-medium">${displayNum}</span>${moveBadge}
             </td>
-            <td class="py-3 px-4 font-medium">${t.title}</td>
-            <td class="py-3 px-4 text-right font-semibold text-amber-800">+${fmt(t.daily)}</td>
-            <td class="py-3 px-4 text-right text-stone-600">${fmt(t.total)}</td>
+            <td class="py-3 px-4 font-medium">${t.title}${eraTag}</td>
+            <td class="py-3 px-4 text-right font-semibold text-amber-800">
+              +${fmt(t.daily)}${dailySub}
+            </td>
+            <td class="py-3 px-4 text-right text-stone-600">
+              ${fmt(t.total)}${totalSub}
+            </td>
           </tr>
         `;
       }).join("");
@@ -148,9 +205,9 @@
       .then((data) => {
         store = data;
         const select = document.getElementById("date-select");
-        select.innerHTML = (data.dates || []).map(d => `<option value="${d}">${d}</option>`).join("");
-        select.addEventListener("change", (e) => renderDate(e.target.value));
-        if (data.dates && data.dates.length) renderDate(data.dates[0]);
+        select.innerHTML = (data.dates || []).map((d) => `<option value="${d}">${d}</option>`).join("");
+        select.addEventListener("change", renderView);
+        if (data.dates && data.dates.length) renderView();
       })
       .catch(() => {
         document.getElementById("updated").textContent = "Run the GitHub Action once to log today's baseline.";
