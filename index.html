@@ -433,19 +433,24 @@
            </div>`
         : "";
 
+      const dailyActive = allowSort && (effectiveSort === "daily" || effectiveSort === "7day");
+      const totalActive = allowSort && effectiveSort === "total";
+      const dailyThClass = dailyActive ? "text-amber-800 underline decoration-2 underline-offset-4" : "";
+      const totalThClass = totalActive ? "text-amber-800 underline decoration-2 underline-offset-4" : "";
+      
       return `
         <div>
           ${labelHeader}
           <div class="bg-white rounded-2xl overflow-x-auto shadow-sm border border-stone-200">
             <table class="w-full text-left border-collapse">
-              <thead class="bg-stone-50 text-xs uppercase text-stone-500 border-b border-stone-200">
-                <tr>
-                  <th class="py-3 px-4 w-20">#</th>
-                  <th class="py-3 px-4">Track</th>
-                  <th class="py-3 px-4 text-right">${effectiveSort === "7day" ? "7-Day" : "Daily"}</th>
-                  <th class="py-3 px-4 text-right">Total</th>
-                </tr>
-              </thead>
+             <thead>
+              <tr class="border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                <th class="py-3 px-4 text-left w-16">#</th>
+                <th class="py-3 px-4 text-left">Track</th>
+                <th class="py-3 px-4 text-right ${dailyThClass}">${effectiveSort === "7day" ? "7-Day" : "Daily"}</th>
+                <th class="py-3 px-4 text-right ${totalThClass}">Total</th>
+              </tr>
+            </thead>
               <tbody class="divide-y divide-stone-100 text-sm">${rowsHTML}</tbody>
               ${footerHTML}
             </table>
