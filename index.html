@@ -30,7 +30,8 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
       <span id="view-label" class="text-xs font-medium text-stone-500">Showing: All-Time Streams Ranking</span>
       <div class="flex items-center gap-2">
-        <input id="track-search" type="text" placeholder="Search tracks…" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-stone-500 w-36 sm:w-44" />
+        <input id="track-search" type="text" placeholder="Search tracks…" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-stone-500 w-32 sm:w-44" />
+        <button id="milestone-toggle" onclick="toggleMilestoneOnly()" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-stone-600 hover:bg-stone-100 text-xs font-semibold transition whitespace-nowrap">🎯 Milestones</button>
         <div id="sort-buttons" class="inline-flex rounded-lg bg-stone-200/80 p-1 text-xs font-semibold"></div>
       </div>
     </div>
@@ -52,6 +53,38 @@
     let activeEra = "All";
     let sortMode = "total";
     let searchQuery = "";
+
+    let milestoneOnly = false;
+
+    function toggleMilestoneOnly() {
+      milestoneOnly = !milestoneOnly;
+      renderView();
+    }
+
+    function getClosestMilestoneDays(t, paceDiv) {
+      const hasOg = t.og_total !== undefined && t.og_total !== null;
+      const checks = [
+        [t.total, (t.daily || 0) / paceDiv],
+        ...(hasOg ? [
+          [t.og_total, (t.og_daily || 0) / paceDiv],
+          [t.tv_total, (t.tv_daily || 0) / paceDiv]
+        ] : [])
+      ];
+
+      let minDays = Infinity;
+      checks.forEach(([tot, pace]) => {
+        if (!tot || tot < 95_000_000) return;
+        const step = tot >= 1_000_000_000 ? 500_000_000 : 100_000_000;
+        const next = Math.ceil((tot + 1) / step) * step;
+        const diff = next - tot;
+        const windowSize = next >= 1_000_000_000 ? 10_000_000 : 3_000_000;
+        if (diff <= windowSize) {
+          const d = pace > 0 ? Math.ceil(diff / pace) : 9998;
+          if (d < minDays) minDays = d;
+        }
+      });
+      return minDays;
+    }
 
     const TABLE_TITLES = {
       "Taylor Swift": "Taylor Swift",
@@ -424,12 +457,19 @@
       renderSortBar();
 
       const searchInput = document.getElementById("track-search");
+      const milestoneBtn = document.getElementById("milestone-toggle");
       if (activeEra === "All") {
         searchInput.classList.remove("hidden");
+        milestoneBtn.classList.remove("hidden");
+        milestoneBtn.className = milestoneOnly
+          ? "px-2.5 py-1 rounded-lg border border-sky-300 bg-sky-50 text-sky-800 text-xs font-semibold transition whitespace-nowrap"
+          : "px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-stone-600 hover:bg-stone-100 text-xs font-semibold transition whitespace-nowrap";
       } else {
         searchInput.classList.add("hidden");
+        milestoneBtn.classList.add("hidden");
         searchQuery = "";
         searchInput.value = "";
+        milestoneOnly = false;
       }
       
      const q = searchQuery.trim().toLowerCase();
@@ -526,11 +566,18 @@
             includeUnnumberedInTotal: false
           });
       } else {
-        container.innerHTML = buildTableHTML(TABLE_TITLES[activeEra] || "", filteredTracks, prevFiltered, dailySum, {
-          allowSort: true,
+        const milePaceDiv = sortMode === "7day" ? Math.max(1, getSevenDayDates(dateKey).length) : 1;
+        const displayList = (activeEra === "All" && milestoneOnly)
+          ? filteredTracks
+              .filter((t) => getClosestMilestoneDays(t, milePaceDiv) < Infinity)
+              .sort((a, b) => getClosestMilestoneDays(a, milePaceDiv) - getClosestMilestoneDays(b, milePaceDiv))
+          : filteredTracks;
+
+        container.innerHTML = buildTableHTML(TABLE_TITLES[activeEra] || "", displayList, prevFiltered, dailySum, {
+          allowSort: !milestoneOnly,
           showTotal: activeEra !== "All",
           includeUnnumberedInTotal: false,
-          isSearching: Boolean(q)
+          isSearching: Boolean(q) || milestoneOnly
         });
       }
     }
