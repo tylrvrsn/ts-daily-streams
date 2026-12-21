@@ -180,6 +180,26 @@
       ).join("");
     }
 
+    function getMilestoneBadge(total, dailyPace, tiny = false) {
+      if (!total || total < 95_000_000) return "";
+      const step = total >= 1_000_000_000 ? 500_000_000 : 100_000_000;
+      const next = Math.ceil((total + 1) / step) * step;
+      const diff = next - total;
+      const windowSize = next >= 1_000_000_000 ? 10_000_000 : 3_000_000;
+      if (diff > windowSize) return "";
+
+      const label = next >= 1_000_000_000
+        ? `${(next / 1_000_000_000).toString().replace(/\.0$/, "")}B`
+        : `${Math.round(next / 1_000_000)}M`;
+      const left = `${(diff / 1_000_000).toFixed(1)}M`;
+      const days = dailyPace > 0 ? ` • ~${Math.ceil(diff / dailyPace)}d` : "";
+      const style = tiny
+        ? "ml-1 text-[9px] px-1 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium"
+        : "mt-1 inline-block text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium";
+
+      return `<span class="${style}">🎯 ${left} → ${label}${days}</span>`;
+    }
+
     function buildTableHTML(sectionTitle, currentList, prevList, dailySum, options = {}) {
       const {
         allowSort = true,
@@ -247,7 +267,12 @@
         const mainPct = effectiveSort === "7day" ? "" : calcPctBadge(t.daily, prevT.daily, false);
         const ogPct = effectiveSort === "7day" ? "" : calcPctBadge(t.og_daily, prevT.og_daily, true);
         const tvPct = effectiveSort === "7day" ? "" : calcPctBadge(t.tv_daily, prevT.tv_daily, true);
-
+        
+        const paceDiv = effectiveSort === "7day" ? 7 : 1;
+        const mainMile = getMilestoneBadge(t.total, (t.daily || 0) / paceDiv, false);
+        const ogMile = getMilestoneBadge(t.og_total, (t.og_daily || 0) / paceDiv, true);
+        const tvMile = getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true);
+       
         const hasTv = t.tv_total !== undefined;
         const hasOg = t.og_total !== undefined && t.og_total !== null;
 
@@ -260,17 +285,17 @@
 
         const totalSub = hasTv
           ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-400 leading-tight whitespace-nowrap">
-               ${hasOg ? `<div>OG ${fmt(t.og_total)}</div>` : ""}
-               <div>TV ${fmt(t.tv_total)}</div>
+               ${hasOg ? `<div>OG ${fmt(t.og_total)}${ogMile}</div>` : ""}
+               <div>TV ${fmt(t.tv_total)}${tvMile}</div>
              </div>`
           : "";
-
+        
         return `
           <tr class="align-top">
             <td class="py-3 px-4 whitespace-nowrap">
               <span class="text-stone-400 font-medium">${displayNum}</span>${moveBadge}
             </td>
-            <td class="py-3 px-4 font-medium">${cleanTitle(t.title)}${editionBadge}${eraTag}</td>
+            <td class="py-3 px-4 font-medium">${cleanTitle(t.title)}${editionBadge}${eraTag}${mainMile ? `<div>${mainMile}</div>` : ""}</td>
             <td class="py-3 px-4 text-right font-semibold text-amber-800 whitespace-nowrap">
               ${fmtSigned(t.daily)}${mainPct}${dailySub}
             </td>
