@@ -148,23 +148,41 @@
       renderView();
     }
 
+    function getSevenDayDates(dateKey) {
+      const idx = (store.dates || []).indexOf(dateKey);
+      if (idx === -1) return [];
+      return store.dates
+        .slice(idx)
+        .filter((d) => (store.history[d]?.tracks || []).some((t) => (t.daily || 0) > 0))
+        .slice(0, 7);
+    }
+
     function renderSortBar() {
       const isAll = activeEra === "All";
       const modes = isAll
         ? [
             { id: "total", label: "Total Rank" },
-            { id: "daily", label: "Daily Rank" }
+            { id: "daily", label: "Daily Rank" },
+            { id: "7day", label: "7-Day" }
           ]
         : [
             { id: "tracklist", label: "Tracklist" },
             { id: "daily", label: "Daily Rank" },
-            { id: "total", label: "Total Rank" }
+            { id: "total", label: "Total Rank" },
+            { id: "7day", label: "7-Day" }
           ];
+
+      const dateKey = document.getElementById("date-select").value;
+      const winDates = getSevenDayDates(dateKey);
+      const rangeText = winDates.length
+        ? `${winDates[winDates.length - 1]} → ${winDates[0]} (${winDates.length}d)`
+        : "No data";
 
       const labels = {
         tracklist: "Showing: Album Tracklist",
         daily: "Showing: Daily Streams Ranking",
-        total: "Showing: All-Time Streams Ranking"
+        total: "Showing: All-Time Streams Ranking",
+        "7day": `Showing: 7-Day Streams (${rangeText})`
       };
 
       document.getElementById("view-label").textContent = labels[sortMode] || "";
@@ -187,7 +205,7 @@
       } = options;
 
       const effectiveSort = allowSort ? sortMode : "tracklist";
-      const isRanked = effectiveSort === "daily" || effectiveSort === "total";
+      const isRanked = effectiveSort === "daily" || effectiveSort === "total" || effectiveSort === "7day";
       const sorter = effectiveSort === "total" ? sortByTotalRank : sortByDailyRank;
 
       const prevRankMap = {};
@@ -241,9 +259,9 @@
         const editionBadge = getEditionBadge(t);
 
         const prevT = prevTrackMap[trackKey(t)] || {};
-        const mainPct = calcPctBadge(t.daily, prevT.daily, false);
-        const ogPct = calcPctBadge(t.og_daily, prevT.og_daily, true);
-        const tvPct = calcPctBadge(t.tv_daily, prevT.tv_daily, true);
+        const mainPct = effectiveSort === "7day" ? "" : calcPctBadge(t.daily, prevT.daily, false);
+        const ogPct = effectiveSort === "7day" ? "" : calcPctBadge(t.og_daily, prevT.og_daily, true);
+        const tvPct = effectiveSort === "7day" ? "" : calcPctBadge(t.tv_daily, prevT.tv_daily, true);
 
         const hasTv = t.tv_total !== undefined;
         const hasOg = t.og_total !== undefined && t.og_total !== null;
@@ -331,7 +349,7 @@
                 <tr>
                   <th class="py-3 px-4 w-20">#</th>
                   <th class="py-3 px-4">Track</th>
-                  <th class="py-3 px-4 text-right">Daily</th>
+                  <th class="py-3 px-4 text-right">${effectiveSort === "7day" ? "7-Day" : "Daily"}</th>
                   <th class="py-3 px-4 text-right">Total</th>
                 </tr>
               </thead>
@@ -350,6 +368,32 @@
 
       document.getElementById("updated").textContent = `Logged: ${entry.updated_at}`;
       const allTracks = entry.tracks || [];
+      const buildSevenDayTracks = (baseTracks) => {
+        if (sortMode !== "7day") return baseTracks;
+        const winDates = getSevenDayDates(dateKey);
+        const sumMap = {};
+        winDates.forEach((d) => {
+          (store.history[d]?.tracks || []).forEach((t) => {
+            const k = trackKey(t);
+            if (!sumMap[k]) sumMap[k] = { daily: 0, og_daily: 0, tv_daily: 0 };
+            sumMap[k].daily += t.daily || 0;
+            sumMap[k].og_daily += t.og_daily || 0;
+            sumMap[k].tv_daily += t.tv_daily || 0;
+          });
+        });
+        return baseTracks.map((t) => {
+          const s = sumMap[trackKey(t)] || { daily: 0, og_daily: 0, tv_daily: 0 };
+          return {
+            ...t,
+            daily: s.daily,
+            ...(t.tv_total !== undefined ? { tv_daily: s.tv_daily } : {}),
+            ...(t.og_total !== undefined && t.og_total !== null ? { og_daily: s.og_daily } : {})
+          };
+        });
+      };
+
+      const activeTracks = buildSevenDayTracks(allTracks);
+
       const catalogDaily = allTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
       const zeroTracks = allTracks.filter((t) => (t.daily || 0) === 0);
       const warnEl = document.getElementById("cookie-warning");
