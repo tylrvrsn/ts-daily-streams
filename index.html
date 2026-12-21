@@ -212,7 +212,9 @@
         "7day": `Showing: 7-Day Streams (${rangeText})`
       };
 
-      document.getElementById("view-label").textContent = labels[sortMode] || "";
+      document.getElementById("view-label").textContent = milestoneOnly
+        ? `Showing: Upcoming Milestones (${sortMode === "7day" ? "7-Day Pace" : "Daily Pace"})`
+        : (labels[sortMode] || "");
 
       const activeClass = "px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition";
       const inactiveClass = "px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition";
