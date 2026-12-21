@@ -32,6 +32,9 @@
       <div id="sort-buttons" class="inline-flex rounded-lg bg-stone-200/80 p-1 text-xs font-semibold"></div>
     </div>
 
+    <!-- Cookie Expiry Warning Banner -->
+    <div id="cookie-warning" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-medium"></div>
+
     <!-- Tables Container -->
     <div id="tables-container" class="space-y-6"></div>
   </main>
@@ -323,6 +326,15 @@
 
       document.getElementById("updated").textContent = `Logged: ${entry.updated_at}`;
       const allTracks = entry.tracks || [];
+      const catalogDaily = allTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
+      const zeroTracks = allTracks.filter((t) => (t.daily || 0) === 0);
+      const warnEl = document.getElementById("cookie-warning");
+      if (catalogDaily > 0 && zeroTracks.length >= 15) {
+        warnEl.textContent = `⚠️ ${zeroTracks.length} tracks logged +0 daily streams today — your Spotify sp_dc cookie may have expired!`;
+        warnEl.classList.remove("hidden");
+      } else {
+        warnEl.classList.add("hidden");
+      }
       const eras = ["All", ...new Set(allTracks.map((t) => t.era || "evermore"))];
 
       document.getElementById("tabs").innerHTML = eras.map((era) => {
