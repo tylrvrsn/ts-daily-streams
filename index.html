@@ -267,14 +267,14 @@
         const mainPct = effectiveSort === "7day" ? "" : calcPctBadge(t.daily, prevT.daily, false);
         const ogPct = effectiveSort === "7day" ? "" : calcPctBadge(t.og_daily, prevT.og_daily, true);
         const tvPct = effectiveSort === "7day" ? "" : calcPctBadge(t.tv_daily, prevT.tv_daily, true);
+
+        const hasTv = t.tv_total !== undefined;
+        const hasOg = t.og_total !== undefined && t.og_total !== null;
         
         const paceDiv = effectiveSort === "7day" ? 7 : 1;
         const mainMile = getMilestoneBadge(t.total, (t.daily || 0) / paceDiv, false);
         const ogMile = getMilestoneBadge(t.og_total, (t.og_daily || 0) / paceDiv, true);
-        const tvMile = getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true);
-       
-        const hasTv = t.tv_total !== undefined;
-        const hasOg = t.og_total !== undefined && t.og_total !== null;
+        const tvMile = hasOg ? getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true);
 
         const dailySub = hasTv
           ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-400 leading-tight whitespace-nowrap">
