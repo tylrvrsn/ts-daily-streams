@@ -386,7 +386,7 @@ def scrape_counts(context, url, min_expected=1):
 
 def main():
     data = json.load(open(DATA_FILE, encoding="utf-8")) if os.path.exists(DATA_FILE) else {"dates": [], "history": {}}
-    today = datetime.now(WIB).strftime("%Y-%m-%d")
+    today = (datetime.now(WIB) - timedelta(hours=32)).strftime("%Y-%m-%d")
 
     prev_dates = [d for d in data["dates"] if d != today]
     base_date = sorted(prev_dates)[-1] if (today in data["history"] and prev_dates) else (sorted(data["dates"])[-1] if data["dates"] else None)
