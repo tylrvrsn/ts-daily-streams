@@ -454,7 +454,7 @@
       const hiEl = document.getElementById("highlights-bar");
       const hasDailyData = allTracks.some((t) => (t.daily || 0) > 0);
       
-      if (activeEra === "All" && hasDailyData && !q) {
+      if (activeEra === "All" && hasDailyData && !searchQuery.trim()) {
         // 1. Most Streamed Today
         const topDaily = [...allTracks].sort(sortByDailyRank)[0];
 
