@@ -195,15 +195,21 @@
 
       const dateKey = document.getElementById("date-select").value;
       const winDates = getSevenDayDates(dateKey);
+      const shortDate = (iso) => {
+        const [y, m, d] = iso.split("-");
+        const mos = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return `${Number(d)} ${mos[Number(m) - 1]}`;
+      };
+
       const rangeText = winDates.length
-        ? `${winDates[winDates.length - 1]} → ${winDates[0]} (${winDates.length}d)`
+        ? `${shortDate(winDates[winDates.length - 1])} — ${shortDate(winDates[0])} (${winDates.length}d)`
         : "No data";
 
       const labels = {
         tracklist: "Showing: Album Tracklist",
         daily: "Showing: Daily Streams Ranking",
         total: "Showing: All-Time Streams Ranking",
-        "7day": `7-Day (${rangeText})`
+        "7day": `Showing: 7-Day Streams (${rangeText})`
       };
 
       document.getElementById("view-label").textContent = labels[sortMode] || "";
