@@ -456,15 +456,15 @@
       
       if (activeEra === "All" && hasDailyData && !searchQuery.trim()) {
         // 1. Most Streamed Today
-        const topDaily = [...allTracks].sort(sortByDailyRank)[0];
+        const topDaily = [...allTracks].sort((a, b) => (b.daily || 0) - (a.daily || 0))[0];
 
         // 2. Biggest Daily Rank Climber
-        const prevDailyRanked = [...prevAll].sort(sortByDailyRank);
+        const prevDailyRanked = [...prevAll].sort((a, b) => (b.daily || 0) - (a.daily || 0));
         const prevDailyPos = {};
         prevDailyRanked.forEach((t, idx) => { prevDailyPos[trackKey(t)] = idx + 1; });
 
         let bestClimb = null;
-        [...allTracks].sort(sortByDailyRank).forEach((t, idx) => {
+        [...allTracks].sort((a, b) => (b.daily || 0) - (a.daily || 0)).forEach((t, idx) => {
           const oldPos = prevDailyPos[trackKey(t)];
           if (oldPos !== undefined) {
             const diff = oldPos - (idx + 1);
@@ -500,7 +500,7 @@
           topDaily ? card(sortMode === "7day" ? "🔥 Top 7-Day" : "🔥 Top Daily", "text-amber-800", cleanTitle(topDaily.title), fmtSigned(topDaily.daily)) : "",
           bestClimb && sortMode !== "7day"
             ? card("🚀 Biggest Climb", "text-emerald-700", cleanTitle(bestClimb.track.title), `▲${bestClimb.diff} (#${bestClimb.oldPos} → #${bestClimb.nowPos})`)
-            : card("👑 #1 All-Time", "text-amber-800", cleanTitle([...allTracks].sort(sortByTotalRank)[0].title), fmt([...allTracks].sort(sortByTotalRank)[0].total)),
+            : card("👑 #1 All-Time", "text-amber-800", cleanTitle([...allTracks].sort((a, b) => (b.total || 0) - (a.total || 0))[0].title), fmt([...allTracks].sort((a, b) => (b.total || 0) - (a.total || 0))[0].total)),
           closestMile ? card("🎯 Next Milestone", "text-sky-700", cleanTitle(closestMile.track.title), `${closestMile.left} → ${closestMile.label}${closestMile.days < 9999 ? ` (~${closestMile.days}d)` : ""}`) : ""
         ].join("");
         hiEl.classList.remove("hidden");
