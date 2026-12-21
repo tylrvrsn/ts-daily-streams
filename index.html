@@ -194,8 +194,8 @@
       const left = `${(diff / 1_000_000).toFixed(1)}M`;
       const days = dailyPace > 0 ? ` • ~${Math.ceil(diff / dailyPace)}d` : "";
       const style = tiny
-        ? "ml-1 text-[9px] px-1 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium"
-        : "mt-1 inline-block text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium";
+        ? "ml-1 text-[9px] px-1 py-0.2 rounded bg-sky-50 text-sky-800 border border-sky-200/80 font-medium"
+        : "mt-1 inline-block text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200/80 font-medium";
 
       return `<span class="${style}">🎯 ${left} → ${label}${days}</span>`;
     }
