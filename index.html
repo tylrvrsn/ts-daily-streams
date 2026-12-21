@@ -168,6 +168,7 @@
         showTotal = true,
         includeUnnumberedInTotal = false,
         headerNote = ""
+        isSearching = false
       } = options;
 
       const effectiveSort = allowSort ? sortMode : "tracklist";
@@ -198,13 +199,13 @@
         const isStandalone = activeEra !== "All" && t.num === "—";
         if (!isStandalone) albumRankCounter += 1;
 
-        const displayNum = isStandalone
-          ? "—"
-          : ((activeEra === "All" || isRanked) ? albumRankCounter : (t.num || i + 1));
+      const displayNum = (isStandalone || isSearching)
+        ? "—"
+        : ((activeEra === "All" || isRanked) ? albumRankCounter : (t.num || i + 1));
 
-        let moveBadge = "";
-        const canShowMove = isRanked && !isStandalone && prevRankMap[trackKey(t)] !== undefined &&
-          (effectiveSort === "total" || dailySum > 0);
+      let moveBadge = "";
+      const canShowMove = !isSearching && isRanked && !isStandalone && prevRankMap[trackKey(t)] !== undefined &&
+        (effectiveSort === "total" || dailySum > 0);
 
         if (canShowMove) {
           const diff = prevRankMap[trackKey(t)] - albumRankCounter;
@@ -400,6 +401,7 @@
           allowSort: true,
           showTotal: activeEra !== "All",
           includeUnnumberedInTotal: false
+          isSearching: Boolean(q)
         });
       }
     }
