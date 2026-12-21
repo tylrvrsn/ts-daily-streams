@@ -315,7 +315,7 @@
           ? countedPrev.reduce((acc, t) => acc + (t.daily || 0), 0)
           : null;
 
-        const totalPctBadge = calcPctBadge(sumDailyNow, sumDailyPrev, false);
+        const totalPctBadge = effectiveSort === "7day" ? "" : calcPctBadge(sumDailyNow, sumDailyPrev, false);
 
         footerHTML = `
           <tfoot class="bg-stone-50 border-t-2 border-stone-200 text-sm font-bold">
@@ -425,8 +425,8 @@
       
      const q = searchQuery.trim().toLowerCase();
      const filteredTracks = activeEra === "All"
-       ? allTracks.filter((t) => !q || (t.title || "").toLowerCase().includes(q) || (t.era || "").toLowerCase().includes(q))
-       : allTracks.filter((t) => (t.era || "evermore") === activeEra);
+       ? activeTracks.filter((t) => !q || (t.title || "").toLowerCase().includes(q) || (t.era || "").toLowerCase().includes(q))
+       : activeTracks.filter((t) => (t.era || "evermore") === activeEra);
 
       document.getElementById("heading").textContent =
         activeEra === "All" ? "All Tracks" : activeEra;
