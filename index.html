@@ -650,6 +650,17 @@
       .catch(() => {
         document.getElementById("updated").textContent = "Run the GitHub Action once to log today's baseline.";
       });
+    
+   window.addEventListener("scroll", () => {
+      const btn = document.getElementById("back-to-top");
+      if (!btn) return;
+      if (activeEra === "All" && window.scrollY > 400) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    }, { passive: true });
   </script>
+  <button id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Back to Top" class="hidden fixed bottom-5 right-5 z-50 w-9 h-9 rounded-full bg-stone-900 text-white shadow-lg border border-stone-300 text-sm font-bold flex items-center justify-center hover:opacity-90 transition">↑</button>
 </body>
 </html>
