@@ -372,7 +372,7 @@
       const entry = store.history[dateKey];
       if (!entry) return;
 
-      document.getElementById("updated").textContent = `Logged: ${entry.updated_at}`;
+      document.getElementById("updated").textContent = `Updated: ${entry.updated_at}`;
       const allTracks = entry.tracks || [];
       const buildSevenDayTracks = (baseTracks) => {
         if (sortMode !== "7day") return baseTracks;
