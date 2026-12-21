@@ -167,7 +167,7 @@
         allowSort = true,
         showTotal = true,
         includeUnnumberedInTotal = false,
-        headerNote = ""
+        headerNote = "",
         isSearching = false
       } = options;
 
@@ -400,7 +400,7 @@
         container.innerHTML = buildTableHTML(TABLE_TITLES[activeEra] || "", filteredTracks, prevFiltered, dailySum, {
           allowSort: true,
           showTotal: activeEra !== "All",
-          includeUnnumberedInTotal: false
+          includeUnnumberedInTotal: false,
           isSearching: Boolean(q)
         });
       }
