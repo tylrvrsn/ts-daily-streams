@@ -5,6 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taylor Swift — Daily Spotify Streams</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html.dark body { background-color: #0c0a09; color: #f5f5f4; }
+    html.dark header,
+    html.dark .bg-white { background-color: #1c1917 !important; }
+    html.dark .bg-stone-50,
+    html.dark .bg-stone-100 { background-color: #292524 !important; }
+    html.dark .bg-stone-200\/80 { background-color: #292524 !important; }
+    html.dark .bg-stone-900 { background-color: #f5f5f4 !important; color: #1c1917 !important; }
+    html.dark .border-stone-200,
+    html.dark .border-stone-200\/80,
+    html.dark .border-stone-300 { border-color: #44403c !important; }
+    html.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) { border-color: #292524 !important; }
+    html.dark .text-stone-900,
+    html.dark .text-stone-800 { color: #f5f5f4 !important; }
+    html.dark .text-stone-600,
+    html.dark .text-stone-500 { color: #a8a29e !important; }
+    html.dark .text-amber-800 { color: #fbbf24 !important; }
+    html.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.14) !important; border-color: rgba(245, 158, 11, 0.35) !important; }
+    html.dark .text-sky-800,
+    html.dark .text-sky-700 { color: #38bdf8 !important; }
+    html.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.14) !important; border-color: rgba(14, 165, 233, 0.35) !important; }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-600 { color: #34d399 !important; }
+    html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14) !important; }
+    html.dark .text-rose-600 { color: #fb7185 !important; }
+    html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.14) !important; }
+  </style>
 </head>
 <body class="bg-stone-100 text-stone-900 min-h-screen p-6">
   <main class="max-w-3xl mx-auto">
@@ -16,11 +43,13 @@
           <p id="updated" class="text-sm text-stone-500 mt-1">Loading…</p>
         </div>
 
-        <div>
-          <label for="date-select" class="block text-xs text-stone-500 mb-1">Select Date</label>
-          <select id="date-select" class="border border-stone-300 rounded-lg px-3 py-2 text-sm bg-stone-50 font-medium"></select>
+        <div class="flex items-end gap-2">
+          <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode" class="px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 text-xs font-semibold transition">🌙</button>
+          <div>
+            <label for="date-select" class="block text-[11px] font-medium text-stone-500 mb-1">Select Date</label>
+            <select id="date-select" class="bg-white border border-stone-300 text-stone-800 text-sm rounded-lg px-3 py-2 font-medium focus:outline-none focus:border-stone-500"></select>
+          </div>
         </div>
-      </div>
 
       <!-- Era Tabs -->
       <div id="tabs" class="flex flex-wrap gap-2 mt-5"></div>
@@ -55,6 +84,20 @@
     let searchQuery = "";
 
     let milestoneOnly = false;
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      const btn = document.getElementById("theme-toggle");
+      if (btn) btn.textContent = dark ? "☀️" : "🌙";
+    }
+
+    function toggleTheme() {
+      const next = !document.documentElement.classList.contains("dark");
+      localStorage.setItem("ts_theme", next ? "dark" : "light");
+      applyTheme(next);
+    }
+
+    applyTheme(localStorage.getItem("ts_theme") === "dark");
 
     function toggleMilestoneOnly() {
       milestoneOnly = !milestoneOnly;
