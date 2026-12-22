@@ -104,7 +104,7 @@
       renderView();
     }
 
-    function getClosestMilestoneDays(t, paceDiv) {
+    function getClosestMilestoneDays(t, paceDiv = 1) {
       const hasOg = t.og_total !== undefined && t.og_total !== null;
       const checks = [
         [t.total, (t.daily || 0) / paceDiv],
@@ -113,6 +113,14 @@
           [t.tv_total, (t.tv_daily || 0) / paceDiv]
         ] : [])
       ];
+      let bestDays = Infinity;
+      for (const [tot, pace] of checks) {
+        const m = getNextMilestoneInfo(tot);
+        if (!m || pace <= 0) continue;
+        bestDays = Math.min(bestDays, Math.ceil(m.diff / pace));
+      }
+      return bestDays;
+    }
 
       let minDays = Infinity;
       checks.forEach(([tot, pace]) => {
@@ -267,24 +275,37 @@
       ).join("");
     }
 
-    function getMilestoneBadge(total, dailyPace, tiny = false) {
-      if (!total || total < 95_000_000) return "";
-      const step = total >= 1_000_000_000 ? 500_000_000 : 100_000_000;
-      const next = Math.ceil((total + 1) / step) * step;
-      const diff = next - total;
-      const windowSize = next >= 1_000_000_000 ? 10_000_000 : 3_000_000;
-      if (diff > windowSize) return "";
-
+    function getNextMilestoneInfo(tot) {
+      if (!tot || tot < 47_500_000) return null;
+      let next, windowSize;
+      if (tot < 50_000_000) {
+        next = 50_000_000;
+        windowSize = 2_000_000;
+      } else if (tot < 1_000_000_000) {
+        next = Math.ceil((tot + 1) / 100_000_000) * 100_000_000;
+        windowSize = 3_000_000;
+      } else {
+        next = Math.ceil((tot + 1) / 500_000_000) * 500_000_000;
+        windowSize = 10_000_000;
+      }
+      const diff = next - tot;
+      if (diff > windowSize) return null;
       const label = next >= 1_000_000_000
         ? `${(next / 1_000_000_000).toString().replace(/\.0$/, "")}B`
         : `${Math.round(next / 1_000_000)}M`;
-      const left = `${(diff / 1_000_000).toFixed(1)}M`;
-      const days = dailyPace > 0 ? ` • ~${Math.ceil(diff / dailyPace)}d` : "";
+      return { next, diff, label };
+    }
+
+    function getMilestoneBadge(total, dailyPace, tiny = false) {
+      const m = getNextMilestoneInfo(total);
+      if (!m) return "";
+      const left = `${(m.diff / 1_000_000).toFixed(1)}M`;
+      const days = dailyPace > 0 ? ` • ~${Math.ceil(m.diff / dailyPace)}d` : "";
       const style = tiny
         ? "ml-1 text-[9px] px-1 py-0.2 rounded bg-sky-50 text-sky-800 border border-sky-200/80 font-medium"
         : "mt-1 inline-block text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200/80 font-medium";
 
-      return `<span class="${style}">🎯 ${left} → ${label}${days}</span>`;
+      return `<span class="${style}">🎯 ${left} → ${m.label}${days}</span>`;
     }
 
     function buildTableHTML(sectionTitle, currentList, prevList, dailySum, options = {}) {
