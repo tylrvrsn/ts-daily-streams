@@ -267,18 +267,23 @@
             { id: "daily", label: "Daily Pace" },
             { id: "7day", label: "7-Day Pace" }
           ]
-        : isAll
+        : gainersOnly
           ? [
-              { id: "total", label: "Total Rank" },
-              { id: "daily", label: "Daily Rank" },
-              { id: "7day", label: "7-Day" }
+              { id: "daily", label: "Daily %" },
+              { id: "7day", label: "7-Day %" }
             ]
-          : [
-              { id: "tracklist", label: "Tracklist" },
-              { id: "daily", label: "Daily Rank" },
-              { id: "total", label: "Total Rank" },
-              { id: "7day", label: "7-Day" }
-            ];
+          : isAll
+            ? [
+                { id: "total", label: "Total Rank" },
+                { id: "daily", label: "Daily Rank" },
+                { id: "7day", label: "7-Day" }
+              ]
+            : [
+                { id: "tracklist", label: "Tracklist" },
+                { id: "daily", label: "Daily Rank" },
+                { id: "total", label: "Total Rank" },
+                { id: "7day", label: "7-Day" }
+              ];
 
       const dateKey = document.getElementById("date-select").value;
       const winDates = getSevenDayDates(dateKey);
