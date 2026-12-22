@@ -438,7 +438,7 @@
         const hasOg = t.og_total !== undefined && t.og_total !== null;
         
         const winLen = Math.max(1, getSevenDayDates(document.getElementById("date-select").value).length);
-        const paceDiv = effectiveSort === "7day" ? winLen : 1;
+        const paceDiv = sortMode === "7day" ? winLen : 1;
         const mainMile = getMilestoneBadge(t.total, (t.daily || 0) / paceDiv, false);
         const ogMile = getMilestoneBadge(t.og_total, (t.og_daily || 0) / paceDiv, true);
         const tvMile = hasOg ? getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true) : "";
