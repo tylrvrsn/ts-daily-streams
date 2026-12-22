@@ -307,7 +307,7 @@
       document.getElementById("view-label").textContent = milestoneOnly
         ? `Showing: Upcoming Milestones (${sortMode === "7day" ? "7-Day Pace" : "Daily Pace"})`
         : gainersOnly
-          ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "Weekly %" : "Daily %"})`
+          ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "7-Day %" : "Daily %"})`
           : (labels[sortMode] || "");
 
       const activeClass = "px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition";
@@ -429,14 +429,14 @@
         const tvMile = hasOg ? getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true) : "";
 
         const dailySub = hasOg
-          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-400 leading-tight whitespace-nowrap">
+          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-500 leading-tight whitespace-nowrap">
                <div>OG ${fmtSigned(t.og_daily)}${ogPct}</div>
                <div>TV ${fmtSigned(t.tv_daily)}${tvPct}</div>
              </div>`
           : "";
 
         const totalSub = hasOg
-          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-400 leading-tight whitespace-nowrap">
+          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-500 leading-tight whitespace-nowrap">
                <div>OG ${fmt(t.og_total)}${ogMile}</div>
                <div>TV ${fmt(t.tv_total)}${tvMile}</div>
              </div>`
