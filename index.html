@@ -312,7 +312,7 @@
       document.getElementById("view-label").textContent = milestoneOnly
         ? `Showing: Upcoming Milestones (7-Day Pace)`
         : gainersOnly
-          ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "Weekly %" : "Daily %"})`
+          ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "7-Day %" : "Daily %"})`
           : (labels[sortMode] || "");
 
       const spanClass = gainersOnly ? "flex-1 text-center " : "";
