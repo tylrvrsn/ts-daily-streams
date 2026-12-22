@@ -431,11 +431,11 @@ def main():
     latest_date = sorted(data["dates"])[-1] if data["dates"] else None
     latest_sum = sum(t["total"] for t in data["history"][latest_date]["tracks"]) if latest_date else 0
 
-if new_sum > 0 and (latest_date is None or new_sum > latest_sum):
-     if today not in data["dates"]:
-         data["dates"] = sorted(data["dates"] + [today], reverse=True)
-     data["history"][today] = {"updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"), "tracks": tracks}
-     json.dump(data, open(DATA_FILE, "w", encoding="utf-8"), indent=2)
+    if new_sum > 0 and (latest_date is None or new_sum > latest_sum):
+        if today not in data["dates"]:
+            data["dates"] = sorted(data["dates"] + [today], reverse=True)
+        data["history"][today] = {"updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"), "tracks": tracks}
+        json.dump(data, open(DATA_FILE, "w", encoding="utf-8"), indent=2)
 
 if __name__ == "__main__":
     main()
