@@ -371,8 +371,16 @@ def scrape_counts(context, url, min_expected=1):
     payloads = []
     page = context.new_page()
     page.on("response", lambda r: payloads.append(r.text()) if ("pathfinder" in r.url or "spotify.com" in r.url) else None)
-    page.goto(url, wait_until="networkidle", timeout=60000)
-    page.wait_for_timeout(3000)
+    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+
+    for _ in range(25):  # polls every 0.3s (up to 7.5s max) and exits immediately once counts arrive!
+        for blob in payloads:
+            m = re.findall(r'"playcount"\s*:\s*"?(\d+)"?', blob, flags=re.I)
+            if len(m) >= min_expected:
+                page.close()
+                return [int(x) for x in m]
+        page.wait_for_timeout(300)
+
     html, text = page.content(), page.inner_text("body")
     page.close()
 
@@ -382,7 +390,6 @@ def scrape_counts(context, url, min_expected=1):
             return [int(x) for x in m]
     vis = re.findall(r'\b\d{1,3}(?:,\d{3}){2,3}\b', text)
     return [int(x.replace(",", "")) for x in vis] if len(vis) >= min_expected else []
-
 
 def main():
     data = json.load(open(DATA_FILE, encoding="utf-8")) if os.path.exists(DATA_FILE) else {"dates": [], "history": {}}
@@ -400,6 +407,7 @@ def main():
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             viewport={"width": 1280, "height": 3200},
         )
+        ctx.route("**/*", lambda route: route.abort() if route.request.resource_type in {"image", "media", "font"} else route.continue_())
         if sp_dc := os.environ.get("SPOTIFY_SP_DC", "").strip():
             ctx.add_cookies([{"name": "sp_dc", "value": sp_dc, "domain": ".spotify.com", "path": "/", "httpOnly": True, "secure": True}])
         for k, url in SOURCES.items():
