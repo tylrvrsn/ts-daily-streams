@@ -496,7 +496,7 @@
       const dailyActive = allowSort && (effectiveSort === "daily" || effectiveSort === "7day");
       const totalActive = allowSort && effectiveSort === "total";
       const dailyThClass = dailyActive ? "text-amber-800 underline decoration-2 underline-offset-4" : "";
-      const totalThClass = totalActive ? "text-amber-800 underline decoration-2 underline-offset-4" : "";
+      const totalThClass = totalActive ? "total-active-hdr text-stone-900 underline decoration-2 underline-offset-4" : "";
       
       return `
         <div>
