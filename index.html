@@ -105,7 +105,7 @@
     const fmtSigned = (n) => (Number(n || 0) >= 0 ? "+" : "") + Number(n || 0).toLocaleString();
     let store = null;
     let activeEra = "All";
-    let sortMode = "total";
+    let sortMode = "daily";
     let searchQuery = "";
 
     let milestoneOnly = false;
@@ -245,7 +245,7 @@
           sortMode = "tracklist";
         }
       } else if (sortMode === "tracklist") {
-        sortMode = "total";
+        sortMode = "daily";
       }
       renderView();
     }
