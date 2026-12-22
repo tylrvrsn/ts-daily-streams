@@ -316,7 +316,7 @@
       const sortBox = document.getElementById("sort-buttons");
       sortBox.classList.remove("hidden");
       sortBox.innerHTML = milestoneOnly
-        ? `<span class="px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm cursor-default">7-Day Pace</span>`
+        ? `<span class="w-full text-center px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm cursor-default">7-Day Pace</span>`
         : modes.map((m) =>
             `<button onclick="setSort('${m.id}')" class="${sortMode === m.id ? activeClass : inactiveClass}">${m.label}</button>`
           ).join("");
