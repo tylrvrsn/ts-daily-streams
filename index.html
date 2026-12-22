@@ -274,17 +274,17 @@
     }
 
     function getNextMilestoneInfo(tot) {
-      if (!tot || tot < 47_500_000) return null;
+      if (!tot || tot < 46_500_000) return null;
       let next, windowSize;
       if (tot < 50_000_000) {
         next = 50_000_000;
-        windowSize = 2_000_000;
+        windowSize = 3_000_000; // 47.0M -> 50M
       } else if (tot < 1_000_000_000) {
         next = Math.ceil((tot + 1) / 100_000_000) * 100_000_000;
-        windowSize = 3_000_000;
+        windowSize = next === 1_000_000_000 ? 5_000_000 : 3_000_000; // 995.0M -> 1B, 3.0M for 100M..900M
       } else {
         next = Math.ceil((tot + 1) / 500_000_000) * 500_000_000;
-        windowSize = 10_000_000;
+        windowSize = 10_000_000; // 10.0M for 1.5B, 2B, 2.5B...
       }
       const diff = next - tot;
       if (diff > windowSize) return null;
