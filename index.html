@@ -127,7 +127,10 @@
 
     function toggleMilestoneOnly() {
       milestoneOnly = !milestoneOnly;
-      if (milestoneOnly) gainersOnly = false;
+      if (milestoneOnly) {
+        gainersOnly = false;
+        sortMode = "7day";
+      }
       renderView();
     }
 
@@ -263,10 +266,7 @@
     function renderSortBar() {
       const isAll = activeEra === "All";
       const modes = milestoneOnly
-        ? [
-            { id: "daily", label: "Daily Pace" },
-            { id: "7day", label: "7-Day Pace" }
-          ]
+        ? []
         : gainersOnly
           ? [
               { id: "daily", label: "Daily %" },
@@ -305,15 +305,17 @@
       };
 
       document.getElementById("view-label").textContent = milestoneOnly
-        ? `Showing: Upcoming Milestones (${sortMode === "7day" ? "7-Day Pace" : "Daily Pace"})`
+        ? `Showing: Upcoming Milestones (7-Day Pace)`
         : gainersOnly
-          ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "7-Day %" : "Daily %"})`
+          ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "Weekly %" : "Daily %"})`
           : (labels[sortMode] || "");
 
       const activeClass = "px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition";
       const inactiveClass = "px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition";
 
-      document.getElementById("sort-buttons").innerHTML = modes.map((m) =>
+      const sortBox = document.getElementById("sort-buttons");
+      sortBox.classList.toggle("hidden", modes.length === 0);
+      sortBox.innerHTML = modes.map((m) =>
         `<button onclick="setSort('${m.id}')" class="${sortMode === m.id ? activeClass : inactiveClass}">${m.label}</button>`
       ).join("");
     }
