@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2026-12-21",
     "2026-12-19",
     "2026-12-18"
   ],
@@ -4693,6 +4694,2352 @@
           "title": "White Christmas",
           "total": 9319393,
           "daily": 24496
+        }
+      ]
+    },
+    "2026-12-21": {
+      "updated_at": "22 Dec 2026, 01:37 UTC",
+      "tracks": [
+        {
+          "era": "Taylor Swift",
+          "num": "1",
+          "title": "Tim McGraw",
+          "total": 175069470,
+          "daily": 24289
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "2",
+          "title": "Picture To Burn",
+          "total": 268402373,
+          "daily": 38786
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "3",
+          "title": "Teardrops On My Guitar",
+          "total": 276869593,
+          "daily": 36103
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "4",
+          "title": "A Place in this World",
+          "total": 61108490,
+          "daily": 10651
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "5",
+          "title": "Cold As You",
+          "total": 61783349,
+          "daily": 9335
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "6",
+          "title": "The Outside",
+          "total": 44626220,
+          "daily": 7149
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "7",
+          "title": "Tied Together with a Smile",
+          "total": 48112910,
+          "daily": 7147
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "8",
+          "title": "Stay Beautiful",
+          "total": 49811559,
+          "daily": 7532
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "9",
+          "title": "Should've Said No",
+          "total": 166017347,
+          "daily": 22270
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "10",
+          "title": "Mary's Song (Oh My My My)",
+          "total": 67434838,
+          "daily": 10554
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "11",
+          "title": "Our Song",
+          "total": 498308243,
+          "daily": 89894
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "12",
+          "title": "I'm Only Me When I'm With You",
+          "total": 72107991,
+          "daily": 10446
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "13",
+          "title": "Invisible",
+          "total": 48905932,
+          "daily": 7047
+        },
+        {
+          "era": "Taylor Swift",
+          "num": "14",
+          "title": "A Perfectly Good Heart",
+          "total": 37272824,
+          "daily": 5590
+        },
+        {
+          "era": "Fearless",
+          "num": "1",
+          "title": "Fearless",
+          "total": 654839923,
+          "daily": 122154,
+          "tv_total": 495136677,
+          "tv_daily": 94718,
+          "og_total": 159703246,
+          "og_daily": 27436
+        },
+        {
+          "era": "Fearless",
+          "num": "2",
+          "title": "Fifteen",
+          "total": 276031527,
+          "daily": 30658,
+          "tv_total": 139917024,
+          "tv_daily": 17680,
+          "og_total": 136114503,
+          "og_daily": 12978
+        },
+        {
+          "era": "Fearless",
+          "num": "3",
+          "title": "Love Story",
+          "total": 2540758551,
+          "daily": 768352,
+          "tv_total": 1305948552,
+          "tv_daily": 459404,
+          "og_total": 1234809999,
+          "og_daily": 308948
+        },
+        {
+          "era": "Fearless",
+          "num": "4",
+          "title": "Hey Stephen",
+          "total": 184009469,
+          "daily": 23208,
+          "tv_total": 125985988,
+          "tv_daily": 16550,
+          "og_total": 58023481,
+          "og_daily": 6658
+        },
+        {
+          "era": "Fearless",
+          "num": "5",
+          "title": "White Horse",
+          "total": 300506329,
+          "daily": 55132,
+          "tv_total": 169421506,
+          "tv_daily": 41052,
+          "og_total": 131084823,
+          "og_daily": 14080
+        },
+        {
+          "era": "Fearless",
+          "num": "6",
+          "title": "You Belong With Me",
+          "total": 2127244704,
+          "daily": 623442,
+          "tv_total": 1194988004,
+          "tv_daily": 335715,
+          "og_total": 932256700,
+          "og_daily": 287727
+        },
+        {
+          "era": "Fearless",
+          "num": "7",
+          "title": "Breathe (feat. Colbie Caillat)",
+          "total": 170449267,
+          "daily": 20031,
+          "tv_total": 92877728,
+          "tv_daily": 13275,
+          "og_total": 77571539,
+          "og_daily": 6756
+        },
+        {
+          "era": "Fearless",
+          "num": "8",
+          "title": "Tell Me Why",
+          "total": 115568238,
+          "daily": 13039,
+          "tv_total": 78611885,
+          "tv_daily": 9399,
+          "og_total": 36956353,
+          "og_daily": 3640
+        },
+        {
+          "era": "Fearless",
+          "num": "9",
+          "title": "You\u2019re Not Sorry",
+          "total": 156681576,
+          "daily": 21354,
+          "tv_total": 104198951,
+          "tv_daily": 16016,
+          "og_total": 52482625,
+          "og_daily": 5338
+        },
+        {
+          "era": "Fearless",
+          "num": "10",
+          "title": "The Way I Loved You",
+          "total": 720806020,
+          "daily": 143778,
+          "tv_total": 632415489,
+          "tv_daily": 131511,
+          "og_total": 88390531,
+          "og_daily": 12267
+        },
+        {
+          "era": "Fearless",
+          "num": "11",
+          "title": "Forever & Always",
+          "total": 219296563,
+          "daily": 28711,
+          "tv_total": 156210492,
+          "tv_daily": 21880,
+          "og_total": 63086071,
+          "og_daily": 6831
+        },
+        {
+          "era": "Fearless",
+          "num": "12",
+          "title": "The Best Day",
+          "total": 124452916,
+          "daily": 18569,
+          "tv_total": 76615874,
+          "tv_daily": 12977,
+          "og_total": 47837042,
+          "og_daily": 5592
+        },
+        {
+          "era": "Fearless",
+          "num": "13",
+          "title": "Change",
+          "total": 93863775,
+          "daily": 11192,
+          "tv_total": 61923717,
+          "tv_daily": 7837,
+          "og_total": 31940058,
+          "og_daily": 3355
+        },
+        {
+          "era": "Fearless",
+          "num": "14",
+          "title": "Jump Then Fall",
+          "total": 111684112,
+          "daily": 16903,
+          "tv_total": 81926660,
+          "tv_daily": 13460,
+          "og_total": 29757452,
+          "og_daily": 3443
+        },
+        {
+          "era": "Fearless",
+          "num": "15",
+          "title": "Untouchable",
+          "total": 122275517,
+          "daily": 26864,
+          "tv_total": 94750200,
+          "tv_daily": 23189,
+          "og_total": 27525317,
+          "og_daily": 3675
+        },
+        {
+          "era": "Fearless",
+          "num": "16",
+          "title": "Forever & Always (Piano Version)",
+          "total": 103969645,
+          "daily": 13460,
+          "tv_total": 73160759,
+          "tv_daily": 11223,
+          "og_total": 30808886,
+          "og_daily": 2237
+        },
+        {
+          "era": "Fearless",
+          "num": "17",
+          "title": "Come In With The Rain",
+          "total": 76845908,
+          "daily": 9706,
+          "tv_total": 56836537,
+          "tv_daily": 7590,
+          "og_total": 20009371,
+          "og_daily": 2116
+        },
+        {
+          "era": "Fearless",
+          "num": "18",
+          "title": "Superstar",
+          "total": 67736784,
+          "daily": 8998,
+          "tv_total": 51206386,
+          "tv_daily": 7152,
+          "og_total": 16530398,
+          "og_daily": 1846
+        },
+        {
+          "era": "Fearless",
+          "num": "19",
+          "title": "The Other Side Of The Door",
+          "total": 122798200,
+          "daily": 18306,
+          "tv_total": 103659316,
+          "tv_daily": 15315,
+          "og_total": 19138884,
+          "og_daily": 2991
+        },
+        {
+          "era": "Fearless",
+          "num": "20",
+          "title": "Today Was A Fairytale",
+          "total": 114197625,
+          "daily": 14531,
+          "tv_total": 77312662,
+          "tv_daily": 10879,
+          "og_total": 36884963,
+          "og_daily": 3652
+        },
+        {
+          "era": "Fearless",
+          "num": "21",
+          "title": "You All Over Me (feat. Maren Morris) (From The Vault)",
+          "total": 137582911,
+          "daily": 11765,
+          "tv_total": 137582911,
+          "tv_daily": 11765
+        },
+        {
+          "era": "Fearless",
+          "num": "22",
+          "title": "Mr. Perfectly Fine (From The Vault)",
+          "total": 500912403,
+          "daily": 91693,
+          "tv_total": 500912403,
+          "tv_daily": 91693
+        },
+        {
+          "era": "Fearless",
+          "num": "23",
+          "title": "We Were Happy (From The Vault)",
+          "total": 78821233,
+          "daily": 8585,
+          "tv_total": 78821233,
+          "tv_daily": 8585
+        },
+        {
+          "era": "Fearless",
+          "num": "24",
+          "title": "That\u2019s When (feat. Keith Urban) (From The Vault)",
+          "total": 105118061,
+          "daily": 10829,
+          "tv_total": 105118061,
+          "tv_daily": 10829
+        },
+        {
+          "era": "Fearless",
+          "num": "25",
+          "title": "Don\u2019t You (From The Vault)",
+          "total": 98520711,
+          "daily": 14076,
+          "tv_total": 98520711,
+          "tv_daily": 14076
+        },
+        {
+          "era": "Fearless",
+          "num": "26",
+          "title": "Bye Bye Baby (From The Vault)",
+          "total": 73886219,
+          "daily": 7333,
+          "tv_total": 73886219,
+          "tv_daily": 7333
+        },
+        {
+          "era": "Fearless",
+          "num": "\u2014",
+          "title": "If This Was A Movie",
+          "total": 155237110,
+          "daily": 26779,
+          "tv_total": 104051312,
+          "tv_daily": 21000,
+          "og_total": 51185798,
+          "og_daily": 5779
+        },
+        {
+          "era": "Speak Now",
+          "num": "1",
+          "title": "Mine",
+          "total": 563012630,
+          "daily": 82230,
+          "tv_total": 300924812,
+          "tv_daily": 53373,
+          "og_total": 262087818,
+          "og_daily": 28857
+        },
+        {
+          "era": "Speak Now",
+          "num": "2",
+          "title": "Sparks Fly",
+          "total": 419076276,
+          "daily": 60615,
+          "tv_total": 200269712,
+          "tv_daily": 32837,
+          "og_total": 218806564,
+          "og_daily": 27778
+        },
+        {
+          "era": "Speak Now",
+          "num": "3",
+          "title": "Back To December",
+          "total": 866000336,
+          "daily": 288112,
+          "tv_total": 325080417,
+          "tv_daily": 94673,
+          "og_total": 540919919,
+          "og_daily": 193439
+        },
+        {
+          "era": "Speak Now",
+          "num": "4",
+          "title": "Speak Now",
+          "total": 322946815,
+          "daily": 39288,
+          "tv_total": 155093828,
+          "tv_daily": 22143,
+          "og_total": 167852987,
+          "og_daily": 17145
+        },
+        {
+          "era": "Speak Now",
+          "num": "5",
+          "title": "Dear John",
+          "total": 320592990,
+          "daily": 40397,
+          "tv_total": 159381370,
+          "tv_daily": 25135,
+          "og_total": 161211620,
+          "og_daily": 15262
+        },
+        {
+          "era": "Speak Now",
+          "num": "6",
+          "title": "Mean",
+          "total": 427699029,
+          "daily": 55876,
+          "tv_total": 147510471,
+          "tv_daily": 19766,
+          "og_total": 280188558,
+          "og_daily": 36110
+        },
+        {
+          "era": "Speak Now",
+          "num": "7",
+          "title": "The Story Of Us",
+          "total": 330671825,
+          "daily": 47181,
+          "tv_total": 158660789,
+          "tv_daily": 31422,
+          "og_total": 172011036,
+          "og_daily": 15759
+        },
+        {
+          "era": "Speak Now",
+          "num": "8",
+          "title": "Never Grow Up",
+          "total": 202524407,
+          "daily": 38133,
+          "tv_total": 98336017,
+          "tv_daily": 24826,
+          "og_total": 104188390,
+          "og_daily": 13307
+        },
+        {
+          "era": "Speak Now",
+          "num": "9",
+          "title": "Enchanted",
+          "total": 1669915275,
+          "daily": 481444,
+          "tv_total": 576773624,
+          "tv_daily": 190161,
+          "og_total": 1093141651,
+          "og_daily": 291283
+        },
+        {
+          "era": "Speak Now",
+          "num": "10",
+          "title": "Better Than Revenge",
+          "total": 463327384,
+          "daily": 85231,
+          "tv_total": 191338303,
+          "tv_daily": 24612,
+          "og_total": 271989081,
+          "og_daily": 60619
+        },
+        {
+          "era": "Speak Now",
+          "num": "11",
+          "title": "Innocent",
+          "total": 131357057,
+          "daily": 17280,
+          "tv_total": 72378109,
+          "tv_daily": 12490,
+          "og_total": 58978948,
+          "og_daily": 4790
+        },
+        {
+          "era": "Speak Now",
+          "num": "12",
+          "title": "Haunted",
+          "total": 260425424,
+          "daily": 39938,
+          "tv_total": 136704898,
+          "tv_daily": 25613,
+          "og_total": 123720526,
+          "og_daily": 14325
+        },
+        {
+          "era": "Speak Now",
+          "num": "13",
+          "title": "Last Kiss",
+          "total": 303129040,
+          "daily": 85817,
+          "tv_total": 155456661,
+          "tv_daily": 59330,
+          "og_total": 147672379,
+          "og_daily": 26487
+        },
+        {
+          "era": "Speak Now",
+          "num": "14",
+          "title": "Long Live",
+          "total": 365201190,
+          "daily": 74316,
+          "tv_total": 242685855,
+          "tv_daily": 59294,
+          "og_total": 122515335,
+          "og_daily": 15022
+        },
+        {
+          "era": "Speak Now",
+          "num": "15",
+          "title": "Ours",
+          "total": 168585011,
+          "daily": 21688,
+          "tv_total": 87755677,
+          "tv_daily": 14938,
+          "og_total": 80829334,
+          "og_daily": 6750
+        },
+        {
+          "era": "Speak Now",
+          "num": "16",
+          "title": "Superman",
+          "total": 91106323,
+          "daily": 12295,
+          "tv_total": 61905972,
+          "tv_daily": 9924,
+          "og_total": 29200351,
+          "og_daily": 2371
+        },
+        {
+          "era": "Speak Now",
+          "num": "17",
+          "title": "Electric Touch (feat. Fall Out Boy) (From The Vault)",
+          "total": 130340567,
+          "daily": 20299,
+          "tv_total": 130340567,
+          "tv_daily": 20299
+        },
+        {
+          "era": "Speak Now",
+          "num": "18",
+          "title": "When Emma Falls in Love (From The Vault)",
+          "total": 116623047,
+          "daily": 16833,
+          "tv_total": 116623047,
+          "tv_daily": 16833
+        },
+        {
+          "era": "Speak Now",
+          "num": "19",
+          "title": "I Can See You (From The Vault)",
+          "total": 360714735,
+          "daily": 43876,
+          "tv_total": 360714735,
+          "tv_daily": 43876
+        },
+        {
+          "era": "Speak Now",
+          "num": "20",
+          "title": "Castles Crumbling (feat. Hayley Williams) (From The Vault)",
+          "total": 124398388,
+          "daily": 21724,
+          "tv_total": 124398388,
+          "tv_daily": 21724
+        },
+        {
+          "era": "Speak Now",
+          "num": "21",
+          "title": "Foolish One (From The Vault)",
+          "total": 148080588,
+          "daily": 30640,
+          "tv_total": 148080588,
+          "tv_daily": 30640
+        },
+        {
+          "era": "Speak Now",
+          "num": "22",
+          "title": "Timeless (From The Vault)",
+          "total": 138975560,
+          "daily": 28956,
+          "tv_total": 138975560,
+          "tv_daily": 28956
+        },
+        {
+          "era": "Red",
+          "num": "1",
+          "title": "State Of Grace",
+          "total": 243278620,
+          "daily": 32483,
+          "tv_total": 172075337,
+          "tv_daily": 24431,
+          "og_total": 71203283,
+          "og_daily": 8052
+        },
+        {
+          "era": "Red",
+          "num": "2",
+          "title": "Red",
+          "total": 794161912,
+          "daily": 147408,
+          "tv_total": 484420176,
+          "tv_daily": 101617,
+          "og_total": 309741736,
+          "og_daily": 45791
+        },
+        {
+          "era": "Red",
+          "num": "3",
+          "title": "Treacherous",
+          "total": 216546065,
+          "daily": 27323,
+          "tv_total": 153790239,
+          "tv_daily": 21695,
+          "og_total": 62755826,
+          "og_daily": 5628
+        },
+        {
+          "era": "Red",
+          "num": "4",
+          "title": "I Knew You Were Trouble",
+          "total": 1750710736,
+          "daily": 490732,
+          "tv_total": 526165979,
+          "tv_daily": 114907,
+          "og_total": 1224544757,
+          "og_daily": 375825
+        },
+        {
+          "era": "Red",
+          "num": "5",
+          "title": "All Too Well",
+          "total": 718374166,
+          "daily": 217167,
+          "tv_total": 439626589,
+          "tv_daily": 197021,
+          "og_total": 278747577,
+          "og_daily": 20146
+        },
+        {
+          "era": "Red",
+          "num": "6",
+          "title": "22",
+          "total": 924201074,
+          "daily": 133577,
+          "tv_total": 433547631,
+          "tv_daily": 59846,
+          "og_total": 490653443,
+          "og_daily": 73731
+        },
+        {
+          "era": "Red",
+          "num": "7",
+          "title": "I Almost Do",
+          "total": 204787894,
+          "daily": 30244,
+          "tv_total": 135351621,
+          "tv_daily": 24344,
+          "og_total": 69436273,
+          "og_daily": 5900
+        },
+        {
+          "era": "Red",
+          "num": "8",
+          "title": "We Are Never Ever Getting Back Together",
+          "total": 1360291379,
+          "daily": 228507,
+          "tv_total": 509954403,
+          "tv_daily": 85292,
+          "og_total": 850336976,
+          "og_daily": 143215
+        },
+        {
+          "era": "Red",
+          "num": "9",
+          "title": "Stay Stay Stay",
+          "total": 184306998,
+          "daily": 21685,
+          "tv_total": 119359596,
+          "tv_daily": 14066,
+          "og_total": 64947402,
+          "og_daily": 7619
+        },
+        {
+          "era": "Red",
+          "num": "10",
+          "title": "The Last Time (feat. Gary Lightbody)",
+          "total": 252817822,
+          "daily": 45145,
+          "tv_total": 177450596,
+          "tv_daily": 38447,
+          "og_total": 75367226,
+          "og_daily": 6698
+        },
+        {
+          "era": "Red",
+          "num": "11",
+          "title": "Holy Ground",
+          "total": 188285965,
+          "daily": 25697,
+          "tv_total": 125541252,
+          "tv_daily": 18974,
+          "og_total": 62744713,
+          "og_daily": 6723
+        },
+        {
+          "era": "Red",
+          "num": "12",
+          "title": "Sad Beautiful Tragic",
+          "total": 191281456,
+          "daily": 31453,
+          "tv_total": 145779126,
+          "tv_daily": 27026,
+          "og_total": 45502330,
+          "og_daily": 4427
+        },
+        {
+          "era": "Red",
+          "num": "13",
+          "title": "The Lucky One",
+          "total": 156458742,
+          "daily": 19459,
+          "tv_total": 106617193,
+          "tv_daily": 15097,
+          "og_total": 49841549,
+          "og_daily": 4362
+        },
+        {
+          "era": "Red",
+          "num": "14",
+          "title": "Everything Has Changed (feat. Ed Sheeran)",
+          "total": 582020009,
+          "daily": 113032,
+          "tv_total": 257383140,
+          "tv_daily": 65217,
+          "og_total": 324636869,
+          "og_daily": 47815
+        },
+        {
+          "era": "Red",
+          "num": "15",
+          "title": "Starlight",
+          "total": 150048074,
+          "daily": 19643,
+          "tv_total": 100276958,
+          "tv_daily": 14627,
+          "og_total": 49771116,
+          "og_daily": 5016
+        },
+        {
+          "era": "Red",
+          "num": "16",
+          "title": "Begin Again",
+          "total": 340291762,
+          "daily": 98203,
+          "tv_total": 189701128,
+          "tv_daily": 80473,
+          "og_total": 150590634,
+          "og_daily": 17730
+        },
+        {
+          "era": "Red",
+          "num": "17",
+          "title": "The Moment I Knew",
+          "total": 136976944,
+          "daily": 19212,
+          "tv_total": 101559222,
+          "tv_daily": 16550,
+          "og_total": 35417722,
+          "og_daily": 2662
+        },
+        {
+          "era": "Red",
+          "num": "18",
+          "title": "Come Back...Be Here",
+          "total": 221211043,
+          "daily": 43215,
+          "tv_total": 172343453,
+          "tv_daily": 37459,
+          "og_total": 48867590,
+          "og_daily": 5756
+        },
+        {
+          "era": "Red",
+          "num": "19",
+          "title": "Girl At Home",
+          "total": 109046407,
+          "daily": 14249,
+          "tv_total": 82622258,
+          "tv_daily": 11733,
+          "og_total": 26424149,
+          "og_daily": 2516
+        },
+        {
+          "era": "Red",
+          "num": "20",
+          "title": "State Of Grace (Acoustic Version)",
+          "total": 104369260,
+          "daily": 16894,
+          "tv_total": 77848052,
+          "tv_daily": 14965,
+          "og_total": 26521208,
+          "og_daily": 1929
+        },
+        {
+          "era": "Red",
+          "num": "21",
+          "title": "Ronan",
+          "total": 69533262,
+          "daily": 9600,
+          "tv_total": 61611242,
+          "tv_daily": 8855,
+          "og_total": 7922020,
+          "og_daily": 745
+        },
+        {
+          "era": "Red",
+          "num": "22",
+          "title": "Better Man (From The Vault)",
+          "total": 230595551,
+          "daily": 88176,
+          "tv_total": 230595551,
+          "tv_daily": 88176
+        },
+        {
+          "era": "Red",
+          "num": "23",
+          "title": "Nothing New (feat. Phoebe Bridgers) (From The Vault)",
+          "total": 319705725,
+          "daily": 55670,
+          "tv_total": 319705725,
+          "tv_daily": 55670
+        },
+        {
+          "era": "Red",
+          "num": "24",
+          "title": "Babe (From The Vault)",
+          "total": 182211658,
+          "daily": 41296,
+          "tv_total": 182211658,
+          "tv_daily": 41296
+        },
+        {
+          "era": "Red",
+          "num": "25",
+          "title": "Message In A Bottle (From The Vault)",
+          "total": 311762037,
+          "daily": 99242,
+          "tv_total": 311762037,
+          "tv_daily": 99242
+        },
+        {
+          "era": "Red",
+          "num": "26",
+          "title": "I Bet You Think About Me (feat. Chris Stapleton) (From The Vault)",
+          "total": 306735238,
+          "daily": 57869,
+          "tv_total": 306735238,
+          "tv_daily": 57869
+        },
+        {
+          "era": "Red",
+          "num": "27",
+          "title": "Forever Winter (From The Vault)",
+          "total": 129049083,
+          "daily": 20012,
+          "tv_total": 129049083,
+          "tv_daily": 20012
+        },
+        {
+          "era": "Red",
+          "num": "28",
+          "title": "Run (feat. Ed Sheeran) (From The Vault)",
+          "total": 173581668,
+          "daily": 14111,
+          "tv_total": 173581668,
+          "tv_daily": 14111
+        },
+        {
+          "era": "Red",
+          "num": "29",
+          "title": "The Very First Night (From The Vault)",
+          "total": 241746202,
+          "daily": 36046,
+          "tv_total": 241746202,
+          "tv_daily": 36046
+        },
+        {
+          "era": "Red",
+          "num": "30",
+          "title": "All Too Well (10 Minute Version) (From The Vault)",
+          "total": 1331658150,
+          "daily": 487750,
+          "tv_total": 1331658150,
+          "tv_daily": 487750
+        },
+        {
+          "era": "Red",
+          "num": "\u2014",
+          "title": "Eyes Open",
+          "total": 107014271,
+          "daily": 11066,
+          "tv_total": 53232086,
+          "tv_daily": 6736,
+          "og_total": 53782185,
+          "og_daily": 4330
+        },
+        {
+          "era": "Red",
+          "num": "\u2014",
+          "title": "Safe & Sound (feat. Joy Williams and John Paul White)",
+          "total": 353560415,
+          "daily": 54543,
+          "tv_total": 88996218,
+          "tv_daily": 20706,
+          "og_total": 264564197,
+          "og_daily": 33837
+        },
+        {
+          "era": "1989",
+          "num": "1",
+          "title": "Welcome To New York",
+          "total": 521038250,
+          "daily": 110223,
+          "tv_total": 200185327,
+          "tv_daily": 36417,
+          "og_total": 320852923,
+          "og_daily": 73806
+        },
+        {
+          "era": "1989",
+          "num": "2",
+          "title": "Blank Space",
+          "total": 3121064463,
+          "daily": 1161860,
+          "tv_total": 407617487,
+          "tv_daily": 150966,
+          "og_total": 2713446976,
+          "og_daily": 1010894
+        },
+        {
+          "era": "1989",
+          "num": "3",
+          "title": "Style",
+          "total": 2454035543,
+          "daily": 867366,
+          "tv_total": 469757565,
+          "tv_daily": 150870,
+          "og_total": 1984277978,
+          "og_daily": 716496
+        },
+        {
+          "era": "1989",
+          "num": "4",
+          "title": "Out Of The Woods",
+          "total": 690425772,
+          "daily": 164430,
+          "tv_total": 303932377,
+          "tv_daily": 112700,
+          "og_total": 386493395,
+          "og_daily": 51730
+        },
+        {
+          "era": "1989",
+          "num": "5",
+          "title": "All You Had To Do Was Stay",
+          "total": 427823985,
+          "daily": 55363,
+          "tv_total": 172388234,
+          "tv_daily": 31722,
+          "og_total": 255435751,
+          "og_daily": 23641
+        },
+        {
+          "era": "1989",
+          "num": "6",
+          "title": "Shake It Off",
+          "total": 2319385571,
+          "daily": 728013,
+          "tv_total": 249608729,
+          "tv_daily": 77227,
+          "og_total": 2069776842,
+          "og_daily": 650786
+        },
+        {
+          "era": "1989",
+          "num": "7",
+          "title": "I Wish You Would",
+          "total": 323366077,
+          "daily": 47844,
+          "tv_total": 149253719,
+          "tv_daily": 32051,
+          "og_total": 174112358,
+          "og_daily": 15793
+        },
+        {
+          "era": "1989",
+          "num": "8",
+          "title": "Bad Blood",
+          "total": 971499420,
+          "daily": 276388,
+          "tv_total": 165723265,
+          "tv_daily": 38717,
+          "og_total": 805776155,
+          "og_daily": 237671
+        },
+        {
+          "era": "1989",
+          "num": "9",
+          "title": "Wildest Dreams",
+          "total": 2375617598,
+          "daily": 599436,
+          "tv_total": 1081925791,
+          "tv_daily": 204519,
+          "og_total": 1293691807,
+          "og_daily": 394917
+        },
+        {
+          "era": "1989",
+          "num": "10",
+          "title": "How You Get The Girl",
+          "total": 335713872,
+          "daily": 50155,
+          "tv_total": 133715420,
+          "tv_daily": 28178,
+          "og_total": 201998452,
+          "og_daily": 21977
+        },
+        {
+          "era": "1989",
+          "num": "11",
+          "title": "This Love",
+          "total": 530869643,
+          "daily": 117316,
+          "tv_total": 405682234,
+          "tv_daily": 104731,
+          "og_total": 125187409,
+          "og_daily": 12585
+        },
+        {
+          "era": "1989",
+          "num": "12",
+          "title": "I Know Places",
+          "total": 279488592,
+          "daily": 35411,
+          "tv_total": 128752908,
+          "tv_daily": 24061,
+          "og_total": 150735684,
+          "og_daily": 11350
+        },
+        {
+          "era": "1989",
+          "num": "13",
+          "title": "Clean",
+          "total": 420946412,
+          "daily": 73863,
+          "tv_total": 198141079,
+          "tv_daily": 55541,
+          "og_total": 222805333,
+          "og_daily": 18322
+        },
+        {
+          "era": "1989",
+          "num": "14",
+          "title": "Wonderland",
+          "total": 304574083,
+          "daily": 41339,
+          "tv_total": 133787954,
+          "tv_daily": 28586,
+          "og_total": 170786129,
+          "og_daily": 12753
+        },
+        {
+          "era": "1989",
+          "num": "15",
+          "title": "You Are In Love",
+          "total": 349071528,
+          "daily": 74260,
+          "tv_total": 183469752,
+          "tv_daily": 56231,
+          "og_total": 165601776,
+          "og_daily": 18029
+        },
+        {
+          "era": "1989",
+          "num": "16",
+          "title": "New Romantics",
+          "total": 588071353,
+          "daily": 132219,
+          "tv_total": 241913098,
+          "tv_daily": 79337,
+          "og_total": 346158255,
+          "og_daily": 52882
+        },
+        {
+          "era": "1989",
+          "num": "17",
+          "title": "\"Slut!\" (From The Vault)",
+          "total": 484237802,
+          "daily": 114009,
+          "tv_total": 484237802,
+          "tv_daily": 114009
+        },
+        {
+          "era": "1989",
+          "num": "18",
+          "title": "Say Don't Go (From The Vault)",
+          "total": 305634591,
+          "daily": 53776,
+          "tv_total": 305634591,
+          "tv_daily": 53776
+        },
+        {
+          "era": "1989",
+          "num": "19",
+          "title": "Now That We Don't Talk (From The Vault)",
+          "total": 457945429,
+          "daily": 74218,
+          "tv_total": 457945429,
+          "tv_daily": 74218
+        },
+        {
+          "era": "1989",
+          "num": "20",
+          "title": "Suburban Legends (From The Vault)",
+          "total": 169344125,
+          "daily": 28161,
+          "tv_total": 169344125,
+          "tv_daily": 28161
+        },
+        {
+          "era": "1989",
+          "num": "21",
+          "title": "Is It Over Now? (From The Vault)",
+          "total": 618397724,
+          "daily": 98300,
+          "tv_total": 618397724,
+          "tv_daily": 98300
+        },
+        {
+          "era": "1989",
+          "num": "22",
+          "title": "Bad Blood (feat. Kendrick Lamar)",
+          "total": 387210321,
+          "daily": 67403,
+          "tv_total": 144231502,
+          "tv_daily": 18223,
+          "og_total": 242978819,
+          "og_daily": 49180
+        },
+        {
+          "era": "reputation",
+          "num": "1",
+          "title": "...Ready For It?",
+          "total": 1078567154,
+          "daily": 196525
+        },
+        {
+          "era": "reputation",
+          "num": "2",
+          "title": "End Game (feat. Ed Sheeran, Future)",
+          "total": 656463258,
+          "daily": 85980
+        },
+        {
+          "era": "reputation",
+          "num": "3",
+          "title": "I Did Something Bad",
+          "total": 607274913,
+          "daily": 70919
+        },
+        {
+          "era": "reputation",
+          "num": "4",
+          "title": "Don\u2019t Blame Me",
+          "total": 1682048402,
+          "daily": 263336
+        },
+        {
+          "era": "reputation",
+          "num": "5",
+          "title": "Delicate",
+          "total": 1415609617,
+          "daily": 268750
+        },
+        {
+          "era": "reputation",
+          "num": "6",
+          "title": "Look What You Made Me Do",
+          "total": 1490885487,
+          "daily": 173748
+        },
+        {
+          "era": "reputation",
+          "num": "7",
+          "title": "So It Goes...",
+          "total": 260767085,
+          "daily": 39426
+        },
+        {
+          "era": "reputation",
+          "num": "8",
+          "title": "Gorgeous",
+          "total": 773666391,
+          "daily": 97099
+        },
+        {
+          "era": "reputation",
+          "num": "9",
+          "title": "Getaway Car",
+          "total": 977597572,
+          "daily": 187851
+        },
+        {
+          "era": "reputation",
+          "num": "10",
+          "title": "King Of My Heart",
+          "total": 394930550,
+          "daily": 75401
+        },
+        {
+          "era": "reputation",
+          "num": "11",
+          "title": "Dancing With Our Hands Tied",
+          "total": 358929507,
+          "daily": 53448
+        },
+        {
+          "era": "reputation",
+          "num": "12",
+          "title": "Dress",
+          "total": 666341235,
+          "daily": 275382
+        },
+        {
+          "era": "reputation",
+          "num": "13",
+          "title": "This Is Why We Can\u2019t Have Nice Things",
+          "total": 295597017,
+          "daily": 34596
+        },
+        {
+          "era": "reputation",
+          "num": "14",
+          "title": "Call It What You Want",
+          "total": 635059586,
+          "daily": 143274
+        },
+        {
+          "era": "reputation",
+          "num": "15",
+          "title": "New Year\u2019s Day",
+          "total": 289571805,
+          "daily": 57872
+        },
+        {
+          "era": "Lover",
+          "num": "1",
+          "title": "I Forgot That You Existed",
+          "total": 431742614,
+          "daily": 37186
+        },
+        {
+          "era": "Lover",
+          "num": "2",
+          "title": "Cruel Summer",
+          "total": 3564470150,
+          "daily": 612120
+        },
+        {
+          "era": "Lover",
+          "num": "3",
+          "title": "Lover",
+          "total": 2168430267,
+          "daily": 404449
+        },
+        {
+          "era": "Lover",
+          "num": "4",
+          "title": "The Man",
+          "total": 1059925038,
+          "daily": 138938
+        },
+        {
+          "era": "Lover",
+          "num": "5",
+          "title": "The Archer",
+          "total": 594424522,
+          "daily": 129540
+        },
+        {
+          "era": "Lover",
+          "num": "6",
+          "title": "I Think He Knows",
+          "total": 361219978,
+          "daily": 37249
+        },
+        {
+          "era": "Lover",
+          "num": "7",
+          "title": "Miss Americana & The Heartbreak Prince",
+          "total": 591659157,
+          "daily": 73585
+        },
+        {
+          "era": "Lover",
+          "num": "8",
+          "title": "Paper Rings",
+          "total": 883772612,
+          "daily": 136300
+        },
+        {
+          "era": "Lover",
+          "num": "9",
+          "title": "Cornelia Street",
+          "total": 486657726,
+          "daily": 86747
+        },
+        {
+          "era": "Lover",
+          "num": "10",
+          "title": "Death By A Thousand Cuts",
+          "total": 393288531,
+          "daily": 53558
+        },
+        {
+          "era": "Lover",
+          "num": "11",
+          "title": "London Boy",
+          "total": 461700422,
+          "daily": 75954
+        },
+        {
+          "era": "Lover",
+          "num": "12",
+          "title": "Soon You\u2019ll Get Better (feat. The Chicks)",
+          "total": 187116505,
+          "daily": 24138
+        },
+        {
+          "era": "Lover",
+          "num": "13",
+          "title": "False God",
+          "total": 410660393,
+          "daily": 109723
+        },
+        {
+          "era": "Lover",
+          "num": "14",
+          "title": "You Need To Calm Down",
+          "total": 1173483201,
+          "daily": 103851
+        },
+        {
+          "era": "Lover",
+          "num": "15",
+          "title": "Afterglow",
+          "total": 538653062,
+          "daily": 84236
+        },
+        {
+          "era": "Lover",
+          "num": "16",
+          "title": "ME! (feat. Brendon Urie of Panic! At The Disco)",
+          "total": 1007107015,
+          "daily": 72131
+        },
+        {
+          "era": "Lover",
+          "num": "17",
+          "title": "It\u2019s Nice To Have A Friend",
+          "total": 168570710,
+          "daily": 17074
+        },
+        {
+          "era": "Lover",
+          "num": "18",
+          "title": "Daylight",
+          "total": 795805088,
+          "daily": 294963
+        },
+        {
+          "era": "Lover",
+          "num": "\u2014",
+          "title": "All Of The Girls You Loved Before",
+          "total": 502272400,
+          "daily": 66357
+        },
+        {
+          "era": "Lover",
+          "num": "\u2014",
+          "title": "Lover (Remix) [feat. Shawn Mendes]",
+          "total": 340568785,
+          "daily": 30039
+        },
+        {
+          "era": "folklore",
+          "num": "1",
+          "title": "the 1",
+          "total": 828874439,
+          "daily": 150454
+        },
+        {
+          "era": "folklore",
+          "num": "2",
+          "title": "cardigan",
+          "total": 2147720794,
+          "daily": 581701
+        },
+        {
+          "era": "folklore",
+          "num": "3",
+          "title": "the last great american dynasty",
+          "total": 481232521,
+          "daily": 57193
+        },
+        {
+          "era": "folklore",
+          "num": "4",
+          "title": "exile (feat. Bon Iver)",
+          "total": 1184177905,
+          "daily": 356913
+        },
+        {
+          "era": "folklore",
+          "num": "5",
+          "title": "my tears ricochet",
+          "total": 925418354,
+          "daily": 254901
+        },
+        {
+          "era": "folklore",
+          "num": "6",
+          "title": "mirrorball",
+          "total": 620802538,
+          "daily": 103773
+        },
+        {
+          "era": "folklore",
+          "num": "7",
+          "title": "seven",
+          "total": 427944523,
+          "daily": 58360
+        },
+        {
+          "era": "folklore",
+          "num": "8",
+          "title": "august",
+          "total": 1955182160,
+          "daily": 462806
+        },
+        {
+          "era": "folklore",
+          "num": "9",
+          "title": "this is me trying",
+          "total": 624819650,
+          "daily": 150383
+        },
+        {
+          "era": "folklore",
+          "num": "10",
+          "title": "illicit affairs",
+          "total": 663069243,
+          "daily": 139967
+        },
+        {
+          "era": "folklore",
+          "num": "11",
+          "title": "invisible string",
+          "total": 563304054,
+          "daily": 107423
+        },
+        {
+          "era": "folklore",
+          "num": "12",
+          "title": "mad woman",
+          "total": 287119030,
+          "daily": 36458
+        },
+        {
+          "era": "folklore",
+          "num": "13",
+          "title": "epiphany",
+          "total": 248287081,
+          "daily": 38296
+        },
+        {
+          "era": "folklore",
+          "num": "14",
+          "title": "betty",
+          "total": 476052715,
+          "daily": 56031
+        },
+        {
+          "era": "folklore",
+          "num": "15",
+          "title": "peace",
+          "total": 286025056,
+          "daily": 42282
+        },
+        {
+          "era": "folklore",
+          "num": "16",
+          "title": "hoax",
+          "total": 259847224,
+          "daily": 44017
+        },
+        {
+          "era": "folklore",
+          "num": "17",
+          "title": "the lakes",
+          "total": 224730921,
+          "daily": 38535
+        },
+        {
+          "era": "evermore",
+          "num": "1",
+          "title": "willow",
+          "total": 1140771514,
+          "daily": 167232
+        },
+        {
+          "era": "evermore",
+          "num": "2",
+          "title": "champagne problems",
+          "total": 875384108,
+          "daily": 161346
+        },
+        {
+          "era": "evermore",
+          "num": "3",
+          "title": "gold rush",
+          "total": 376713529,
+          "daily": 54030
+        },
+        {
+          "era": "evermore",
+          "num": "4",
+          "title": "\u2018tis the damn season",
+          "total": 360322294,
+          "daily": 108558
+        },
+        {
+          "era": "evermore",
+          "num": "5",
+          "title": "tolerate it",
+          "total": 464110359,
+          "daily": 87002
+        },
+        {
+          "era": "evermore",
+          "num": "6",
+          "title": "no body, no crime (feat. HAIM)",
+          "total": 364518214,
+          "daily": 44759
+        },
+        {
+          "era": "evermore",
+          "num": "7",
+          "title": "happiness",
+          "total": 261300870,
+          "daily": 50700
+        },
+        {
+          "era": "evermore",
+          "num": "8",
+          "title": "dorothea",
+          "total": 250621449,
+          "daily": 58806
+        },
+        {
+          "era": "evermore",
+          "num": "9",
+          "title": "coney island (feat. The National)",
+          "total": 245269533,
+          "daily": 38418
+        },
+        {
+          "era": "evermore",
+          "num": "10",
+          "title": "ivy",
+          "total": 303196157,
+          "daily": 47682
+        },
+        {
+          "era": "evermore",
+          "num": "11",
+          "title": "cowboy like me",
+          "total": 277893316,
+          "daily": 67216
+        },
+        {
+          "era": "evermore",
+          "num": "12",
+          "title": "long story short",
+          "total": 275062373,
+          "daily": 38562
+        },
+        {
+          "era": "evermore",
+          "num": "13",
+          "title": "marjorie",
+          "total": 341176670,
+          "daily": 64602
+        },
+        {
+          "era": "evermore",
+          "num": "14",
+          "title": "closure",
+          "total": 165552787,
+          "daily": 24003
+        },
+        {
+          "era": "evermore",
+          "num": "15",
+          "title": "evermore (feat. Bon Iver)",
+          "total": 326192154,
+          "daily": 87121
+        },
+        {
+          "era": "evermore",
+          "num": "16",
+          "title": "right where you left me",
+          "total": 556081555,
+          "daily": 197494
+        },
+        {
+          "era": "evermore",
+          "num": "17",
+          "title": "it\u2019s time to go",
+          "total": 160106231,
+          "daily": 31214
+        },
+        {
+          "era": "Midnights",
+          "num": "1",
+          "title": "Lavender Haze",
+          "total": 922704128,
+          "daily": 95987
+        },
+        {
+          "era": "Midnights",
+          "num": "2",
+          "title": "Maroon",
+          "total": 651830077,
+          "daily": 107620
+        },
+        {
+          "era": "Midnights",
+          "num": "3",
+          "title": "Anti-Hero",
+          "total": 2086817510,
+          "daily": 228618
+        },
+        {
+          "era": "Midnights",
+          "num": "4",
+          "title": "Snow On The Beach (feat. Lana Del Rey)",
+          "total": 542384021,
+          "daily": 71022
+        },
+        {
+          "era": "Midnights",
+          "num": "5",
+          "title": "You\u2019re On Your Own, Kid",
+          "total": 926371526,
+          "daily": 184538
+        },
+        {
+          "era": "Midnights",
+          "num": "6",
+          "title": "Midnight Rain",
+          "total": 898858088,
+          "daily": 149153
+        },
+        {
+          "era": "Midnights",
+          "num": "7",
+          "title": "Question...?",
+          "total": 378309506,
+          "daily": 43059
+        },
+        {
+          "era": "Midnights",
+          "num": "8",
+          "title": "Vigilante Shit",
+          "total": 532720964,
+          "daily": 54158
+        },
+        {
+          "era": "Midnights",
+          "num": "9",
+          "title": "Bejeweled",
+          "total": 749634035,
+          "daily": 94332
+        },
+        {
+          "era": "Midnights",
+          "num": "10",
+          "title": "Labyrinth",
+          "total": 438241381,
+          "daily": 130610
+        },
+        {
+          "era": "Midnights",
+          "num": "11",
+          "title": "Karma",
+          "total": 1064234630,
+          "daily": 122298
+        },
+        {
+          "era": "Midnights",
+          "num": "12",
+          "title": "Sweet Nothing",
+          "total": 391252392,
+          "daily": 67483
+        },
+        {
+          "era": "Midnights",
+          "num": "13",
+          "title": "Mastermind",
+          "total": 485651645,
+          "daily": 77395
+        },
+        {
+          "era": "Midnights",
+          "num": "14",
+          "title": "The Great War",
+          "total": 401134875,
+          "daily": 77402
+        },
+        {
+          "era": "Midnights",
+          "num": "15",
+          "title": "Bigger Than The Whole Sky",
+          "total": 267170074,
+          "daily": 45076
+        },
+        {
+          "era": "Midnights",
+          "num": "16",
+          "title": "Paris",
+          "total": 255733784,
+          "daily": 39712
+        },
+        {
+          "era": "Midnights",
+          "num": "17",
+          "title": "High Infidelity",
+          "total": 212818314,
+          "daily": 29416
+        },
+        {
+          "era": "Midnights",
+          "num": "18",
+          "title": "Glitch",
+          "total": 166230284,
+          "daily": 21560
+        },
+        {
+          "era": "Midnights",
+          "num": "19",
+          "title": "Would\u2019ve, Could\u2019ve, Should\u2019ve",
+          "total": 385426853,
+          "daily": 68736
+        },
+        {
+          "era": "Midnights",
+          "num": "20",
+          "title": "Dear Reader",
+          "total": 191548559,
+          "daily": 40669
+        },
+        {
+          "era": "Midnights",
+          "num": "21",
+          "title": "Hits Different",
+          "total": 309128158,
+          "daily": 57781
+        },
+        {
+          "era": "Midnights",
+          "num": "22",
+          "title": "Snow On The Beach (feat. More Lana Del Rey)",
+          "total": 319594463,
+          "daily": 85922
+        },
+        {
+          "era": "Midnights",
+          "num": "23",
+          "title": "Karma (feat. Ice Spice)",
+          "total": 119554783,
+          "daily": 14110
+        },
+        {
+          "era": "Midnights",
+          "num": "\u2014",
+          "title": "You\u2019re Losing Me (From The Vault)",
+          "total": 422431340,
+          "daily": 105948
+        },
+        {
+          "era": "TTPD",
+          "num": "1",
+          "title": "Fortnight (feat. Post Malone)",
+          "total": 1286910675,
+          "daily": 319482
+        },
+        {
+          "era": "TTPD",
+          "num": "2",
+          "title": "The Tortured Poets Department",
+          "total": 358583728,
+          "daily": 68106
+        },
+        {
+          "era": "TTPD",
+          "num": "3",
+          "title": "My Boy Only Breaks His Favorite Toys",
+          "total": 441880099,
+          "daily": 90995
+        },
+        {
+          "era": "TTPD",
+          "num": "4",
+          "title": "Down Bad",
+          "total": 570449792,
+          "daily": 112144
+        },
+        {
+          "era": "TTPD",
+          "num": "5",
+          "title": "So Long, London",
+          "total": 456115140,
+          "daily": 97216
+        },
+        {
+          "era": "TTPD",
+          "num": "6",
+          "title": "But Daddy I Love Him",
+          "total": 407393981,
+          "daily": 90369
+        },
+        {
+          "era": "TTPD",
+          "num": "7",
+          "title": "Fresh Out The Slammer",
+          "total": 284455895,
+          "daily": 81322
+        },
+        {
+          "era": "TTPD",
+          "num": "8",
+          "title": "Florida!!! (feat. Florence + The Machine)",
+          "total": 355591673,
+          "daily": 63116
+        },
+        {
+          "era": "TTPD",
+          "num": "9",
+          "title": "Guilty as Sin?",
+          "total": 653821580,
+          "daily": 236183
+        },
+        {
+          "era": "TTPD",
+          "num": "10",
+          "title": "Who\u2019s Afraid of Little Old Me?",
+          "total": 471240934,
+          "daily": 99406
+        },
+        {
+          "era": "TTPD",
+          "num": "11",
+          "title": "I Can Fix Him (No Really I Can)",
+          "total": 200286402,
+          "daily": 36969
+        },
+        {
+          "era": "TTPD",
+          "num": "12",
+          "title": "loml",
+          "total": 432615559,
+          "daily": 227361
+        },
+        {
+          "era": "TTPD",
+          "num": "13",
+          "title": "I Can Do It With a Broken Heart",
+          "total": 888685253,
+          "daily": 173324
+        },
+        {
+          "era": "TTPD",
+          "num": "14",
+          "title": "The Smallest Man Who Ever Lived",
+          "total": 372171652,
+          "daily": 93890
+        },
+        {
+          "era": "TTPD",
+          "num": "15",
+          "title": "The Alchemy",
+          "total": 311944148,
+          "daily": 101875
+        },
+        {
+          "era": "TTPD",
+          "num": "16",
+          "title": "Clara Bow",
+          "total": 189411885,
+          "daily": 35529
+        },
+        {
+          "era": "TTPD",
+          "num": "17",
+          "title": "The Black Dog",
+          "total": 236138364,
+          "daily": 67823
+        },
+        {
+          "era": "TTPD",
+          "num": "18",
+          "title": "imgonnagetyouback",
+          "total": 284545994,
+          "daily": 87538
+        },
+        {
+          "era": "TTPD",
+          "num": "19",
+          "title": "The Albatross",
+          "total": 157024369,
+          "daily": 32431
+        },
+        {
+          "era": "TTPD",
+          "num": "20",
+          "title": "Chloe or Sam or Sophia or Marcus",
+          "total": 185445950,
+          "daily": 57017
+        },
+        {
+          "era": "TTPD",
+          "num": "21",
+          "title": "How Did It End?",
+          "total": 238425981,
+          "daily": 61453
+        },
+        {
+          "era": "TTPD",
+          "num": "22",
+          "title": "So High School",
+          "total": 464136906,
+          "daily": 165188
+        },
+        {
+          "era": "TTPD",
+          "num": "23",
+          "title": "I Hate It Here",
+          "total": 193112866,
+          "daily": 46645
+        },
+        {
+          "era": "TTPD",
+          "num": "24",
+          "title": "thanK you aIMee",
+          "total": 146830422,
+          "daily": 27783
+        },
+        {
+          "era": "TTPD",
+          "num": "25",
+          "title": "I Look in People\u2019s Windows",
+          "total": 143846781,
+          "daily": 36891
+        },
+        {
+          "era": "TTPD",
+          "num": "26",
+          "title": "The Prophecy",
+          "total": 306766577,
+          "daily": 110588
+        },
+        {
+          "era": "TTPD",
+          "num": "27",
+          "title": "Cassandra",
+          "total": 133722880,
+          "daily": 27203
+        },
+        {
+          "era": "TTPD",
+          "num": "28",
+          "title": "Peter",
+          "total": 194162022,
+          "daily": 63589
+        },
+        {
+          "era": "TTPD",
+          "num": "29",
+          "title": "The Bolter",
+          "total": 181313851,
+          "daily": 47345
+        },
+        {
+          "era": "TTPD",
+          "num": "30",
+          "title": "Robin",
+          "total": 103602787,
+          "daily": 24052
+        },
+        {
+          "era": "TTPD",
+          "num": "31",
+          "title": "The Manuscript",
+          "total": 119396646,
+          "daily": 31170
+        },
+        {
+          "era": "Showgirl",
+          "num": "1",
+          "title": "The Fate of Ophelia",
+          "total": 1845628809,
+          "daily": 1338303
+        },
+        {
+          "era": "Showgirl",
+          "num": "2",
+          "title": "Elizabeth Taylor",
+          "total": 429050304,
+          "daily": 158167
+        },
+        {
+          "era": "Showgirl",
+          "num": "3",
+          "title": "Opalite",
+          "total": 962319228,
+          "daily": 581078
+        },
+        {
+          "era": "Showgirl",
+          "num": "4",
+          "title": "Father Figure",
+          "total": 368676900,
+          "daily": 137014
+        },
+        {
+          "era": "Showgirl",
+          "num": "5",
+          "title": "Eldest Daughter",
+          "total": 247342542,
+          "daily": 83400
+        },
+        {
+          "era": "Showgirl",
+          "num": "6",
+          "title": "Ruin The Friendship",
+          "total": 287561631,
+          "daily": 165601
+        },
+        {
+          "era": "Showgirl",
+          "num": "7",
+          "title": "Actually Romantic",
+          "total": 282865278,
+          "daily": 105049
+        },
+        {
+          "era": "Showgirl",
+          "num": "8",
+          "title": "Wi$h Li$t",
+          "total": 336216237,
+          "daily": 160368
+        },
+        {
+          "era": "Showgirl",
+          "num": "9",
+          "title": "Wood",
+          "total": 282544896,
+          "daily": 86491
+        },
+        {
+          "era": "Showgirl",
+          "num": "10",
+          "title": "CANCELLED!",
+          "total": 270917617,
+          "daily": 95713
+        },
+        {
+          "era": "Showgirl",
+          "num": "11",
+          "title": "Honey",
+          "total": 233504545,
+          "daily": 90666
+        },
+        {
+          "era": "Showgirl",
+          "num": "12",
+          "title": "The Life of a Showgirl (feat. Sabrina Carpenter)",
+          "total": 326778788,
+          "daily": 128208
+        },
+        {
+          "era": "Showgirl",
+          "num": "13",
+          "title": "Patient Zero",
+          "total": 194472343,
+          "daily": 855057
+        },
+        {
+          "era": "Showgirl",
+          "num": "14",
+          "title": "Cleveland!",
+          "total": 63247904,
+          "daily": 154491
+        },
+        {
+          "era": "Showgirl",
+          "num": "15",
+          "title": "Pink Clouding",
+          "total": 69805491,
+          "daily": 212911
+        },
+        {
+          "era": "Showgirl",
+          "num": "16",
+          "title": "Babylon",
+          "total": 74128730,
+          "daily": 223963
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Crazier",
+          "total": 155504269,
+          "daily": 29123
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Two Is Better Than One (feat. Taylor Swift)",
+          "total": 186347862,
+          "daily": 38068
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Both of Us (feat. Taylor Swift)",
+          "total": 91268752,
+          "daily": 8715
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Highway Don't Care",
+          "total": 302682872,
+          "daily": 34933
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Sweeter Than Fiction",
+          "total": 27857482,
+          "daily": 5781
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "I Don\u2019t Wanna Live Forever",
+          "total": 2258428967,
+          "daily": 474897
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "September - Recorded at The Tracking Room Nashville",
+          "total": 84217693,
+          "daily": 6175
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Babe",
+          "total": 128407866,
+          "daily": 11731
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Beautiful Ghosts",
+          "total": 21260000,
+          "daily": 2342
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Christmas Tree Farm",
+          "total": 322519978,
+          "daily": 1348486
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Macavity",
+          "total": 4594528,
+          "daily": 820
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Only The Young",
+          "total": 393288531,
+          "daily": 53558
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Gasoline (feat. Taylor Swift)",
+          "total": 93692524,
+          "daily": 12089
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Renegade (feat. Taylor Swift)",
+          "total": 214690902,
+          "daily": 57245
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Birch (feat. Taylor Swift)",
+          "total": 22404062,
+          "daily": 4341
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "The Joker And The Queen (feat. Taylor Swift)",
+          "total": 235746399,
+          "daily": 20657
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "Carolina",
+          "total": 99540605,
+          "daily": 15271
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "The Alcott (feat. Taylor Swift)",
+          "total": 111184724,
+          "daily": 23981
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "us. (feat. Taylor Swift)",
+          "total": 320672136,
+          "daily": 84999
+        },
+        {
+          "era": "Other",
+          "num": "\u2014",
+          "title": "I Knew It, I Knew You",
+          "total": 258451986,
+          "daily": 410256
+        },
+        {
+          "era": "Other",
+          "num": "1",
+          "title": "Last Christmas",
+          "total": 46361904,
+          "daily": 103338
+        },
+        {
+          "era": "Other",
+          "num": "2",
+          "title": "Christmases When You Were Mine",
+          "total": 12512629,
+          "daily": 26360
+        },
+        {
+          "era": "Other",
+          "num": "3",
+          "title": "Santa Baby",
+          "total": 18438139,
+          "daily": 52232
+        },
+        {
+          "era": "Other",
+          "num": "4",
+          "title": "Silent Night",
+          "total": 8865191,
+          "daily": 19195
+        },
+        {
+          "era": "Other",
+          "num": "5",
+          "title": "Christmas Must Be Something More",
+          "total": 10634358,
+          "daily": 24898
+        },
+        {
+          "era": "Other",
+          "num": "6",
+          "title": "White Christmas",
+          "total": 9341290,
+          "daily": 21897
         }
       ]
     }
