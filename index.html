@@ -136,7 +136,10 @@
 
     function toggleGainersOnly() {
       gainersOnly = !gainersOnly;
-      if (gainersOnly) milestoneOnly = false;
+      if (gainersOnly) {
+        milestoneOnly = false;
+        if (sortMode === "total") sortMode = "daily";
+      }
       renderView();
     }
 
@@ -312,8 +315,9 @@
           ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "Weekly %" : "Daily %"})`
           : (labels[sortMode] || "");
 
-      const activeClass = "px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition";
-      const inactiveClass = "px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition";
+      const spanClass = gainersOnly ? "flex-1 text-center " : "";
+      const activeClass = `${spanClass}px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition`;
+      const inactiveClass = `${spanClass}px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition`;
 
       const sortBox = document.getElementById("sort-buttons");
       sortBox.classList.remove("hidden");
