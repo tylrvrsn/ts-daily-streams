@@ -31,6 +31,7 @@
     html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14) !important; }
     html.dark .text-rose-600 { color: #fb7185 !important; }
     html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.14) !important; }
+    html.dark #date-popover { background-color: #1c1917 !important; border-color: #44403c !important; }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-900 min-h-screen p-6">
@@ -45,9 +46,24 @@
 
         <div class="flex items-end gap-2">
           <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode" class="px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 text-xs font-semibold transition">🌙</button>
-          <div>
-            <label for="date-select" class="block text-[11px] font-medium text-stone-500 mb-1">Select Date</label>
-            <select id="date-select" class="bg-white border border-stone-300 text-stone-800 text-sm rounded-lg px-3 py-2 font-medium focus:outline-none focus:border-stone-500"></select>
+          <div class="relative">
+            <label class="block text-[11px] font-medium text-stone-500 mb-1">Select Date</label>
+            <select id="date-select" class="hidden"></select>
+            <button id="date-btn" type="button" onclick="toggleCalendar(event)" class="bg-white border border-stone-300 text-stone-800 text-sm rounded-lg px-3 py-2 font-medium hover:bg-stone-50 focus:outline-none flex items-center gap-2 whitespace-nowrap">
+              <span id="date-btn-label">Loading…</span>
+              <span class="text-xs">📅</span>
+            </button>
+            <div id="date-popover" class="hidden absolute right-0 mt-2 w-64 bg-white border border-stone-200 rounded-2xl shadow-xl p-3 z-50">
+              <div class="flex items-center justify-between mb-2">
+                <button type="button" onclick="shiftCalMonth(-1, event)" class="px-2 py-1 rounded-lg hover:bg-stone-100 text-xs font-bold text-stone-600">‹</button>
+                <span id="cal-month-label" class="text-xs font-bold text-stone-800"></span>
+                <button type="button" onclick="shiftCalMonth(1, event)" class="px-2 py-1 rounded-lg hover:bg-stone-100 text-xs font-bold text-stone-600">›</button>
+              </div>
+              <div class="grid grid-cols-7 text-center text-[10px] font-bold text-stone-400 mb-1">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div id="cal-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -721,14 +737,88 @@
      renderView();
    });
     
+    let calYear = null, calMonth = null;
+    const MOS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const fmtDate = (iso) => {
+      const [y, m, d] = iso.split("-");
+      return `${Number(d)} ${MOS[Number(m) - 1]} ${y}`;
+    };
+
+    function renderCalendar() {
+      if (!store || calYear === null) return;
+      const selected = document.getElementById("date-select").value;
+      const available = new Set(store.dates || []);
+      document.getElementById("cal-month-label").textContent = `${MOS[calMonth]} ${calYear}`;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const cells = [];
+
+      for (let i = 0; i < firstDay; i++) cells.push(`<div></div>`);
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const hasData = available.has(iso);
+        const isSel = iso === selected;
+        if (isSel) {
+          cells.push(`<button type="button" onclick="pickDate('${iso}')" class="py-1.5 rounded-lg bg-stone-900 text-white font-bold">${day}</button>`);
+        } else if (hasData) {
+          cells.push(`<button type="button" onclick="pickDate('${iso}')" class="py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80 font-semibold hover:opacity-80">${day}</button>`);
+        } else {
+          cells.push(`<span class="py-1.5 text-stone-300 dark:text-stone-600 cursor-default">${day}</span>`);
+        }
+      }
+      document.getElementById("cal-grid").innerHTML = cells.join("");
+    }
+
+    function toggleCalendar(e) {
+      e.stopPropagation();
+      const pop = document.getElementById("date-popover");
+      const opening = pop.classList.contains("hidden");
+      if (opening) {
+        const cur = document.getElementById("date-select").value;
+        if (cur) {
+          const [y, m] = cur.split("-").map(Number);
+          calYear = y;
+          calMonth = m - 1;
+        }
+        renderCalendar();
+      }
+      pop.classList.toggle("hidden");
+    }
+
+    function shiftCalMonth(delta, e) {
+      e.stopPropagation();
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+      if (calMonth > 11) { calMonth = 0; calYear += 1; }
+      renderCalendar();
+    }
+
+    function pickDate(iso) {
+      const select = document.getElementById("date-select");
+      select.value = iso;
+      document.getElementById("date-btn-label").textContent = fmtDate(iso);
+      document.getElementById("date-popover").classList.add("hidden");
+      renderView();
+    }
+
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("date-popover");
+      if (pop && !pop.contains(e.target) && e.target.id !== "date-btn") {
+        pop.classList.add("hidden");
+      }
+    });
+
     fetch("./data.json?t=" + Date.now())
       .then((r) => r.json())
       .then((data) => {
         store = data;
         const select = document.getElementById("date-select");
-        select.innerHTML = (data.dates || []).map((d) => `<option value="${d}">${d}</option>`).join("");
-        select.addEventListener("change", renderView);
-        if (data.dates && data.dates.length) renderView();
+        select.innerHTML = (data.dates || []).map((d) => `<option value="${d}">${fmtDate(d)}</option>`).join("");
+        if (data.dates && data.dates.length) {
+          document.getElementById("date-btn-label").textContent = fmtDate(data.dates[0]);
+          renderView();
+        }
       })
       .catch(() => {
         document.getElementById("updated").textContent = "Run the GitHub Action once to log today's baseline.";
