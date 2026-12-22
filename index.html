@@ -624,10 +624,17 @@
         gainersOnly = false;
       }
       
-     const q = searchQuery.trim().toLowerCase();
-     const filteredTracks = activeEra === "All"
-       ? activeTracks.filter((t) => !q || cleanTitle(t.title).toLowerCase().includes(q) || (t.era || "").toLowerCase().includes(q) || getEditionBadge(t).toLowerCase().includes(q))
-       : activeTracks.filter((t) => (t.era || "evermore") === activeEra);
+      const norm = (s) => (s || "")
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[’‘]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[—–]/g, "-")
+        .replace(/…/g, "...");
+      const q = norm(searchQuery.trim());
+      const filteredTracks = activeEra === "All"
+        ? activeTracks.filter((t) => !q || norm(cleanTitle(t.title)).includes(q) || norm(t.era).includes(q) || norm(getEditionBadge(t)).includes(q))
+        : activeTracks.filter((t) => (t.era || "evermore") === activeEra);
 
       document.getElementById("heading").textContent =
         activeEra === "All" ? "All Tracks" : activeEra;
