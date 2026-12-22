@@ -210,9 +210,9 @@
       const idx = (store.dates || []).indexOf(dateKey);
       if (idx === -1) return [];
       return store.dates
-        .slice(idx)
+        .slice(0, idx + 1)
         .filter((d) => (store.history[d]?.tracks || []).some((t) => (t.daily || 0) > 0))
-        .slice(0, 7);
+        .slice(-7);
     }
 
     function renderSortBar() {
