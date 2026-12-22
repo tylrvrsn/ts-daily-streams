@@ -235,10 +235,12 @@
 
     function setEra(era) {
       activeEra = era;
-      if (era === "All" && sortMode === "tracklist") {
-        sortMode = "total";
-      } else if (era !== "All" && sortMode === "total") {
+      if (era !== "All") {
+        milestoneOnly = false;
+        gainersOnly = false;
         sortMode = "tracklist";
+      } else if (sortMode === "tracklist") {
+        sortMode = "total";
       }
       renderView();
     }
@@ -315,6 +317,9 @@
 
       const sortBox = document.getElementById("sort-buttons");
       sortBox.classList.remove("hidden");
+      sortBox.className = isAll
+        ? "inline-flex justify-center min-w-[218px] rounded-lg bg-stone-200/80 p-1 text-xs font-semibold whitespace-nowrap"
+        : "inline-flex rounded-lg bg-stone-200/80 p-1 text-xs font-semibold whitespace-nowrap";
       sortBox.innerHTML = milestoneOnly
         ? `<span class="w-full text-center px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm cursor-default">7-Day Pace</span>`
         : modes.map((m) =>
