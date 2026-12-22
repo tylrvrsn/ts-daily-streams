@@ -113,27 +113,13 @@
           [t.tv_total, (t.tv_daily || 0) / paceDiv]
         ] : [])
       ];
-      let bestDays = Infinity;
+      let minDays = Infinity;
       for (const [tot, pace] of checks) {
         const m = getNextMilestoneInfo(tot);
-        if (!m || pace <= 0) continue;
-        bestDays = Math.min(bestDays, Math.ceil(m.diff / pace));
+        if (!m) continue;
+        const d = pace > 0 ? Math.ceil(m.diff / pace) : 9998;
+        if (d < minDays) minDays = d;
       }
-      return bestDays;
-    }
-
-      let minDays = Infinity;
-      checks.forEach(([tot, pace]) => {
-        if (!tot || tot < 95_000_000) return;
-        const step = tot >= 1_000_000_000 ? 500_000_000 : 100_000_000;
-        const next = Math.ceil((tot + 1) / step) * step;
-        const diff = next - tot;
-        const windowSize = next >= 1_000_000_000 ? 10_000_000 : 3_000_000;
-        if (diff <= windowSize) {
-          const d = pace > 0 ? Math.ceil(diff / pace) : 9998;
-          if (d < minDays) minDays = d;
-        }
-      });
       return minDays;
     }
 
