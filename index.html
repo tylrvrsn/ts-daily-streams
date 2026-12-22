@@ -188,7 +188,7 @@
       const sign = pct > 0 ? "+" : "";
       const text = `${sign}${pct.toFixed(1)}%`;
       const color = pct > 0 ? "text-emerald-600" : pct < 0 ? "text-rose-500" : "text-stone-400";
-      const size = tiny ? "text-[10px] ml-1" : "text-[11px] ml-1.5";
+      const size = tiny ? "text-[10px] ml-1.5" : "text-[11px] ml-2.5";
       return `<span class="${size} font-semibold ${color}">${text}</span>`;
     }
 
