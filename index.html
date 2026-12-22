@@ -693,18 +693,25 @@
             includeUnnumberedInTotal: false
           });
       } else {
+        const prevMapForGain = {};
+        prevFiltered.forEach((pt) => { prevMapForGain[trackKey(pt)] = pt; });
+
         const milePaceDiv = sortMode === "7day" ? Math.max(1, getSevenDayDates(dateKey).length) : 1;
         const displayList = (activeEra === "All" && milestoneOnly)
           ? filteredTracks
               .filter((t) => getClosestMilestoneDays(t, milePaceDiv) < Infinity)
               .sort((a, b) => getClosestMilestoneDays(a, milePaceDiv) - getClosestMilestoneDays(b, milePaceDiv))
-          : filteredTracks;
+          : (activeEra === "All" && gainersOnly)
+            ? filteredTracks
+                .filter((t) => getPctGain(t, prevMapForGain) > 0)
+                .sort((a, b) => getPctGain(b, prevMapForGain) - getPctGain(a, prevMapForGain))
+            : filteredTracks;
 
         container.innerHTML = buildTableHTML(TABLE_TITLES[activeEra] || "", displayList, prevFiltered, dailySum, {
-          allowSort: !milestoneOnly,
+          allowSort: !milestoneOnly && !gainersOnly,
           showTotal: activeEra !== "All",
           includeUnnumberedInTotal: false,
-          isSearching: Boolean(q) || milestoneOnly
+          isSearching: Boolean(q) || milestoneOnly || gainersOnly
         });
       }
     }
