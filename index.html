@@ -363,7 +363,8 @@
         const hasTv = t.tv_total !== undefined;
         const hasOg = t.og_total !== undefined && t.og_total !== null;
         
-        const paceDiv = effectiveSort === "7day" ? 7 : 1;
+        const winLen = Math.max(1, getSevenDayDates(document.getElementById("date-select").value).length);
+        const paceDiv = effectiveSort === "7day" ? winLen : 1;
         const mainMile = getMilestoneBadge(t.total, (t.daily || 0) / paceDiv, false);
         const ogMile = getMilestoneBadge(t.og_total, (t.og_daily || 0) / paceDiv, true);
         const tvMile = hasOg ? getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true) : "";
@@ -555,9 +556,12 @@
       const hiEl = document.getElementById("highlights-bar");
       const hasDailyData = allTracks.some((t) => (t.daily || 0) > 0);
       
-      if (activeEra === "All" && hasDailyData && !searchQuery.trim()) {
-        // 1. Most Streamed Today
-        const topDaily = [...allTracks].sort((a, b) => (b.daily || 0) - (a.daily || 0))[0];
+        if (activeEra === "All" && hasDailyData && !searchQuery.trim()) {
+        const winLen = Math.max(1, getSevenDayDates(dateKey).length);
+        const paceDiv = sortMode === "7day" ? winLen : 1;
+
+        // 1. Most Streamed (Daily or 7-Day window)
+        const topDaily = [...activeTracks].sort((a, b) => (b.daily || 0) - (a.daily || 0))[0];
 
         // 2. Biggest Daily Rank Climber
         const prevDailyRanked = [...prevAll].sort((a, b) => (b.daily || 0) - (a.daily || 0));
@@ -575,18 +579,15 @@
           }
         });
 
-        // 3. Closest to Next Milestone (Combined Total)
+        // 3. Closest to Next Milestone (Combined Total, including 50M)
         let closestMile = null;
-        allTracks.forEach((t) => {
-          if (!t.total || t.total < 95_000_000) return;
-          const step = t.total >= 1_000_000_000 ? 500_000_000 : 100_000_000;
-          const next = Math.ceil((t.total + 1) / step) * step;
-          const left = next - t.total;
-          const pace = (t.daily || 0) / (sortMode === "7day" ? Math.max(1, getSevenDayDates(dateKey).length) : 1);
-          const days = pace > 0 ? Math.ceil(left / pace) : 9999;
+        activeTracks.forEach((t) => {
+          const m = getNextMilestoneInfo(t.total);
+          if (!m) return;
+          const pace = (t.daily || 0) / paceDiv;
+          const days = pace > 0 ? Math.ceil(m.diff / pace) : 9999;
           if (!closestMile || days < closestMile.days) {
-            const label = next >= 1_000_000_000 ? `${(next / 1_000_000_000).toString().replace(/\.0$/, "")}B` : `${Math.round(next / 1_000_000)}M`;
-            closestMile = { track: t, left: `${(left / 1_000_000).toFixed(1)}M`, label, days };
+            closestMile = { track: t, left: `${(m.diff / 1_000_000).toFixed(1)}M`, label: m.label, days };
           }
         });
 
@@ -601,11 +602,12 @@
           topDaily ? card(sortMode === "7day" ? "🔥 Top 7-Day" : "🔥 Top Daily", "text-amber-800", cleanTitle(topDaily.title), fmtSigned(topDaily.daily)) : "",
           bestClimb && sortMode !== "7day"
             ? card("🚀 Biggest Climb", "text-emerald-700", cleanTitle(bestClimb.track.title), `▲${bestClimb.diff} (#${bestClimb.oldPos} → #${bestClimb.nowPos})`)
-            : card("👑 #1 All-Time", "text-amber-800", cleanTitle([...allTracks].sort((a, b) => (b.total || 0) - (a.total || 0))[0].title), fmt([...allTracks].sort((a, b) => (b.total || 0) - (a.total || 0))[0].total)),
+            : card("👑 #1 All-Time", "text-amber-800", cleanTitle([...activeTracks].sort((a, b) => (b.total || 0) - (a.total || 0))[0].title), fmt([...activeTracks].sort((a, b) => (b.total || 0) - (a.total || 0))[0].total)),
           closestMile ? card("🎯 Next Milestone", "text-sky-700", cleanTitle(closestMile.track.title), `${closestMile.left} → ${closestMile.label}${closestMile.days < 9999 ? ` (~${closestMile.days}d)` : ""}`) : ""
         ].join("");
         hiEl.classList.remove("hidden");
-      } else {
+      }
+      else {
         hiEl.classList.add("hidden");
       }
 
