@@ -239,9 +239,11 @@
     function setEra(era) {
       activeEra = era;
       if (era !== "All") {
-        milestoneOnly = false;
-        gainersOnly = false;
-        sortMode = "tracklist";
+        if (milestoneOnly || gainersOnly) {
+          milestoneOnly = false;
+          gainersOnly = false;
+          sortMode = "tracklist";
+        }
       } else if (sortMode === "tracklist") {
         sortMode = "total";
       }
