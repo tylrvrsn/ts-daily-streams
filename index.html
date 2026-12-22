@@ -232,7 +232,7 @@
       const sign = pct > 0 ? "+" : "";
       const text = `${sign}${pct.toFixed(1)}%`;
       const color = pct > 0 ? "text-emerald-600" : pct < 0 ? "text-rose-500" : "text-stone-400";
-      const size = tiny ? "text-[10px] ml-1.5" : "text-[11px] ml-2.5";
+      const size = tiny ? "text-[10px]" : "text-[11px]";
       return `<span class="${size} font-semibold ${color}">${text}</span>`;
     }
 
@@ -415,11 +415,11 @@
         if (canShowMove) {
           const diff = prevRankMap[trackKey(t)] - albumRankCounter;
           if (diff > 0) {
-            moveBadge = `<span class="ml-1.5 text-[11px] font-semibold text-emerald-600">▲${diff}</span>`;
+            moveBadge = `<span class="text-[11px] font-semibold text-emerald-600">▲${diff}</span>`;
           } else if (diff < 0) {
-            moveBadge = `<span class="ml-1.5 text-[11px] font-semibold text-rose-500">▼${Math.abs(diff)}</span>`;
+            moveBadge = `<span class="text-[11px] font-semibold text-rose-500">▼${Math.abs(diff)}</span>`;
           } else {
-            moveBadge = `<span class="ml-1.5 text-[11px] text-stone-300">—</span>`;
+            moveBadge = `<span class="text-[11px] text-stone-300">—</span>`;
           }
         }
 
@@ -446,8 +446,15 @@
 
         const dailySub = hasOg
           ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-500 leading-tight whitespace-nowrap">
-               <div>OG ${fmtSigned(t.og_daily)}${ogPct}</div>
-               <div>TV ${fmtSigned(t.tv_daily)}${tvPct}</div>
+               <div>OG ${fmtSigned(t.og_daily)}</div>
+               <div>TV ${fmtSigned(t.tv_daily)}</div>
+             </div>`
+          : "";
+
+        const pctSub = hasOg
+          ? `<div class="mt-1 space-y-0.5 text-[10px] font-normal leading-tight whitespace-nowrap">
+               <div>${ogPct || "&nbsp;"}</div>
+               <div>${tvPct || "&nbsp;"}</div>
              </div>`
           : "";
 
@@ -460,12 +467,16 @@
         
         return `
           <tr class="align-top">
-            <td class="py-3 px-4 whitespace-nowrap">
-              <span class="text-stone-400 font-medium">${displayNum}</span>${moveBadge}
+            <td class="py-3 pl-4 pr-1 text-right whitespace-nowrap w-9">
+              <span class="text-stone-400 font-medium">${displayNum}</span>
             </td>
-            <td class="py-3 px-4 font-medium">${cleanTitle(t.title)}${editionBadge}${eraTag}${mainMile ? `<div>${mainMile}</div>` : ""}</td>
-            <td class="py-3 px-4 text-right font-semibold text-amber-800 whitespace-nowrap">
-              ${fmtSigned(t.daily)}${mainPct}${dailySub}
+            <td class="py-3 pl-1.5 pr-3 text-left whitespace-nowrap w-9">${moveBadge}</td>
+            <td class="py-3 px-3 font-medium">${cleanTitle(t.title)}${editionBadge}${eraTag}${mainMile ? `<div>${mainMile}</div>` : ""}</td>
+            <td class="py-3 pl-3 pr-1.5 text-right font-semibold text-amber-800 whitespace-nowrap">
+              ${fmtSigned(t.daily)}${dailySub}
+            </td>
+            <td class="py-3 pl-1 pr-4 text-right whitespace-nowrap">
+              ${mainPct}${pctSub}
             </td>
             <td class="py-3 px-4 text-right font-semibold text-base text-stone-900 whitespace-nowrap">
               ${fmt(t.total)}${totalSub}
@@ -494,10 +505,14 @@
         footerHTML = `
           <tfoot class="bg-stone-50 border-t-2 border-stone-200 text-sm font-bold">
             <tr>
-              <td class="py-3.5 px-4 text-stone-400">—</td>
-              <td class="py-3.5 px-4 uppercase tracking-wider text-xs text-stone-700">Total</td>
-              <td class="py-3.5 px-4 text-right text-amber-900 whitespace-nowrap">
-                ${fmtSigned(sumDailyNow)}${totalPctBadge}
+              <td class="py-3.5 pl-4 pr-1 text-right text-stone-400">—</td>
+              <td class="py-3.5 pl-1.5 pr-3"></td>
+              <td class="py-3.5 px-3 uppercase tracking-wider text-xs text-stone-700">Total</td>
+              <td class="py-3.5 pl-3 pr-1.5 text-right text-amber-900 whitespace-nowrap">
+                ${fmtSigned(sumDailyNow)}
+              </td>
+              <td class="py-3.5 pl-1 pr-4 text-right whitespace-nowrap">
+                ${totalPctBadge}
               </td>
               <td class="py-3.5 px-4 text-right text-stone-900 whitespace-nowrap">
                 ${fmt(sumTotalNow)}
@@ -526,9 +541,9 @@
             <table class="w-full text-left border-collapse">
              <thead>
               <tr class="border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-stone-400">
-                <th class="py-3 px-4 text-left w-16">#</th>
-                <th class="py-3 px-4 text-left">Track</th>
-                <th class="py-3 px-4 text-right ${dailyThClass}">${sortMode === "7day" ? "7-Day" : "Daily"}</th>
+                <th colspan="2" class="py-3 pl-4 pr-3 text-left w-18">#</th>
+                <th class="py-3 px-3 text-left">Track</th>
+                <th colspan="2" class="py-3 pl-3 pr-4 text-right ${dailyThClass}">${sortMode === "7day" ? "7-Day" : "Daily"}</th>
                 <th class="py-3 px-4 text-right ${totalThClass}">Total</th>
               </tr>
             </thead>
