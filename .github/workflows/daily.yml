@@ -2,11 +2,15 @@ name: Daily TS Streams
 
 on:
   schedule:
-    - cron: "30 14 * * *" # 21:30 WIB (Check 1)
-    - cron: "30 17 * * *" # 00:30 WIB (Check 2)
-    - cron: "30 20 * * *" # 03:30 WIB (Check 3)
-    - cron: "30 0 * * *"  # 07:30 WIB (Check 4 - catches super late updates)
+  - cron: "42 14 * * *" # 21:42 WIB (Check 1)
+  - cron: "13 17 * * *" # 00:13 WIB (Check 2)
+  - cron: "22 20 * * *" # 03:22 WIB (Check 3)
+  - cron: "55 0 * * *"  # 07:55 WIB (Check 4 - catches super late updates)
   workflow_dispatch:
+
+concurrency:
+  group: daily-ts-streams
+  cancel-in-progress: false
 
 permissions:
   contents: write
