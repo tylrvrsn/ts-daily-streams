@@ -399,16 +399,16 @@
         const ogMile = getMilestoneBadge(t.og_total, (t.og_daily || 0) / paceDiv, true);
         const tvMile = hasOg ? getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true) : "";
 
-        const dailySub = hasTv
+        const dailySub = hasOg
           ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-400 leading-tight whitespace-nowrap">
-               ${hasOg ? `<div>OG ${fmtSigned(t.og_daily)}${ogPct}</div>` : ""}
+               <div>OG ${fmtSigned(t.og_daily)}${ogPct}</div>
                <div>TV ${fmtSigned(t.tv_daily)}${tvPct}</div>
              </div>`
           : "";
 
-        const totalSub = hasTv
+        const totalSub = hasOg
           ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-400 leading-tight whitespace-nowrap">
-               ${hasOg ? `<div>OG ${fmt(t.og_total)}${ogMile}</div>` : ""}
+               <div>OG ${fmt(t.og_total)}${ogMile}</div>
                <div>TV ${fmt(t.tv_total)}${tvMile}</div>
              </div>`
           : "";
@@ -599,7 +599,7 @@
       
      const q = searchQuery.trim().toLowerCase();
      const filteredTracks = activeEra === "All"
-       ? activeTracks.filter((t) => !q || (t.title || "").toLowerCase().includes(q) || (t.era || "").toLowerCase().includes(q))
+       ? activeTracks.filter((t) => !q || cleanTitle(t.title).toLowerCase().includes(q) || (t.era || "").toLowerCase().includes(q) || getEditionBadge(t).toLowerCase().includes(q))
        : activeTracks.filter((t) => (t.era || "evermore") === activeEra);
 
       document.getElementById("heading").textContent =
