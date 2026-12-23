@@ -85,7 +85,7 @@
 
     <!-- Sort Toggle Bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 mt-4 mb-3 px-1">
-      <span id="view-label" class="text-xs font-medium text-stone-500 whitespace-nowrap">Daily Streams Ranking</span>
+      <span id="view-label" class="text-xs font-medium text-stone-700 whitespace-nowrap">Daily Streams Ranking</span>
       <div class="flex flex-nowrap items-center gap-1.5">
         <div id="search-wrap" class="relative w-24 sm:w-28">
           <input id="track-search" type="text" placeholder="Search…" class="w-full pl-2.5 pr-6 py-1 rounded-lg border border-stone-300 bg-white text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-stone-500" />
@@ -616,7 +616,7 @@
 
       const labelHeader = sectionTitle
         ? `<div class="flex items-center justify-between mb-2 px-1">
-             <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">${sectionTitle}</span>
+             <span class="text-xs font-semibold uppercase tracking-wider text-stone-600">${sectionTitle}</span>
              ${headerNote ? `<span class="text-[11px] text-stone-400">${headerNote}</span>` : ""}
            </div>`
         : "";
@@ -632,7 +632,7 @@
           <div class="bg-white rounded-2xl overflow-x-auto shadow-sm border border-stone-200">
             <table class="w-full text-left border-collapse">
              <thead>
-              <tr class="border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-stone-400">
+              <tr class="border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-stone-500">
                 <th colspan="2" class="py-3 pl-4 pr-3 text-left w-18">#</th>
                 <th class="py-3 px-3 text-left">Track</th>
                 <th colspan="2" class="py-3 pl-3 pr-4 text-right ${dailyThClass}">${sortMode === "7day" ? "7-Day" : "Daily"}</th>
