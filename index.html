@@ -284,15 +284,15 @@
             ]
           : isAll
             ? [
-                { id: "daily", label: "Daily Rank" },
+                { id: "daily", label: "Daily" },
                 { id: "7day", label: "7-Day" },
-                { id: "total", label: "Total Rank" }
+                { id: "total", label: "Total" }
               ]
             : [
                 { id: "tracklist", label: "Tracklist" },
-                { id: "daily", label: "Daily Rank" },
+                { id: "daily", label: "Daily" },
                 { id: "7day", label: "7-Day" },
-                { id: "total", label: "Total Rank" }
+                { id: "total", label: "Total" }
               ];
 
       const dateKey = document.getElementById("date-select").value;
@@ -311,7 +311,7 @@
         tracklist: "Showing: Album Tracklist",
         daily: "Showing: Daily Streams Ranking",
         total: "Showing: All-Time Streams Ranking",
-        "7day": `Showing: 7-Day Streams (${rangeText})`
+        "7day": `Showing: 7-Day Streams Ranking (${rangeText})`
       };
 
       document.getElementById("view-label").textContent = milestoneOnly
