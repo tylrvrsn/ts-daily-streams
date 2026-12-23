@@ -452,7 +452,8 @@
         includeUnnumberedInTotal = false,
         headerNote = "",
         isSearching = false,
-        dayPrevList = null
+        dayPrevList = null,
+        trueRankMap = null
       } = options;
 
       const effectiveSort = allowSort ? sortMode : "tracklist";
@@ -487,16 +488,20 @@
         const isStandalone = activeEra !== "All" && t.num === "—";
         if (!isStandalone) albumRankCounter += 1;
 
-      const displayNum = (isStandalone || isSearching)
+      const realRank = (isSearching && trueRankMap) ? trueRankMap[trackKey(t)] : null;
+      const displayNum = isStandalone
         ? "—"
-        : ((activeEra === "All" || isRanked) ? albumRankCounter : (t.num || i + 1));
+        : (realRank !== null && realRank !== undefined)
+          ? realRank
+          : ((activeEra === "All" || isRanked) ? albumRankCounter : (t.num || i + 1));
 
+      const currentRankForMove = (realRank !== null && realRank !== undefined) ? realRank : albumRankCounter;
       let moveBadge = "";
-      const canShowMove = !isSearching && isRanked && !isStandalone && prevRankMap[trackKey(t)] !== undefined &&
+      const canShowMove = (isRanked || (isSearching && realRank !== null)) && !isStandalone && prevRankMap[trackKey(t)] !== undefined &&
         (effectiveSort === "total" || dailySum > 0);
 
         if (canShowMove) {
-          const diff = prevRankMap[trackKey(t)] - albumRankCounter;
+          const diff = prevRankMap[trackKey(t)] - currentRankForMove;
           if (diff > 0) {
             moveBadge = `<span class="text-[11px] font-semibold text-emerald-600">▲${diff}</span>`;
           } else if (diff < 0) {
@@ -898,12 +903,21 @@
                 .sort((a, b) => getPctGain(b, prevMapForGain) - getPctGain(a, prevMapForGain))
             : filteredTracks;
 
+        const fullSorter = sortMode === "total" ? sortByTotalRank : sortByDailyRank;
+        const trueRankMap = {};
+        if (activeEra === "All") {
+          fullSorter(activeTracks).forEach((t, idx) => {
+            trueRankMap[trackKey(t)] = idx + 1;
+          });
+        }
+
         container.innerHTML = buildTableHTML(TABLE_TITLES[activeEra] || "", displayList, prevFiltered, dailySum, {
           allowSort: !milestoneOnly && !gainersOnly,
           showTotal: activeEra !== "All",
           includeUnnumberedInTotal: false,
           isSearching: Boolean(q) || milestoneOnly || gainersOnly,
-          dayPrevList: prevAll
+          dayPrevList: prevAll,
+          trueRankMap
         });
       }
     }
