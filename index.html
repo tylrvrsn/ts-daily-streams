@@ -355,6 +355,19 @@
       return { next, diff, label };
     }
 
+    function getCrossedMilestoneLabel(todayTot, prevTot) {
+      if (!todayTot || !prevTot || todayTot <= prevTot) return "";
+      const next = prevTot < 50_000_000
+        ? 50_000_000
+        : prevTot < 1_000_000_000
+          ? Math.ceil((prevTot + 1) / 100_000_000) * 100_000_000
+          : Math.ceil((prevTot + 1) / 500_000_000) * 500_000_000;
+      if (todayTot < next) return "";
+      return next >= 1_000_000_000
+        ? `${(next / 1_000_000_000).toString().replace(/\.0$/, "")}B`
+        : `${Math.round(next / 1_000_000)}M`;
+    }
+
     function getMilestoneBadge(total, dailyPace, tiny = false) {
       const m = getNextMilestoneInfo(total);
       if (!m) return "";
@@ -373,7 +386,8 @@
         showTotal = true,
         includeUnnumberedInTotal = false,
         headerNote = "",
-        isSearching = false
+        isSearching = false,
+        dayPrevList = null
       } = options;
 
       const effectiveSort = allowSort ? sortMode : "tracklist";
@@ -382,9 +396,13 @@
 
       const prevRankMap = {};
       const prevTrackMap = {};
+      const dayPrevMap = {};
 
       prevList.forEach((t) => {
         prevTrackMap[trackKey(t)] = t;
+      });
+      (dayPrevList || prevList).forEach((t) => {
+        dayPrevMap[trackKey(t)] = t;
       });
 
       if (isRanked && prevList.length) {
@@ -440,9 +458,20 @@
         
         const winLen = Math.max(1, getSevenDayDates(document.getElementById("date-select").value).length);
         const paceDiv = sortMode === "7day" ? winLen : 1;
-        const mainMile = getMilestoneBadge(t.total, (t.daily || 0) / paceDiv, false);
-        const ogMile = getMilestoneBadge(t.og_total, (t.og_daily || 0) / paceDiv, true);
-        const tvMile = hasOg ? getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true) : "";
+        const dayPrevT = dayPrevMap[trackKey(t)] || {};
+        const hitMain = getCrossedMilestoneLabel(t.total, dayPrevT.total);
+        const hitOg = hasOg ? getCrossedMilestoneLabel(t.og_total, dayPrevT.og_total) : "";
+        const hitTv = hasOg ? getCrossedMilestoneLabel(t.tv_total, dayPrevT.tv_total) : "";
+
+        const hitBadge = (lbl, tiny) => lbl
+          ? (tiny
+              ? `<span class="ml-1 text-[9px] px-1 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-bold">🎉 Hit ${lbl}!</span>`
+              : `<span class="mt-1 inline-block text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-bold">🎉 Hit ${lbl}!</span>`)
+          : "";
+
+        const mainMile = hitBadge(hitMain, false) || getMilestoneBadge(t.total, (t.daily || 0) / paceDiv, false);
+        const ogMile = hitBadge(hitOg, true) || getMilestoneBadge(t.og_total, (t.og_daily || 0) / paceDiv, true);
+        const tvMile = hasOg ? (hitBadge(hitTv, true) || getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true)) : "";
 
         const dailySub = hasOg
           ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-500 leading-tight whitespace-nowrap">
@@ -756,22 +785,35 @@
           buildTableHTML("Standalone Singles & Features", singlesNow, singlesPrev, dailySum, {
             allowSort: false,
             showTotal: false,
-            headerNote: "Release Order"
+            headerNote: "Release Order",
+            dayPrevList: prevAll
           }) +
           buildTableHTML("The Taylor Swift Holiday Collection", holidayNow, holidayPrev, dailySum, {
             allowSort: true,
             showTotal: true,
-            includeUnnumberedInTotal: false
+            includeUnnumberedInTotal: false,
+            dayPrevList: prevAll
           });
       } else {
         const prevMapForGain = {};
         prevFiltered.forEach((pt) => { prevMapForGain[trackKey(pt)] = pt; });
+        const dayPrevAllMap = {};
+        prevAll.forEach((pt) => { dayPrevAllMap[trackKey(pt)] = pt; });
 
         const milePaceDiv = sortMode === "7day" ? Math.max(1, getSevenDayDates(dateKey).length) : 1;
+        const mileRankDays = (t) => {
+          const pt = dayPrevAllMap[trackKey(t)] || {};
+          const hasOg = t.og_total !== undefined && t.og_total !== null;
+          if (
+            getCrossedMilestoneLabel(t.total, pt.total) ||
+            (hasOg && (getCrossedMilestoneLabel(t.og_total, pt.og_total) || getCrossedMilestoneLabel(t.tv_total, pt.tv_total)))
+          ) return 0;
+          return getClosestMilestoneDays(t, milePaceDiv);
+        };
         const displayList = (activeEra === "All" && milestoneOnly)
           ? filteredTracks
-              .filter((t) => getClosestMilestoneDays(t, milePaceDiv) < Infinity)
-              .sort((a, b) => getClosestMilestoneDays(a, milePaceDiv) - getClosestMilestoneDays(b, milePaceDiv))
+              .filter((t) => mileRankDays(t) < Infinity)
+              .sort((a, b) => mileRankDays(a) - mileRankDays(b))
           : (activeEra === "All" && gainersOnly)
             ? filteredTracks
                 .filter((t) => getPctGain(t, prevMapForGain) > 0)
@@ -782,7 +824,8 @@
           allowSort: !milestoneOnly && !gainersOnly,
           showTotal: activeEra !== "All",
           includeUnnumberedInTotal: false,
-          isSearching: Boolean(q) || milestoneOnly || gainersOnly
+          isSearching: Boolean(q) || milestoneOnly || gainersOnly,
+          dayPrevList: prevAll
         });
       }
     }
