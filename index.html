@@ -278,7 +278,7 @@
       }
 
       if (!label) return "";
-    return `<span class="ml-1.5 inline-block whitespace-nowrap text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium">${label}</span>`;
+    return `<span class="ml-1.5 inline-flex items-center align-middle leading-none whitespace-nowrap text-[10px] px-1.5 py-[3px] rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium">${label}</span>`;
     }
 
     const trackKey = (t) => `${t.era || "evermore"}|${t.title}`;
@@ -508,7 +508,7 @@
 
         const eraLabel = (t.era === "Other" && t.num !== "—") ? "Holiday EP" : t.era;
         const eraTag = activeEra === "All" && eraLabel
-          ? `<span class="ml-1.5 inline-block whitespace-nowrap text-[10px] px-1.5 py-0.5 rounded ${getEraStyle(t.era).pill} font-medium">${eraLabel}</span>`
+          ? `<span class="ml-1.5 inline-flex items-center align-middle leading-none whitespace-nowrap text-[10px] px-1.5 py-[3px] rounded ${getEraStyle(t.era).pill} font-medium">${eraLabel}</span>`
           : "";
 
         const editionBadge = getEditionBadge(t);
