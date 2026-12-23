@@ -296,27 +296,28 @@
 
       const dateKey = document.getElementById("date-select").value;
       const winDates = getSevenDayDates(dateKey);
-      const shortDate = (iso) => {
-        const [y, m, d] = iso.split("-");
+      const formatRange = (dates) => {
+        if (!dates.length) return "No data";
         const mos = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        return `${Number(d)} ${mos[Number(m) - 1]}`;
+        const [, m1, d1] = dates[0].split("-").map(Number);
+        const [, m2, d2] = dates[dates.length - 1].split("-").map(Number);
+        const span = m1 === m2
+          ? `${d1}–${d2} ${mos[m2 - 1]}`
+          : `${d1} ${mos[m1 - 1]}–${d2} ${mos[m2 - 1]}`;
+        return `${span} • ${dates.length}d`;
       };
 
-      const rangeText = winDates.length
-        ? `${shortDate(winDates[0])}–${shortDate(winDates[winDates.length - 1])} • ${winDates.length}d`
-        : "No data";
-
       const labels = {
-        tracklist: "Showing: Album Tracklist",
-        daily: "Showing: Daily Streams Ranking",
-        total: "Showing: All-Time Streams Ranking",
-        "7day": `Showing: 7-Day Streams (${rangeText})`
+        tracklist: "Album Tracklist",
+        daily: "Daily Streams Ranking",
+        total: "All-Time Streams Ranking",
+        "7day": `7-Day Streams Ranking (${formatRange(winDates)})`
       };
 
       document.getElementById("view-label").textContent = milestoneOnly
-        ? `Showing: Upcoming Milestones (${sortMode === "7day" ? "7-Day Pace" : "Daily Pace"})`
+        ? `Upcoming Milestones (${sortMode === "7day" ? "7-Day Pace" : "Daily Pace"})`
         : gainersOnly
-          ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "7-Day %" : "Daily %"})`
+          ? `Biggest % Gainers (${sortMode === "7day" ? "7-Day %" : "Daily %"})`
           : (labels[sortMode] || "");
 
       const spanClass = isAll ? "flex-1 text-center " : "";
