@@ -9,6 +9,7 @@ BASE = "https://" + "open." + "spotify.com"
 SOURCES = {
     "debut": f"{BASE}/album/5eyZZoQEFQWRHkV2xgAeBw",
     "fearless_og": f"{BASE}/album/2gP2LMVcIFgVczSJqn340t",
+    "fearless_jp": f"{BASE}/album/3Mvk2LKxfhc2KVSnDYC40I",
     "fearless_tv": f"{BASE}/album/4hDok0OAJd57SGIT8xuWJH",
     "twaf_og": f"{BASE}/album/7cfhaRiLqBzuAzc6Q24nyW",
     "speak_now_dlx": f"{BASE}/album/6S6JQWzUrJVcJLK4fi74Fw",
@@ -338,7 +339,9 @@ CATALOG = [
     ("Showgirl", "15", "Pink Clouding", ("showgirl", 14), None),
     ("Showgirl", "16", "Babylon", ("showgirl", 15), None),
 
-        # Other (20 Standalone Singles & Features + 6 Holiday EP Tracks)
+        # Other (22 Standalone Singles & Features + 6 Holiday EP Tracks)
+    ("Other", "—", "I Heart ?", ("fearless_jp", 19), None),
+    ("Other", "—", "Beautiful Eyes", ("fearless_jp", 16), None),
     ("Other", "—", "Crazier", ("crazier", 0), None),
     ("Other", "—", "Two Is Better Than One (feat. Taylor Swift)", ("two_is_better", 0), None),
     ("Other", "—", "Both of Us (feat. Taylor Swift)", ("both_of_us", 0), None),
