@@ -311,7 +311,7 @@
         tracklist: "Showing: Album Tracklist",
         daily: "Showing: Daily Streams Ranking",
         total: "Showing: All-Time Streams Ranking",
-        "7day": `Showing: 7-Day Streams Ranking (${rangeText})`
+        "7day": `Showing: 7-Day Streams (${rangeText})`
       };
 
       document.getElementById("view-label").textContent = milestoneOnly
@@ -320,7 +320,7 @@
           ? `Showing: Biggest % Gainers (${sortMode === "7day" ? "7-Day %" : "Daily %"})`
           : (labels[sortMode] || "");
 
-      const spanClass = (gainersOnly || milestoneOnly) ? "flex-1 text-center " : "";
+      const spanClass = isAll ? "flex-1 text-center " : "";
       const activeClass = `${spanClass}px-2.5 py-1.5 rounded-md bg-white text-stone-900 shadow-sm transition`;
       const inactiveClass = `${spanClass}px-2.5 py-1.5 rounded-md text-stone-600 hover:text-stone-900 transition`;
 
