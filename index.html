@@ -845,9 +845,35 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      const active = document.activeElement;
+      const isTyping = active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName);
+
+      if (e.key === "Escape") {
+        const pop = document.getElementById("date-popover");
+        if (pop && !pop.classList.contains("hidden")) {
+          pop.classList.add("hidden");
+          return;
+        }
+        if (searchQuery) {
+          clearSearch();
+          document.getElementById("track-search").blur();
+          return;
+        }
+        if (isTyping) active.blur();
+        return;
+      }
+
+      if (isTyping) return;
       if (e.key === "ArrowLeft") stepLoggedDate(1);
       if (e.key === "ArrowRight") stepLoggedDate(-1);
+
+      if (!milestoneOnly && !gainersOnly) {
+        const order = activeEra === "All"
+          ? ["daily", "7day", "total"]
+          : ["tracklist", "daily", "7day", "total"];
+        const idx = Number(e.key) - 1;
+        if (idx >= 0 && idx < order.length) setSort(order[idx]);
+      }
     });
     
     let calYear = null, calMonth = null;
