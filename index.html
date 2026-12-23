@@ -537,41 +537,41 @@
         const tvMile = hasOg ? (hitBadge(hitTv, true) || getMilestoneBadge(t.tv_total, (t.tv_daily || 0) / paceDiv, true)) : "";
 
         const dailySub = hasOg
-          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-500 leading-tight whitespace-nowrap">
-               <div>OG ${fmtSigned(t.og_daily)}</div>
-               <div>TV ${fmtSigned(t.tv_daily)}</div>
+          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-500 whitespace-nowrap">
+               <div class="h-4 flex items-center justify-end">OG ${fmtSigned(t.og_daily)}</div>
+               <div class="h-4 flex items-center justify-end">TV ${fmtSigned(t.tv_daily)}</div>
              </div>`
           : "";
 
         const pctSub = hasOg
-          ? `<div class="mt-1 space-y-0.5 text-[10px] font-normal leading-tight whitespace-nowrap">
-               <div>${ogPct || "&nbsp;"}</div>
-               <div>${tvPct || "&nbsp;"}</div>
+          ? `<div class="mt-1 space-y-0.5 text-[10px] font-normal whitespace-nowrap">
+               <div class="h-4 flex items-center justify-end">${ogPct || "&nbsp;"}</div>
+               <div class="h-4 flex items-center justify-end">${tvPct || "&nbsp;"}</div>
              </div>`
           : "";
 
         const totalSub = hasOg
-          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-500 leading-tight whitespace-nowrap">
-               <div>OG ${fmt(t.og_total)}${ogMile}</div>
-               <div>TV ${fmt(t.tv_total)}${tvMile}</div>
+          ? `<div class="mt-1 space-y-0.5 text-[11px] font-normal text-stone-500 whitespace-nowrap">
+               <div class="h-4 flex items-center justify-end">OG ${fmt(t.og_total)}${ogMile}</div>
+               <div class="h-4 flex items-center justify-end">TV ${fmt(t.tv_total)}${tvMile}</div>
              </div>`
           : "";
         
         return `
-          <tr class="align-top">
+          <tr class="align-top tabular-nums">
             <td class="py-3 pl-4 pr-1 text-right whitespace-nowrap w-9">
               <span class="text-stone-400 font-medium">${displayNum}</span>
             </td>
             <td class="py-3 pl-1.5 pr-3 text-left whitespace-nowrap w-9">${moveBadge}</td>
             <td class="py-3 px-3 font-medium">${cleanTitle(t.title)}${editionBadge}${eraTag}${mainMile ? `<div>${mainMile}</div>` : ""}</td>
             <td class="py-3 pl-3 pr-1.5 text-right font-semibold text-amber-800 whitespace-nowrap">
-              ${fmtSigned(t.daily)}${dailySub}
+              <div class="h-6 flex items-center justify-end">${fmtSigned(t.daily)}</div>${dailySub}
             </td>
             <td class="py-3 pl-1 pr-4 text-right whitespace-nowrap">
-              ${mainPct}${pctSub}
+              <div class="h-6 flex items-center justify-end">${mainPct}</div>${pctSub}
             </td>
             <td class="py-3 px-4 text-right font-semibold text-base text-stone-900 whitespace-nowrap">
-              ${fmt(t.total)}${totalSub}
+              <div class="h-6 flex items-center justify-end">${fmt(t.total)}</div>${totalSub}
             </td>
           </tr>
         `;
