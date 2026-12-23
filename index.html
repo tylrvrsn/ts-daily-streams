@@ -458,7 +458,8 @@
 
       const effectiveSort = allowSort ? sortMode : "tracklist";
       const isRanked = effectiveSort === "daily" || effectiveSort === "total" || effectiveSort === "7day";
-      const sorter = effectiveSort === "total" ? sortByTotalRank : sortByDailyRank;
+      const hasTrueRank = Boolean(isSearching && trueRankMap);
+      const sorter = (hasTrueRank ? sortMode : effectiveSort) === "total" ? sortByTotalRank : sortByDailyRank;
 
       const prevRankMap = {};
       const prevTrackMap = {};
@@ -471,7 +472,7 @@
         dayPrevMap[trackKey(t)] = t;
       });
 
-      if (isRanked && prevList.length) {
+      if ((isRanked || hasTrueRank) && prevList.length) {
         let prevAlbumRank = 0;
         sorter(prevList).forEach((t) => {
           if (activeEra === "All" || t.num !== "—") {
