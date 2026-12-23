@@ -278,7 +278,7 @@
       }
 
       if (!label) return "";
-    return `<span class="ml-1.5 inline-flex items-center align-middle leading-none whitespace-nowrap text-[10px] px-1.5 py-[3px] rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium">${label}</span>`;
+    return `<span class="inline-flex items-center leading-none whitespace-nowrap text-[10px] px-1.5 py-[3px] rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-medium">${label}</span>`;
     }
 
     const trackKey = (t) => `${t.era || "evermore"}|${t.title}`;
@@ -508,7 +508,7 @@
 
         const eraLabel = (t.era === "Other" && t.num !== "—") ? "Holiday EP" : t.era;
         const eraTag = activeEra === "All" && eraLabel
-          ? `<span class="ml-1.5 inline-flex items-center align-middle leading-none whitespace-nowrap text-[10px] px-1.5 py-[3px] rounded ${getEraStyle(t.era).pill} font-medium">${eraLabel}</span>`
+          ? `<span class="inline-flex items-center leading-none whitespace-nowrap text-[10px] px-1.5 py-[3px] rounded ${getEraStyle(t.era).pill} font-medium">${eraLabel}</span>`
           : "";
 
         const editionBadge = getEditionBadge(t);
@@ -565,7 +565,7 @@
               <span class="text-stone-400 font-medium">${displayNum}</span>
             </td>
             <td class="py-3 pl-1.5 pr-3 text-left whitespace-nowrap w-9">${moveBadge}</td>
-            <td class="py-3 px-3 font-medium">${cleanTitle(t.title)}${editionBadge}${eraTag}${mainMile ? `<div>${mainMile}</div>` : ""}</td>
+            <td class="py-3 px-3 font-medium"><div class="flex flex-wrap items-center gap-x-1.5 gap-y-1"><span>${cleanTitle(t.title)}</span>${editionBadge}${eraTag}</div>${mainMile ? `<div>${mainMile}</div>` : ""}</td>
             <td class="py-3 pl-3 pr-1.5 text-right font-semibold text-amber-800 whitespace-nowrap">
               <div class="h-6 flex items-center justify-end">${fmtSigned(t.daily)}</div>${dailySub}
             </td>
