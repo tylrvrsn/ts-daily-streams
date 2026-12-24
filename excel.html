@@ -12,14 +12,12 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
   const sel = document.getElementById("d"), out = document.getElementById("out");
   sel.innerHTML = db.dates.map(x => `<option>${x}</option>`).join("");
 
-  // Era index order in data.json:
-  // 0:Debut, 1:Fearless, 2:Speak Now, 3:Red, 4:1989, 5:reputation, 6:Lover, 7:folklore, 8:evermore, 9:Midnights, 10:TTPD, 11:TLOAS, 12:Other
   const CFG = [
     { ei: 1, tv: "C3", og: "G3", tvIns: { 19: "=SUM(C3:C21)", 26: "=SUM(C3:C21;C23:C29)" }, ogIns: { 19: "=SUM(G3:G21)", 26: "=SUM(G3:G21;G23)" }, extraSt: [1] },
     { ei: 3, tv: "C34", og: "G34", tvIns: { 20: "=SUM(C34:C53)", 30: "=SUM(C34:C53;C55:C64)" }, ogIns: { 20: "=SUM(G34:G53)", 30: "=SUM(G34:G53;G55)" }, extraSt: [2, 3] },
-    { ei: 2, tv: "C70", og: "G70", tvIns: { 16: "=SUM(C70:C85)", 22: "=SUM(C70:C85;C87:C92)" }, ogIns: { 16: "=SUM(G70:G85)", 22: "=SUM(G70:G85)" }, extraSt: [] },
-    { ei: 4, tv: "C96", og: "G96", tvIns: { 16: "=SUM(C96:C111)", 22: "=SUM(C96:C111;C113:C118)" }, ogIns: { 16: "=SUM(G96:G111)", 22: "=SUM(G96:G111;G118)" }, extraSt: [4] },
-    { ei: 0, cell: "G123", ins: { 14: "=SUM(G123:G136)" }, extraSt: [0] },
+    { ei: 2, tv: "C70", og: "G70", tvIns: { 16: "=SUM(C70:C85)" }, ogIns: { 16: "=SUM(G70:G85)" }, ogMax: 16 },
+    { ei: 4, tv: "C96", og: "G96", tvIns: { 16: "=SUM(C96:C111)" }, ogIns: { 16: "=SUM(G96:G111)", 22: "=SUM(G96:G111;G118)" }, ogExtraSt: [4] },
+    { ei: 0, cell: "G123", ins: { 14: "=SUM(G123:G136;H125)" }, extraSt: [0] },
     { ei: 12, cell: "G142", ins: {}, holidayOnly: true },
     { ei: 5, cell: "G151", ins: { 15: "=SUM(G151:G165)" }, extraSt: [5] },
     { ei: 12, cell: "C873", ins: {}, standaloneRev: true },
@@ -37,23 +35,23 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     const c = CFG[idx], eraName = eras[c.ei];
     const allOther = rows.filter(x => (x.era || "evermore") === eras[12]);
     const unnum = allOther.filter(x => x.num === "—");
-    // Unnumbered order in data.json (oldest->newest): [0]=I Heart?, [1]=If This Was A Movie, [2]=Eyes Open, [3]=Safe & Sound, [4]=Sweeter Than Fiction, [5]=IDWLF, [6..22]=17 Standalone Songs
     if (c.standaloneRev) {
-      const rev = unnum.slice(6).reverse().map(t => t.total || "");
-      return clip(rev.join("\n"), btn);
+      return clip(unnum.slice(6).reverse().map(t => t.total || "").join("\n"), btn);
     }
     let list = rows.filter(x => (x.era || "evermore") === eraName);
     if (c.holidayOnly) list = list.filter(x => x.num !== "—");
-    if (c.extraSt) c.extraSt.forEach(si => { if (unnum[si]) list.push(unnum[si]); });
-    // Debut has Beautiful Eyes & I Heart? in data.json; check order matches G138..G140
+    if (mode === "og" && c.ogMax) list = list.slice(0, c.ogMax);
+    const extras = (mode === "og" && c.ogExtraSt) ? c.ogExtraSt : c.extraSt;
+    if (extras) extras.forEach(si => { if (unnum[si]) list.push(unnum[si]); });
     const ins = mode === "tv" ? c.tvIns : mode === "og" ? c.ogIns : c.ins;
     const key = mode === "tv" ? "tv_total" : mode === "og" ? "og_total" : "total";
     const outLines = [];
     list.forEach((t, i) => {
-      if (ins && ins[i]) outLines.push(ins[i]);
+      if (ins && ins[i] !== undefined) outLines.push(ins[i]);
       const val = t[key];
       outLines.push(val ? String(val) : "");
     });
+    if (mode === "og" && c.ogMax && ins && ins[c.ogMax] !== undefined) outLines.push(ins[c.ogMax]);
     clip(outLines.join("\n"), btn);
   };
 
