@@ -441,6 +441,8 @@ def main():
     new_sum = sum(t["total"] for t in tracks)
     latest_date = sorted(data["dates"])[-1] if data["dates"] else None
     latest_sum = sum(t["total"] for t in data["history"][latest_date]["tracks"]) if latest_date else 0
+    ophelia = next((t["total"] for t in tracks if t["title"] == "The Fate of Ophelia"), 0)
+    print(f"DEBUG: today={today} latest_date={latest_date} new_sum={new_sum} latest_sum={latest_sum} diff={new_sum - latest_sum} ophelia={ophelia}")
 
     if new_sum > 0 and (latest_date is None or new_sum > latest_sum):
         if today not in data["dates"]:
