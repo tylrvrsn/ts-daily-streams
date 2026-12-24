@@ -139,13 +139,19 @@
 
     function toggleMilestoneOnly() {
       milestoneOnly = !milestoneOnly;
-      if (milestoneOnly) gainersOnly = false;
+      if (milestoneOnly) {
+        gainersOnly = false;
+        milestoneSortMode = "7day";
+      }
       renderView();
     }
 
     function toggleGainersOnly() {
       gainersOnly = !gainersOnly;
-      if (gainersOnly) milestoneOnly = false;
+      if (gainersOnly) {
+        milestoneOnly = false;
+        gainersSortMode = "daily";
+      }
       renderView();
     }
 
