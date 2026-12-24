@@ -827,7 +827,7 @@
       const headingEl = document.getElementById("heading");
       headingEl.textContent = HEADING_TITLES[activeEra] || activeEra;
       headingEl.className = activeEra === "TTPD"
-        ? "text-2xl font-bold mt-1 min-h-[36px] flex items-center"
+        ? "text-[26px] font-bold mt-1 min-h-[36px] flex items-center"
         : "text-3xl font-bold mt-1 min-h-[36px] flex items-center";
 
       const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
