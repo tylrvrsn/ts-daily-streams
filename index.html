@@ -256,21 +256,21 @@
       "Lover (Remix) [feat. Shawn Mendes]": "Lover (feat. Shawn Mendes)",
       "Two Is Better Than One (feat. Taylor Swift)": "Two Is Better Than One [by BOYS LIKE GIRLS]",
       "Both of Us (feat. Taylor Swift)": "Both of Us [by B.o.B]",
-      "Highway Don't Care": "Highway Don't Care [by Tim McGraw]",
-      "Sweeter Than Fiction": 'Sweeter Than Fiction - From "One Chance" Soundtrack',
+      "Highway Don't Care": "Highway Don’t Care [by Tim McGraw]",
+      "Sweeter Than Fiction": "Sweeter Than Fiction - From “One Chance” Soundtrack",
       "I Don’t Wanna Live Forever": "I Don’t Wanna Live Forever (Fifty Shades Darker)",
       "Babe": "Babe [by Sugarland]",
-      "Beautiful Ghosts": 'Beautiful Ghosts - From The Motion Picture Soundtrack "Cats"',
-      "Macavity": 'Macavity - From The Motion Picture Soundtrack "Cats"',
+      "Beautiful Ghosts": "Beautiful Ghosts - From The Motion Picture Soundtrack “Cats”",
+      "Macavity": "Macavity - From The Motion Picture Soundtrack “Cats”",
       "Only The Young": "Only The Young - Featured in Miss Americana",
       "Gasoline (feat. Taylor Swift)": "Gasoline [by HAIM]",
       "Renegade (feat. Taylor Swift)": "Renegade [by Big Red Machine]",
       "Birch (feat. Taylor Swift)": "Birch [by Big Red Machine]",
       "The Joker And The Queen (feat. Taylor Swift)": "The Joker And The Queen [by Ed Sheeran]",
-      "Carolina": 'Carolina - From The Motion Picture "Where The Crawdads Sing"',
+      "Carolina": "Carolina - From The Motion Picture “Where The Crawdads Sing”",
       "The Alcott (feat. Taylor Swift)": "The Alcott [by The National]",
       "us. (feat. Taylor Swift)": "us. [by Gracie Abrams]",
-      "I Knew It, I Knew You": 'I Knew It, I Knew You - From "Toy Story 5"'
+      "I Knew It, I Knew You": "I Knew It, I Knew You - From “Toy Story 5”"
     };
 
     const cleanTitle = (title) => {
@@ -285,7 +285,7 @@
         .replace(/(\(feat\.[^)]+\))/gi, '<span class="text-xs font-normal">$1</span>')
         .replace(/(\(Fifty Shades Darker\))/g, '<span class="text-[13px] font-normal">$1</span>')
         .replace(/(\s-\s(?:From|Recorded|Featured)\b.*)$/i, (_, sub) => {
-          const styledSub = sub.replace(/("[^"]+"|Miss Americana)/g, '<span class="text-[13px]">$1</span>');
+          const styledSub = sub.replace(/(“[^”]+”|"[^"]+"|Miss Americana)/g, '<span class="text-[13px]">$1</span>');
           return `<span class="text-xs font-normal">${styledSub}</span>`;
         });
     };
