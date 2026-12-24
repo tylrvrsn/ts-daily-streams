@@ -17,8 +17,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     { ei: 3, tv: "C34", og: "G34", tvIns: { 20: "=SUM(C34:C53)", 30: "=SUM(C34:C53;C55:C64)" }, ogIns: { 20: "=SUM(G34:G53)", 30: "=SUM(G34:G53;G55)" }, extraSt: ["Eyes Open", "Safe"] },
     { ei: 2, tv: "C70", og: "G70", tvIns: { 16: "=SUM(C70:C85)" }, ogIns: { 16: "=SUM(G70:G85)" }, ogMax: 16 },
     { ei: 4, tv: "C96", og: "G96", tvIns: { 16: "=SUM(C96:C111)" }, ogIns: { 16: "=SUM(G96:G111)", 22: "=SUM(G96:G111;G118)" }, ogExtraSt: ["Sweeter"] },
-    { ei: 0, cell: "G123", ins: { 14: "=SUM(G123:G136;H125)" }, extraSt: ["Beautiful Eyes", "I Heart", "Crazier"] },
-    { ei: 12, cell: "G142", ins: {}, holidayOnly: true },
+    { ei: 0, cell: "G123", ins: { 14: "=SUM(G123:G136;H125)", 17: "" }, extraSt: ["Beautiful Eyes", "I Heart", "Crazier"], appendHoliday: true },
     { ei: 5, cell: "G151", ins: { 15: "=SUM(G151:G165)" }, extraSt: ["Live Forever"] },
     { ei: 12, cell: "C873", ins: {}, standaloneRev: true },
     { ei: 6, cell: "C892", ins: { 18: "=SUM(C892:C909)" } },
@@ -41,7 +40,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
       return clip(pure.reverse().map(t => t.total || "").join("\n"), btn);
     }
     let list = rows.filter(x => (x.era || "evermore") === eraName);
-    if (c.holidayOnly) list = list.filter(x => x.num !== "—");
+    if (c.appendHoliday) rows.filter(x => (x.era || "evermore") === eras[12] && x.num !== "—").forEach(t => list.push(t));
     if (mode === "og" && c.ogMax) list = list.slice(0, c.ogMax);
     const extras = (mode === "og" && c.ogExtraSt) ? c.ogExtraSt : c.extraSt;
     if (extras) extras.forEach(kw => {
