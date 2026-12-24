@@ -370,7 +370,7 @@ CATALOG = [
     ("Other", "6", "White Christmas", ("holiday_ep", 5), None),
 ]
 
-# Excel
+# Excel Alts
 EXCEL_ALTS = [
     ("Teardrops On My Guitar (Pop Version)", ("debut", 14)),
     ("Mine (POP Mix)", ("speak_now_dlx", 0)),
@@ -452,7 +452,7 @@ def main():
                 row.update({"og_total": og_tot, "og_daily": og_day})
         tracks.append(row)
 
-    # Excel
+    # Excel Alts
     prev_alts = {t["title"]: t for t in data.get("excel_alts", {}).get("tracks", [])}
     excel_tracks = []
     for title, ref in EXCEL_ALTS:
@@ -472,7 +472,16 @@ def main():
         if today not in data["dates"]:
             data["dates"] = sorted(data["dates"] + [today], reverse=True)
         data["history"][today] = {"updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"), "tracks": tracks}
-        # Excel
+        # Excel Alts
+        data["excel_alts"] = {
+            "updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"),
+            "tracks": excel_tracks
+        }
+        
+        json.dump(data, open(DATA_FILE, "w", encoding="utf-8"), indent=2)
+        
+    # Excel Alts
+    elif excel_tracks and not data.get("excel_alts"):
         data["excel_alts"] = {
             "updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"),
             "tracks": excel_tracks
