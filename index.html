@@ -369,6 +369,7 @@
     }
 
     function renderSortBar() {
+      const sortMode = getActiveSort();
       const isAll = activeEra === "All";
       const modes = milestoneOnly
         ? [
@@ -480,6 +481,7 @@
     }
 
     function buildTableHTML(sectionTitle, currentList, prevList, dailySum, options = {}) {
+      const sortMode = getActiveSort();
       const {
         allowSort = true,
         showTotal = true,
@@ -692,6 +694,7 @@
     }
 
     function renderView() {
+      const sortMode = getActiveSort();
       const dateKey = document.getElementById("date-select").value;
       const entry = store.history[dateKey];
       if (!entry) return;
