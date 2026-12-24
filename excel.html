@@ -40,13 +40,13 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
       return clip(pure.reverse().map(t => t.total || "").join("\n"), btn);
     }
     let list = rows.filter(x => (x.era || "evermore") === eraName);
-    if (c.appendHoliday) rows.filter(x => (x.era || "evermore") === eras[12] && x.num !== "—").forEach(t => list.push(t));
     if (mode === "og" && c.ogMax) list = list.slice(0, c.ogMax);
     const extras = (mode === "og" && c.ogExtraSt) ? c.ogExtraSt : c.extraSt;
     if (extras) extras.forEach(kw => {
       const found = rows.find(t => (t.title || "").includes(kw) && !list.includes(t));
       if (found) list.push(found);
     });
+    if (c.appendHoliday) rows.filter(x => (x.era || "evermore") === eras[12] && x.num !== "—").forEach(t => list.push(t));
     const ins = mode === "tv" ? c.tvIns : mode === "og" ? c.ogIns : c.ins;
     const key = mode === "tv" ? "tv_total" : mode === "og" ? "og_total" : "total";
     const outLines = [];
