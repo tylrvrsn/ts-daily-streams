@@ -370,6 +370,20 @@ CATALOG = [
     ("Other", "6", "White Christmas", ("holiday_ep", 5), None),
 ]
 
+# Excel
+EXCEL_ALTS = [
+    ("Teardrops On My Guitar (Pop Version)", ("debut", 14)),
+    ("Mine (POP Mix)", ("speak_now_dlx", 0)),
+    ("The Story Of Us (US Version)", ("speak_now_dlx", 6)),
+    ("Back To December (Acoustic)", ("speak_now_dlx", 17)),
+    ("Haunted (Acoustic Version)", ("speak_now_dlx", 18)),
+    ("Treacherous (Original Demo Recording)", ("red_og", 19)),
+    ("Red (Original Demo Recording)", ("red_og", 20)),
+    ("I Know Places (Voice Memo)", ("1989_og", 16)),
+    ("I Wish You Would (Voice Memo)", ("1989_og", 17)),
+    ("Blank Space (Voice Memo)", ("1989_og", 18)),
+]
+
 def scrape_counts(context, url, min_expected=1):
     payloads = []
     page = context.new_page()
@@ -438,6 +452,18 @@ def main():
                 row.update({"og_total": og_tot, "og_daily": og_day})
         tracks.append(row)
 
+    # Excel
+    prev_alts = {t["title"]: t for t in data.get("excel_alts", {}).get("tracks", [])}
+    excel_tracks = []
+    for title, ref in EXCEL_ALTS:
+        old_tot = prev_alts.get(title, {}).get("total", 0)
+        new_tot = scraped[ref[0]][ref[1]] if (ref and ref[1] < len(scraped.get(ref[0], []))) else old_tot
+        excel_tracks.append({
+            "title": title,
+            "total": new_tot,
+            "updated": new_tot > old_tot
+        })
+
     new_sum = sum(t["total"] for t in tracks)
     latest_date = sorted(data["dates"])[-1] if data["dates"] else None
     latest_sum = sum(t["total"] for t in data["history"][latest_date]["tracks"]) if latest_date else 0
@@ -446,6 +472,11 @@ def main():
         if today not in data["dates"]:
             data["dates"] = sorted(data["dates"] + [today], reverse=True)
         data["history"][today] = {"updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"), "tracks": tracks}
+        # Excel
+        data["excel_alts"] = {
+            "updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"),
+            "tracks": excel_tracks
+        }
         json.dump(data, open(DATA_FILE, "w", encoding="utf-8"), indent=2)
 
 if __name__ == "__main__":
