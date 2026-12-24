@@ -15,10 +15,10 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
   // Era index order in data.json:
   // 0:Debut, 1:Fearless, 2:Speak Now, 3:Red, 4:1989, 5:reputation, 6:Lover, 7:folklore, 8:evermore, 9:Midnights, 10:TTPD, 11:TLOAS, 12:Other
   const CFG = [
-    { ei: 1, tv: "C3", og: "G3", tvIns: { 19: "=SUM(C3:C21)", 26: "=SUM(C3:C21,C23:C29)" }, ogIns: { 19: "=SUM(G3:G21)", 26: "=SUM(G3:G21,G23)" }, extraSt: [1] },
-    { ei: 3, tv: "C34", og: "G34", tvIns: { 20: "=SUM(C34:C53)", 30: "=SUM(C34:C53,C55:C64)" }, ogIns: { 20: "=SUM(G34:G53)", 30: "=SUM(G34:G53,G55)" }, extraSt: [2, 3] },
-    { ei: 2, tv: "C70", og: "G70", tvIns: { 16: "=SUM(C70:C85)", 22: "=SUM(C70:C85,C87:C92)" }, ogIns: { 16: "=SUM(G70:G85)", 22: "=SUM(G70:G85)" }, extraSt: [] },
-    { ei: 4, tv: "C96", og: "G96", tvIns: { 16: "=SUM(C96:C111)", 22: "=SUM(C96:C111,C113:C118)" }, ogIns: { 16: "=SUM(G96:G111)", 22: "=SUM(G96:G111,G118)" }, extraSt: [4] },
+    { ei: 1, tv: "C3", og: "G3", tvIns: { 19: "=SUM(C3:C21)", 26: "=SUM(C3:C21;C23:C29)" }, ogIns: { 19: "=SUM(G3:G21)", 26: "=SUM(G3:G21;G23)" }, extraSt: [1] },
+    { ei: 3, tv: "C34", og: "G34", tvIns: { 20: "=SUM(C34:C53)", 30: "=SUM(C34:C53;C55:C64)" }, ogIns: { 20: "=SUM(G34:G53)", 30: "=SUM(G34:G53;G55)" }, extraSt: [2, 3] },
+    { ei: 2, tv: "C70", og: "G70", tvIns: { 16: "=SUM(C70:C85)", 22: "=SUM(C70:C85;C87:C92)" }, ogIns: { 16: "=SUM(G70:G85)", 22: "=SUM(G70:G85)" }, extraSt: [] },
+    { ei: 4, tv: "C96", og: "G96", tvIns: { 16: "=SUM(C96:C111)", 22: "=SUM(C96:C111;C113:C118)" }, ogIns: { 16: "=SUM(G96:G111)", 22: "=SUM(G96:G111;G118)" }, extraSt: [4] },
     { ei: 0, cell: "G123", ins: { 14: "=SUM(G123:G136)" }, extraSt: [0] },
     { ei: 12, cell: "G142", ins: {}, holidayOnly: true },
     { ei: 5, cell: "G151", ins: { 15: "=SUM(G151:G165)" }, extraSt: [5] },
