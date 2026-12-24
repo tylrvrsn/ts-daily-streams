@@ -1,11 +1,25 @@
 <!doctype html>
 <html>
 <head><meta charset="utf-8"><title>Excel Copy Helper</title></head>
-<body style="font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;line-height:1.5">
+<body style="font-family:system-ui,sans-serif;max-width:740px;margin:24px auto;padding:0 16px;line-height:1.5">
   <h2 style="margin-bottom:8px">📊 Excel Copy Helper</h2>
-  <div style="margin-bottom:16px">
+  <div style="margin-bottom:14px">
     <label><b>Snapshot Date:</b> <select id="d" style="padding:4px 8px"></select></label>
   </div>
+
+  <!-- Master DATA Tab (Future-Proof 1-Click) -->
+  <div style="padding:12px 14px;border:1px solid #d97706;background:#fffbeb;border-radius:10px;margin-bottom:18px">
+    <div style="font-weight:700;margin-bottom:8px">⚡ Master DATA Tab (Future-Proof 1-Click)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <button onclick="copyMaster('eras_val',this)">📋 Copy ALL Eras (TV+OG) → <b>C2</b></button>
+      <button onclick="copyMaster('solo_val',this)">📋 Copy Standalone (Rev) → <b>G2</b></button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px">
+      <button onclick="copyMaster('eras_lbl',this)">🏗️ Setup Era Names → <b>A2</b></button>
+      <button onclick="copyMaster('solo_lbl',this)">🏗️ Setup Standalone Names → <b>F2</b></button>
+    </div>
+  </div>
+
   <div id="out"></div>
 <script>
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
@@ -13,7 +27,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
   sel.innerHTML = db.dates.map(x => `<option>${x}</option>`).join("");
 
   const CFG = [
-    { ei: 1, tv: "C3", og: "G3", tvIns: { 19: "=SUM(C3:C21)", 26: "=SUM(C3:C21;C23:C29)" }, ogIns: { 19: "=SUM(G3:G21)", 26: "=SUM(G3:G21;G23)" }, extraSt: ["Fairytale"] },
+    { ei: 1, tv: "C3", og: "G3", tvIns: { 19: "=SUM(C3:C21)", 26: "=SUM(C3:C21;C23:C29)" }, ogIns: { 19: "=SUM(G3:G21)", 26: "=SUM(G3:G21;G23)" }, extraSt: ["Movie"] },
     { ei: 3, tv: "C34", og: "G34", tvIns: { 20: "=SUM(C34:C53)", 30: "=SUM(C34:C53;C55:C64)" }, ogIns: { 20: "=SUM(G34:G53)", 30: "=SUM(G34:G53;G55)" }, extraSt: ["Eyes Open", "Safe"] },
     { ei: 2, tv: "C70", og: "G70", tvIns: { 16: "=SUM(C70:C85)" }, ogIns: { 16: "=SUM(G70:G85)" }, ogMax: 16 },
     { ei: 4, tv: "C96", og: "G96", tvIns: { 16: "=SUM(C96:C111)" }, ogIns: { 16: "=SUM(G96:G111)", 22: "=SUM(G96:G111;G118)" }, ogExtraSt: ["Sweeter"] },
@@ -28,7 +42,40 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     { ei: 11, cell: "C1016", ins: {} }
   ];
 
-  const ALL_BONUS = ["Fairytale", "Eyes Open", "Safe", "Sweeter", "Beautiful Eyes", "I Heart", "Crazier", "Live Forever"];
+  const ALL_BONUS = ["Movie", "Eyes Open", "Safe", "Sweeter", "Beautiful Eyes", "I Heart", "Crazier", "Live Forever"];
+  const MASTER_ORDER = [
+    { ei: 0, extras: ["Beautiful Eyes", "I Heart", "Crazier"], holiday: true, reserve: 8 },
+    { ei: 1, extras: ["Movie"] },
+    { ei: 2 },
+    { ei: 3, extras: ["Eyes Open", "Safe"] },
+    { ei: 4, extras: ["Sweeter"] },
+    { ei: 5, extras: ["Live Forever"] },
+    { ei: 6 }, { ei: 7 }, { ei: 8 }, { ei: 9 }, { ei: 10 }, { ei: 11 }
+  ];
+
+  window.copyMaster = (kind, btn) => {
+    const rows = db.history[sel.value]?.tracks || [];
+    const eras = [...new Set(rows.map(x => x.era || "evermore"))];
+    if (kind.startsWith("solo")) {
+      const solo = rows.filter(x => (x.era || "evermore") === eras[12] && x.num === "—" && !ALL_BONUS.some(k => (x.title || "").includes(k))).reverse();
+      return clip(solo.map(t => kind === "solo_lbl" ? (t.title || "") : (t.total || "")).join("\n"), btn);
+    }
+    const lines = [];
+    MASTER_ORDER.forEach(m => {
+      const eraName = eras[m.ei];
+      const list = rows.filter(x => (x.era || "evermore") === eraName);
+      if (m.extras) m.extras.forEach(kw => { const f = rows.find(t => (t.title || "").includes(kw) && !list.includes(t)); if (f) list.push(f); });
+      if (m.holiday) rows.filter(x => (x.era || "evermore") === eras[12] && x.num !== "—").forEach(t => list.push(t));
+      list.forEach(t => {
+        if (kind === "eras_lbl") lines.push(`${eraName}\t${t.title || ""}`);
+        else lines.push(`${t.tv_total || ""}\t${t.og_total !== undefined ? (t.og_total || "") : (t.total || "")}`);
+      });
+      if (m.reserve) {
+        for (let r = 1; r <= m.reserve; r++) lines.push(kind === "eras_lbl" ? `${eraName} (Vault Reserved ${r})\t` : "\t");
+      }
+    });
+    clip(lines.join("\n"), btn);
+  };
 
   window.cp = (idx, mode, btn) => {
     const rows = db.history[sel.value]?.tracks || [];
@@ -71,7 +118,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     const rows = db.history[sel.value]?.tracks || [];
     const eras = [...new Set(rows.map(x => x.era || "evermore"))];
     out.innerHTML = CFG.map((c, idx) => {
-      const label = c.standaloneRev ? "Standalone Singles (Reverse)" : c.holidayOnly ? "Holiday Collection" : (eras[c.ei] || "");
+      const label = c.standaloneRev ? "Standalone Singles (Reverse)" : (eras[c.ei] || "");
       const btns = c.tv
         ? `<button onclick="cp(${idx},'tv',this)">📋 Copy TV → <b>${c.tv}</b></button> <button onclick="cp(${idx},'og',this)">📋 Copy OG → <b>${c.og}</b></button>`
         : `<button onclick="cp(${idx},'all',this)">📋 Copy Total → <b>${c.cell}</b></button>`;
