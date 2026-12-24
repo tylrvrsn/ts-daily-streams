@@ -248,7 +248,40 @@
       pill: "bg-stone-100 text-stone-600"
     };
 
-    const cleanTitle = (title) => (title || "").replace(/\s*\(From The Vault\)/gi, "");
+    const TITLE_ALIASES = {
+      "End Game (feat. Ed Sheeran, Future)": "End Game (feat. Ed Sheeran and Future)",
+      "Lover (Remix) [feat. Shawn Mendes]": "Lover (feat. Shawn Mendes)",
+      "Two Is Better Than One (feat. Taylor Swift)": "Two Is Better Than One [by BOYS LIKE GIRLS]",
+      "Both of Us (feat. Taylor Swift)": "Both of Us [by B.o.B]",
+      "Highway Don't Care": "Highway Don't Care [by Tim McGraw]",
+      "Sweeter Than Fiction": 'Sweeter Than Fiction - From "One Chance" Soundtrack',
+      "I Don’t Wanna Live Forever": "I Don’t Wanna Live Forever (Fifty Shades Darker)",
+      "Babe": "Babe [by Sugarland]",
+      "Beautiful Ghosts": 'Beautiful Ghosts - From The Motion Picture Soundtrack "Cats"',
+      "Macavity": 'Macavity - From The Motion Picture Soundtrack "Cats"',
+      "Only The Young": "Only The Young - Featured in Miss Americana",
+      "Gasoline (feat. Taylor Swift)": "Gasoline [by HAIM]",
+      "Renegade (feat. Taylor Swift)": "Renegade [by Big Red Machine]",
+      "Birch (feat. Taylor Swift)": "Birch [by Big Red Machine]",
+      "The Joker And The Queen (feat. Taylor Swift)": "The Joker And The Queen [by Ed Sheeran]",
+      "Carolina": 'Carolina - From The Motion Picture "Where The Crawdads Sing"',
+      "The Alcott (feat. Taylor Swift)": "The Alcott [by The National]",
+      "us. (feat. Taylor Swift)": "us. [by Gracie Abrams]",
+      "I Knew It, I Knew You": 'I Knew It, I Knew You - From "Toy Story 5"'
+    };
+
+    const cleanTitle = (title) => {
+      const base = (title || "").replace(/\s*\(From The Vault\)/gi, "");
+      return TITLE_ALIASES[base] || TITLE_ALIASES[title] || base;
+    };
+
+    const formatTitleHTML = (title) => {
+      const txt = cleanTitle(title);
+      return txt
+        .replace(/(\(feat\.[^)]+\))/gi, '<span class="font-normal text-stone-600 dark:text-stone-400">$1</span>')
+        .replace(/(\(Fifty Shades Darker\))/g, '<span class="font-normal text-stone-600 dark:text-stone-400">$1</span>')
+        .replace(/(\s-\s(?:From|Recorded|Featured)\b.*)$/i, '<span class="font-normal text-stone-600 dark:text-stone-400">$1</span>');
+    };
 
     function getEditionBadge(t) {
       const era = t.era || "evermore";
@@ -571,7 +604,7 @@
               <span class="text-stone-400 font-medium">${displayNum}</span>
             </td>
             <td class="py-3 pl-2 pr-3 text-left whitespace-nowrap w-10">${moveBadge}</td>
-            <td class="py-3 px-3 font-medium"><div class="flex flex-wrap items-center gap-x-1.5 gap-y-1"><span>${cleanTitle(t.title)}</span>${editionBadge}${eraTag}</div>${mainMile ? `<div>${mainMile}</div>` : ""}</td>
+            <td class="py-3 px-3 font-medium"><div class="flex flex-wrap items-center gap-x-1.5 gap-y-1"><span>${formatTitleHTML(t.title)}</span>${editionBadge}${eraTag}</div>${mainMile ? `<div>${mainMile}</div>` : ""}</td>
             <td class="py-3 pl-3 pr-1.5 text-right font-semibold text-amber-800 whitespace-nowrap">
               <div class="h-6 flex items-center justify-end">${fmtSigned(t.daily)}</div>${dailySub}
             </td>
