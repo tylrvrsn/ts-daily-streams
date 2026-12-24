@@ -819,8 +819,12 @@
         ? activeTracks.filter((t) => !q || norm(cleanTitle(t.title)).includes(q) || norm(t.era).includes(q) || norm(getEditionBadge(t)).includes(q))
         : activeTracks.filter((t) => (t.era || "evermore") === activeEra);
 
-      document.getElementById("heading").textContent =
-        activeEra === "All" ? "All Tracks" : activeEra;
+      const HEADING_TITLES = {
+        "All": "All Tracks",
+        "TTPD": "THE TORTURED POETS DEPARTMENT",
+        "TLOAS": "The Life of a Showgirl"
+      };
+      document.getElementById("heading").textContent = HEADING_TITLES[activeEra] || activeEra;
 
       const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
 
