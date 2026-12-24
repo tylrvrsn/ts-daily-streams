@@ -11,12 +11,12 @@
   <div style="padding:12px 14px;border:1px solid #d97706;background:#fffbeb;border-radius:10px;margin-bottom:18px">
     <div style="font-weight:700;margin-bottom:8px">⚡ Master DATA Tab (Future-Proof 1-Click)</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-      <button onclick="copyMaster('eras_val',this)">📋 Copy ALL Eras (TV+OG) → <b>D2</b></button>
-      <button onclick="copyMaster('solo_val',this)">📋 Copy Standalone → <b>H2</b></button>
+      <button onclick="copyMaster('eras_val',this)">📋 Copy ALL Eras (TV+OG) → <b>E2</b></button>
+      <button onclick="copyMaster('solo_val',this)">📋 Copy Standalone → <b>O2</b></button>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px">
-      <button onclick="copyMaster('eras_lbl',this)">🏗️ Setup Era Names → <b>B2</b></button>
-      <button onclick="copyMaster('solo_lbl',this)">🏗️ Setup Standalone Names → <b>G2</b></button>
+      <button onclick="copyMaster('eras_lbl',this)">🏗️ Setup Era Names → <b>C2</b></button>
+      <button onclick="copyMaster('solo_lbl',this)">🏗️ Setup Standalone Names → <b>M2</b></button>
     </div>
   </div>
 
@@ -68,7 +68,11 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
       if (m.holiday) rows.filter(x => (x.era || "evermore") === eras[12] && x.num !== "—").forEach(t => list.push(t));
       list.forEach(t => {
         if (kind === "eras_lbl") lines.push(`${eraName}\t${t.title || ""}`);
-        else lines.push(`${t.tv_total || ""}\t${t.og_total !== undefined ? (t.og_total || "") : (t.total || "")}`);
+        else {
+          const tv = t.tv_total || "";
+          const og = t.og_total || (!tv ? (t.total || "") : "");
+          lines.push(`${tv}\t${og}`);
+        }
       });
     });
     clip(lines.join("\n"), btn);
