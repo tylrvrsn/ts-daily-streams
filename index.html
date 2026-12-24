@@ -770,13 +770,20 @@
       }
       const eras = ["All", ...new Set(allTracks.map((t) => t.era || "evermore"))];
 
-      document.getElementById("tabs").innerHTML = eras.map((era) => {
+      const renderPill = (era) => {
         const active = era === activeEra;
         const st = getEraStyle(era);
         return `<button onclick="setEra('${era}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
           active ? st.active : `${st.pill} hover:opacity-80`
         }">${era}</button>`;
-      }).join("");
+      };
+      const row1 = eras.slice(0, 10);
+      const row2 = eras.slice(10);
+      document.getElementById("tabs").className = "space-y-2 mt-5";
+      document.getElementById("tabs").innerHTML = `
+        <div class="flex items-center justify-between">${row1.map(renderPill).join("")}</div>
+        <div class="flex flex-wrap items-center gap-2">${row2.map(renderPill).join("")}</div>
+      `;
 
       renderSortBar();
 
