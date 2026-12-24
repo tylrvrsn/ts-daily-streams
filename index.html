@@ -824,7 +824,9 @@
         "TTPD": "THE TORTURED POETS DEPARTMENT",
         "TLOAS": "The Life of a Showgirl"
       };
-      document.getElementById("heading").textContent = HEADING_TITLES[activeEra] || activeEra;
+      const headingEl = document.getElementById("heading");
+      headingEl.textContent = HEADING_TITLES[activeEra] || activeEra;
+      headingEl.className = activeEra === "TTPD" ? "text-2xl font-bold mt-1" : "text-3xl font-bold mt-1";
 
       const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
 
