@@ -11807,5 +11807,60 @@
         }
       ]
     }
+  },
+  "excel_alts": {
+    "updated_at": "24 Dec 2026, 18:59 UTC",
+    "tracks": [
+      {
+        "title": "Teardrops On My Guitar (Pop Version)",
+        "total": 50557661,
+        "updated": true
+      },
+      {
+        "title": "Mine (POP Mix)",
+        "total": 58285182,
+        "updated": true
+      },
+      {
+        "title": "The Story Of Us (US Version)",
+        "total": 55391820,
+        "updated": true
+      },
+      {
+        "title": "Back To December (Acoustic)",
+        "total": 83134450,
+        "updated": true
+      },
+      {
+        "title": "Haunted (Acoustic Version)",
+        "total": 29196152,
+        "updated": true
+      },
+      {
+        "title": "Treacherous (Original Demo Recording)",
+        "total": 18562662,
+        "updated": true
+      },
+      {
+        "title": "Red (Original Demo Recording)",
+        "total": 19758224,
+        "updated": true
+      },
+      {
+        "title": "I Know Places (Voice Memo)",
+        "total": 6513134,
+        "updated": true
+      },
+      {
+        "title": "I Wish You Would (Voice Memo)",
+        "total": 5009629,
+        "updated": true
+      },
+      {
+        "title": "Blank Space (Voice Memo)",
+        "total": 5308408,
+        "updated": true
+      }
+    ]
   }
 }
