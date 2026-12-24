@@ -44,7 +44,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
 
   const ALL_BONUS = ["Movie", "Eyes Open", "Safe", "Sweeter", "Beautiful Eyes", "I Heart", "Crazier", "Live Forever"];
   const MASTER_ORDER = [
-    { ei: 0, extras: ["Beautiful Eyes", "I Heart", "Crazier"], holiday: true, reserve: 8 },
+    { ei: 0, extras: ["Beautiful Eyes", "I Heart", "Crazier"], holiday: true },
     { ei: 1, extras: ["Movie"] },
     { ei: 2 },
     { ei: 3, extras: ["Eyes Open", "Safe"] },
@@ -70,9 +70,6 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
         if (kind === "eras_lbl") lines.push(`${eraName}\t${t.title || ""}`);
         else lines.push(`${t.tv_total || ""}\t${t.og_total !== undefined ? (t.og_total || "") : (t.total || "")}`);
       });
-      if (m.reserve) {
-        for (let r = 1; r <= m.reserve; r++) lines.push(kind === "eras_lbl" ? `${eraName} (Vault Reserved ${r})\t` : "\t");
-      }
     });
     clip(lines.join("\n"), btn);
   };
