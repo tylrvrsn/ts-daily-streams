@@ -608,7 +608,7 @@
               <span class="text-stone-400 font-medium">${displayNum}</span>
             </td>
             <td class="py-3 pl-2 pr-3 text-left whitespace-nowrap w-10">${moveBadge}</td>
-            <td class="py-3 px-3 font-medium leading-snug">${formatTitleHTML(t.title)}${editionBadge ? ` <span class="inline-block align-baseline -translate-y-[1px]">${editionBadge}</span>` : ""}${eraTag ? ` <span class="inline-block align-baseline -translate-y-[1px]">${eraTag}</span>` : ""}${mainMile ? `<div>${mainMile}</div>` : ""}</td>
+            <td class="py-3 px-3 font-medium leading-snug">${formatTitleHTML(t.title)}${editionBadge ? `&thinsp; <span class="inline-block align-baseline -translate-y-[1px]">${editionBadge}</span>` : ""}${eraTag ? `&thinsp; <span class="inline-block align-baseline -translate-y-[1px]">${eraTag}</span>` : ""}${mainMile ? `<div>${mainMile}</div>` : ""}</td>
             <td class="py-3 pl-3 pr-1.5 text-right font-semibold text-amber-800 whitespace-nowrap">
               <div class="h-6 flex items-center justify-end">${fmtSigned(t.daily)}</div>${dailySub}
             </td>
