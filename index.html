@@ -278,9 +278,9 @@
     const formatTitleHTML = (title) => {
       const txt = cleanTitle(title);
       return txt
-        .replace(/(\(feat\.[^)]+\))/gi, '<span class="font-normal text-stone-600 dark:text-stone-400">$1</span>')
-        .replace(/(\(Fifty Shades Darker\))/g, '<span class="font-normal text-stone-600 dark:text-stone-400">$1</span>')
-        .replace(/(\s-\s(?:From|Recorded|Featured)\b.*)$/i, '<span class="font-normal text-stone-600 dark:text-stone-400">$1</span>');
+        .replace(/(\(feat\.[^)]+\))/gi, '<span class="font-normal">$1</span>')
+        .replace(/(\(Fifty Shades Darker\))/g, '<span class="font-normal">$1</span>')
+        .replace(/(\s-\s(?:From|Recorded|Featured)\b.*)$/i, '<span class="font-normal">$1</span>');
     };
 
     function getEditionBadge(t) {
