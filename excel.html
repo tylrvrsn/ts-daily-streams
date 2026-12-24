@@ -13,13 +13,13 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
   sel.innerHTML = db.dates.map(x => `<option>${x}</option>`).join("");
 
   const CFG = [
-    { ei: 1, tv: "C3", og: "G3", tvIns: { 19: "=SUM(C3:C21)", 26: "=SUM(C3:C21;C23:C29)" }, ogIns: { 19: "=SUM(G3:G21)", 26: "=SUM(G3:G21;G23)" }, extraSt: [1] },
-    { ei: 3, tv: "C34", og: "G34", tvIns: { 20: "=SUM(C34:C53)", 30: "=SUM(C34:C53;C55:C64)" }, ogIns: { 20: "=SUM(G34:G53)", 30: "=SUM(G34:G53;G55)" }, extraSt: [2, 3] },
+    { ei: 1, tv: "C3", og: "G3", tvIns: { 19: "=SUM(C3:C21)", 26: "=SUM(C3:C21;C23:C29)" }, ogIns: { 19: "=SUM(G3:G21)", 26: "=SUM(G3:G21;G23)" }, extraSt: ["Fairytale"] },
+    { ei: 3, tv: "C34", og: "G34", tvIns: { 20: "=SUM(C34:C53)", 30: "=SUM(C34:C53;C55:C64)" }, ogIns: { 20: "=SUM(G34:G53)", 30: "=SUM(G34:G53;G55)" }, extraSt: ["Eyes Open", "Safe"] },
     { ei: 2, tv: "C70", og: "G70", tvIns: { 16: "=SUM(C70:C85)" }, ogIns: { 16: "=SUM(G70:G85)" }, ogMax: 16 },
-    { ei: 4, tv: "C96", og: "G96", tvIns: { 16: "=SUM(C96:C111)" }, ogIns: { 16: "=SUM(G96:G111)", 22: "=SUM(G96:G111;G118)" }, ogExtraSt: [4] },
-    { ei: 0, cell: "G123", ins: { 14: "=SUM(G123:G136;H125)" }, extraSt: [0] },
+    { ei: 4, tv: "C96", og: "G96", tvIns: { 16: "=SUM(C96:C111)" }, ogIns: { 16: "=SUM(G96:G111)", 22: "=SUM(G96:G111;G118)" }, ogExtraSt: ["Sweeter"] },
+    { ei: 0, cell: "G123", ins: { 14: "=SUM(G123:G136;H125)" }, extraSt: ["Beautiful Eyes", "I Heart", "Crazier"] },
     { ei: 12, cell: "G142", ins: {}, holidayOnly: true },
-    { ei: 5, cell: "G151", ins: { 15: "=SUM(G151:G165)" }, extraSt: [5] },
+    { ei: 5, cell: "G151", ins: { 15: "=SUM(G151:G165)" }, extraSt: ["Live Forever"] },
     { ei: 12, cell: "C873", ins: {}, standaloneRev: true },
     { ei: 6, cell: "C892", ins: { 18: "=SUM(C892:C909)" } },
     { ei: 7, cell: "C915", ins: {} },
@@ -29,26 +29,31 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     { ei: 11, cell: "C1016", ins: {} }
   ];
 
+  const ALL_BONUS = ["Fairytale", "Eyes Open", "Safe", "Sweeter", "Beautiful Eyes", "I Heart", "Crazier", "Live Forever"];
+
   window.cp = (idx, mode, btn) => {
     const rows = db.history[sel.value]?.tracks || [];
     const eras = [...new Set(rows.map(x => x.era || "evermore"))];
     const c = CFG[idx], eraName = eras[c.ei];
-    const allOther = rows.filter(x => (x.era || "evermore") === eras[12]);
-    const unnum = allOther.filter(x => x.num === "—");
+    const unnum = rows.filter(x => (x.era || "evermore") === eras[12] && x.num === "—");
     if (c.standaloneRev) {
-      return clip(unnum.slice(6).reverse().map(t => t.total || "").join("\n"), btn);
+      const pure = unnum.filter(t => !ALL_BONUS.some(k => (t.title || "").includes(k)));
+      return clip(pure.reverse().map(t => t.total || "").join("\n"), btn);
     }
     let list = rows.filter(x => (x.era || "evermore") === eraName);
     if (c.holidayOnly) list = list.filter(x => x.num !== "—");
     if (mode === "og" && c.ogMax) list = list.slice(0, c.ogMax);
     const extras = (mode === "og" && c.ogExtraSt) ? c.ogExtraSt : c.extraSt;
-    if (extras) extras.forEach(si => { if (unnum[si]) list.push(unnum[si]); });
+    if (extras) extras.forEach(kw => {
+      const found = rows.find(t => (t.title || "").includes(kw) && !list.includes(t));
+      if (found) list.push(found);
+    });
     const ins = mode === "tv" ? c.tvIns : mode === "og" ? c.ogIns : c.ins;
     const key = mode === "tv" ? "tv_total" : mode === "og" ? "og_total" : "total";
     const outLines = [];
     list.forEach((t, i) => {
       if (ins && ins[i] !== undefined) outLines.push(ins[i]);
-      const val = t[key];
+      const val = (mode === "og" && t.og_total === undefined) ? t.total : t[key];
       outLines.push(val ? String(val) : "");
     });
     if (mode === "og" && c.ogMax && ins && ins[c.ogMax] !== undefined) outLines.push(ins[c.ogMax]);
