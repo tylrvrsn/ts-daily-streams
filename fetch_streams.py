@@ -348,7 +348,7 @@ CATALOG = [
     ("Other", "—", "Highway Don't Care", ("highway_dont_care", 0), None),
     ("Other", "—", "Sweeter Than Fiction", ("sweeter_than_fiction", 0), None),
     ("Other", "—", "I Don’t Wanna Live Forever", ("idwlf", 0), None),
-    ("Other", "—", "September - Recorded at The Tracking Room Nashville", ("september", 0), None),
+    ("Other", "—", "September - Recorded at The Tracking Room Nashville", ("september", 1), None),
     ("Other", "—", "Babe", ("babe", 0), None),
     ("Other", "—", "Beautiful Ghosts", ("beautiful_ghosts", 0), None),
     ("Other", "—", "Christmas Tree Farm", ("christmas_tree_farm", 0), None),
