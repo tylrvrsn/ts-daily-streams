@@ -50,7 +50,7 @@
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p class="text-xs uppercase tracking-widest text-amber-800 font-semibold">Spotify Streams Update</p>
-          <h1 id="heading" class="text-3xl font-bold mt-1">All Tracks</h1>
+          <h1 id="heading" class="text-[27px] leading-none font-bold mt-1 h-[36px] flex items-center">All Tracks</h1>
           <p id="updated" class="text-sm text-stone-500 mt-1">Loading…</p>
         </div>
 
@@ -824,11 +824,7 @@
         "TTPD": "THE TORTURED POETS DEPARTMENT",
         "TLOAS": "The Life of a Showgirl"
       };
-      const headingEl = document.getElementById("heading");
-      headingEl.textContent = HEADING_TITLES[activeEra] || activeEra;
-      headingEl.className = activeEra === "TTPD"
-        ? "text-[26px] leading-none font-bold mt-1 h-[36px] flex items-center"
-        : "text-3xl leading-none font-bold mt-1 h-[36px] flex items-center";
+      document.getElementById("heading").textContent = HEADING_TITLES[activeEra] || activeEra;
 
       const dailySum = filteredTracks.reduce((acc, t) => acc + (t.daily || 0), 0);
 
