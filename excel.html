@@ -53,7 +53,8 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     const outLines = [];
     list.forEach((t, i) => {
       if (ins && ins[i] !== undefined) outLines.push(ins[i]);
-      const val = (mode === "og" && t.og_total === undefined) ? t.total : t[key];
+      const isExtra = extras && extras.some(kw => (t.title || "").includes(kw));
+      const val = (mode === "og" && isExtra && t.og_total === undefined) ? t.total : t[key];
       outLines.push(val ? String(val) : "");
     });
     if (mode === "og" && c.ogMax && ins && ins[c.ogMax] !== undefined) outLines.push(ins[c.ogMax]);
