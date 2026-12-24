@@ -278,9 +278,13 @@
     const formatTitleHTML = (title) => {
       const txt = cleanTitle(title);
       return txt
-        .replace(/(\(feat\.[^)]+\))/gi, '<span class="font-normal">$1</span>')
-        .replace(/(\(Fifty Shades Darker\))/g, '<span class="font-normal">$1</span>')
-        .replace(/(\s-\s(?:From|Recorded|Featured)\b.*)$/i, '<span class="font-normal">$1</span>');
+        .replace(/(\[by [^\]]+\])/g, '<span class="text-xs font-semibold">$1</span>')
+        .replace(/(\(feat\.[^)]+\))/gi, '<span class="text-xs font-normal">$1</span>')
+        .replace(/(\(Fifty Shades Darker\))/g, '<span class="text-[13px] font-normal">$1</span>')
+        .replace(/(\s-\s(?:From|Recorded|Featured)\b.*)$/i, (_, sub) => {
+          const styledSub = sub.replace(/("[^"]+"|Miss Americana)/g, '<span class="text-[13px]">$1</span>');
+          return `<span class="text-xs font-normal">${styledSub}</span>`;
+        });
     };
 
     function getEditionBadge(t) {
