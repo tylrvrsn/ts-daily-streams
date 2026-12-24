@@ -105,6 +105,8 @@
     <!-- Top 3 Highlights (All Tab Only) -->
     <div id="highlights-bar" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4"></div>
 
+    <div id="excel-bar" class="hidden flex flex-wrap items-center justify-between gap-2 mb-3 px-4 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs"></div>
+    
     <!-- Tables Container -->
     <div id="tables-container" class="space-y-6"></div>
   </main>
@@ -699,6 +701,34 @@
       `;
     }
 
+      const XL_MAP = {
+        Fearless: ["C3", "G3", { 19: ["=SUM(C3:C21)", "=SUM(G3:G21)"], 26: ["=SUM(C3:C21,C23:C29)", "=SUM(G3:G21,G23)"] }],
+        Red: ["C34", "G34", { 20: ["=SUM(C34:C53)", "=SUM(G34:G53)"], 30: ["=SUM(C34:C53,C55:C64)", "=SUM(G34:G53,G55)"] }],
+        "Speak Now": ["C70", "G70", { 16: ["=SUM(C70:C85)", "=SUM(G70:G85)"], 22: ["=SUM(C70:C85,C87:C92)", "=SUM(G70:G85)"] }],
+        "1989": ["C96", "G96", { 16: ["=SUM(C96:C111)", "=SUM(G96:G111)"], 22: ["=SUM(C96:C111,C113:C118)", "=SUM(G96:G111,G118)"] }],
+        "Taylor Swift": ["G123", null, { 14: ["=SUM(G123:G136)"] }],
+        reputation: ["G151", null, { 15: ["=SUM(G151:G165)"] }],
+        Lover: ["C892", null, { 18: ["=SUM(C892:C909)"] }],
+        folklore: ["C915", null, {}], evermore: ["C935", null, {}],
+        Midnights: ["C955", null, { 23: ["=SUM(C955:C977)"] }],
+        TTPD: ["C982", null, {}], TLOAS: ["C1016", null, {}], Other: ["C873", null, {}]
+      };
+      function copyXL(era, kind, btn) {
+        const d = document.getElementById("date-select").value;
+        let list = (store.history[d]?.tracks || []).filter(t => (t.era || "evermore") === era);
+        if (era === "Other") list = list.filter(t => t.num === "—");
+        const [, , sums] = XL_MAP[era], out = [];
+        list.forEach((t, i) => {
+          if (sums[i]) out.push(kind === "og" ? sums[i][1] : sums[i][0]);
+          const v = kind === "tv" ? t.tv_total : kind === "og" ? t.og_total : t.total;
+          out.push(v ? String(v) : "");
+        });
+        navigator.clipboard.writeText(out.join("\n")).then(() => {
+          const prev = btn.textContent; btn.textContent = "✅ Copied!";
+          setTimeout(() => btn.textContent = prev, 1800);
+        });
+      }
+    
     function renderView() {
       const sortMode = getActiveSort();
       const dateKey = document.getElementById("date-select").value;
@@ -913,6 +943,17 @@
         hiEl.classList.add("hidden");
       }
 
+        const xlBar = document.getElementById("excel-bar");
+        const xl = XL_MAP[activeEra];
+        if (xl) {
+          xlBar.classList.remove("hidden");
+          xlBar.innerHTML = xl[1]
+            ? `<span class="text-stone-600 font-medium">📊 Excel (${dateKey}):</span><div class="flex gap-2"><button onclick="copyXL('${activeEra}','tv',this)" class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold">📋 Copy TV → ${xl[0]}</button><button onclick="copyXL('${activeEra}','og',this)" class="px-3 py-1 rounded-lg bg-stone-700 text-white font-semibold">📋 Copy OG → ${xl[1]}</button></div>`
+            : `<span class="text-stone-600 font-medium">📊 Excel (${dateKey}):</span><button onclick="copyXL('${activeEra}','all',this)" class="px-3 py-1 rounded-lg bg-amber-500 text-white font-semibold">📋 Copy Total → ${xl[0]}</button>`;
+        } else {
+          xlBar.classList.add("hidden");
+        }
+  
       if (activeEra === "Other") {
         const singlesNow = filteredTracks.filter((t) => t.num === "—");
         const holidayNow = filteredTracks.filter((t) => t.num !== "—");
