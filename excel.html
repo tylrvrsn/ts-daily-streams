@@ -51,9 +51,9 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     return `<div>${t.title} ${badge}</div><div style="text-align:right;font-variant-numeric:tabular-nums"><b>${Number(t.total || 0).toLocaleString()}</b></div>`;
   }).join("");
 
-window.copyAlts = (kind, btn) => {
+  window.copyAlts = (kind, btn) => {
     const entry = db.history[sel.value] || {};
-    const list = entry.excel_alts || db.excel_alts?.tracks || [];
+    const list = entry.excel_alts || (sel.value === "2026-12-23" ? (db.excel_alts?.tracks || []) : []);
     const txt = list.map(t => kind === "lbl" ? (t.title || "") : (t.total || "")).join("\n");
     clip(txt, btn);
   };
@@ -150,15 +150,17 @@ window.copyAlts = (kind, btn) => {
     const draw = () => {
     const entry = db.history[sel.value] || {};
     const rows = entry.tracks || [];
-    const altTracks = entry.excel_alts || db.excel_alts?.tracks || [];
+    const altTracks = entry.excel_alts || (sel.value === "2026-12-23" ? (db.excel_alts?.tracks || []) : []);
 
     document.getElementById("alts-time").textContent = `Updated: ${entry.updated_at || ""}`;
-    document.getElementById("alts-list").innerHTML = altTracks.map(t => {
-      const badge = t.updated
-        ? `<span style="color:#059669;font-weight:600">✓ Updated</span>`
-        : `<span style="color:#78716c">• Unchanged</span>`;
-      return `<div>${t.title} ${badge}</div><div style="text-align:right;font-variant-numeric:tabular-nums"><b>${Number(t.total || 0).toLocaleString()}</b></div>`;
-    }).join("");
+    document.getElementById("alts-list").innerHTML = altTracks.length
+      ? altTracks.map(t => {
+          const badge = t.updated
+            ? `<span style="color:#059669;font-weight:600">✓ Updated</span>`
+            : `<span style="color:#78716c">• Unchanged</span>`;
+          return `<div>${t.title} ${badge}</div><div style="text-align:right;font-variant-numeric:tabular-nums"><b>${Number(t.total || 0).toLocaleString()}</b></div>`;
+        }).join("")
+      : `<div style="color:#78716c;font-style:italic">No alt data logged for this date.</div>`;
 
     const eras = [...new Set(rows.map(x => x.era || "evermore"))];
     out.innerHTML = CFG.map((c, idx) => {
