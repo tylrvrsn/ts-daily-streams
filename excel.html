@@ -51,14 +51,13 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     return `<div>${t.title} ${badge}</div><div style="text-align:right;font-variant-numeric:tabular-nums"><b>${Number(t.total || 0).toLocaleString()}</b></div>`;
   }).join("");
 
-  window.copyAlts = (kind, btn) => {
-    const txt = (db.excel_alts?.tracks || [])
-      .map(t => kind === "lbl" ? (t.title || "") : (t.total || ""))
-      .join("\n");
+window.copyAlts = (kind, btn) => {
+    const entry = db.history[sel.value] || {};
+    const list = entry.excel_alts || db.excel_alts?.tracks || [];
+    const txt = list.map(t => kind === "lbl" ? (t.title || "") : (t.total || "")).join("\n");
     clip(txt, btn);
   };
 
-  
   const CFG = [
     { ei: 1, tv: "C3", og: "G3", tvIns: { 19: "=SUM(C3:C21)", 26: "=SUM(C3:C21;C23:C29)" }, ogIns: { 19: "=SUM(G3:G21)", 26: "=SUM(G3:G21;G23)" }, extraSt: ["Movie"] },
     { ei: 3, tv: "C34", og: "G34", tvIns: { 20: "=SUM(C34:C53)", 30: "=SUM(C34:C53;C55:C64)" }, ogIns: { 20: "=SUM(G34:G53)", 30: "=SUM(G34:G53;G55)" }, extraSt: ["Eyes Open", "Safe"] },
@@ -148,8 +147,19 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(db => {
     });
   }
 
-  const draw = () => {
-    const rows = db.history[sel.value]?.tracks || [];
+    const draw = () => {
+    const entry = db.history[sel.value] || {};
+    const rows = entry.tracks || [];
+    const altTracks = entry.excel_alts || db.excel_alts?.tracks || [];
+
+    document.getElementById("alts-time").textContent = `Updated: ${entry.updated_at || ""}`;
+    document.getElementById("alts-list").innerHTML = altTracks.map(t => {
+      const badge = t.updated
+        ? `<span style="color:#059669;font-weight:600">✓ Updated</span>`
+        : `<span style="color:#78716c">• Unchanged</span>`;
+      return `<div>${t.title} ${badge}</div><div style="text-align:right;font-variant-numeric:tabular-nums"><b>${Number(t.total || 0).toLocaleString()}</b></div>`;
+    }).join("");
+
     const eras = [...new Set(rows.map(x => x.era || "evermore"))];
     out.innerHTML = CFG.map((c, idx) => {
       const label = c.standaloneRev ? "Standalone Singles (Reverse)" : (eras[c.ei] || "");
