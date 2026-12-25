@@ -453,7 +453,8 @@ def main():
         tracks.append(row)
 
     # Excel Alts
-    prev_alts = {t["title"]: t for t in data.get("excel_alts", {}).get("tracks", [])}
+    base_alts = (data["history"].get(base_date, {}).get("excel_alts") if base_date else None) or data.get("excel_alts", {}).get("tracks", [])
+    prev_alts = {t["title"]: t for t in base_alts}
     excel_tracks = []
     for title, ref in EXCEL_ALTS:
         old_tot = prev_alts.get(title, {}).get("total", 0)
@@ -471,22 +472,13 @@ def main():
     if new_sum > 0 and (latest_date is None or new_sum > latest_sum):
         if today not in data["dates"]:
             data["dates"] = sorted(data["dates"] + [today], reverse=True)
-        data["history"][today] = {"updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"), "tracks": tracks}
         # Excel Alts
-        data["excel_alts"] = {
+        data["history"][today] = {
             "updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"),
-            "tracks": excel_tracks
-        }
-        
-        json.dump(data, open(DATA_FILE, "w", encoding="utf-8"), indent=2)
-        
-    # Excel Alts
-    elif excel_tracks and not data.get("excel_alts"):
-        data["excel_alts"] = {
-            "updated_at": datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC"),
-            "tracks": excel_tracks
+            "tracks": tracks,
+            "excel_alts": excel_tracks
         }
         json.dump(data, open(DATA_FILE, "w", encoding="utf-8"), indent=2)
-
+        
 if __name__ == "__main__":
     main()
